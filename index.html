@@ -75,15 +75,15 @@ if(R){
 <canvas id="c" aria-label="Arène"></canvas>
 
 <style>
-#hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 12px 0;pointer-events:none}
+#hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 168px 0;pointer-events:none}
 .side small{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:2px}.side:last-child small{text-align:right}.side small b{color:var(--ink)}
-.bar{width:min(28vw,220px);height:12px;border-radius:6px;background:rgba(22,48,58,.9);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(127,230,214,.15)}
+.bar{width:min(19vw,220px);height:12px;border-radius:6px;background:rgba(22,48,58,.9);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(127,230,214,.15)}
 .bar i{display:block;height:100%;width:0;background:var(--blue);box-shadow:0 0 10px var(--blue)}
 .bar.r{transform:scaleX(-1)}.bar.r i{background:var(--red);box-shadow:0 0 10px var(--red)}
 #tm{font-family:Cinzel,serif;color:var(--moon);font-weight:800;font-size:18px;min-width:48px;text-align:center}
 #mute{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:44px;height:44px;border-radius:12px;background:rgba(11,20,24,.8);border:1px solid rgba(127,230,214,.25);font-size:12px;font-weight:800}
-#trio{position:fixed;left:max(8px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 40px);display:flex;flex-direction:column;gap:4px}
-#trio button{width:50px;height:50px;padding:0;border-radius:12px;background:rgba(11,20,24,.7);font-weight:800;font-size:9px;line-height:1;border:2px solid transparent;opacity:.55;overflow:hidden}
+#trio{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:row;gap:5px;z-index:5}
+#trio button{width:46px;height:46px;padding:0;border-radius:12px;background:rgba(11,20,24,.7);font-weight:800;font-size:9px;line-height:1;border:2px solid transparent;opacity:.55;overflow:hidden}
 #trio button.on{border-color:var(--me);opacity:1;box-shadow:0 0 14px rgba(127,230,214,.35)}#trio button.ok{opacity:1}
 #coach{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 48px);left:50%;transform:translateX(-50%);max-width:min(480px,56vw);background:rgba(11,20,24,.86);border:1px solid rgba(127,230,214,.35);box-shadow:0 0 18px rgba(127,230,214,.12);color:var(--moon);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;text-align:center;pointer-events:none}
 #coach:empty{display:none}
@@ -100,7 +100,7 @@ if(R){
 #story{padding:0;background:#03080b}#story .sb{position:relative;width:100%;height:100%;display:flex;align-items:flex-end}#stImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#story .st{position:relative;width:100%;padding:18px max(22px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(3,8,11,.88) 32%,rgba(3,8,11,.96));display:flex;gap:16px;align-items:flex-end}#story .st div{flex:1}#stK{font-family:Cinzel,serif;color:var(--gold);font-size:13px;letter-spacing:.08em}#stP{margin:4px 0 0;font-size:16px;line-height:1.45;color:var(--ink);max-width:760px}#stGo{width:auto;min-width:110px;margin:0}
 #say{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(8px,env(safe-area-inset-bottom)) + 8px);max-width:min(520px,52vw);background:rgba(11,20,24,.88);border:1px solid rgba(242,196,109,.45);border-radius:14px;padding:7px 12px;font-size:13px;line-height:1.35;color:var(--ink);pointer-events:none;box-shadow:0 0 18px rgba(242,196,109,.15)}#say{display:flex;gap:10px;align-items:center}#say[hidden],#stO[hidden]{display:none}#sayI{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(242,196,109,.7);box-shadow:0 0 14px rgba(242,196,109,.45);flex:none}#say b{display:block;color:var(--gold);font-family:Cinzel,serif;font-size:12px}#stO{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(242,196,109,.7);box-shadow:0 0 18px rgba(242,196,109,.5);flex:none}
 #tip{position:fixed;left:0;right:0;bottom:max(4px,env(safe-area-inset-bottom));text-align:center;font-size:11px;opacity:.6;color:var(--soft);pointer-events:none}
-@media(orientation:portrait){#coach{max-width:94vw;font-size:13px;border-radius:14px}#trio{top:calc(max(8px,env(safe-area-inset-top)) + 120px)}}
+@media(orientation:portrait){#coach{max-width:94vw;font-size:13px;border-radius:14px}#trio{top:calc(max(8px,env(safe-area-inset-top)) + 96px)}}
 </style>
 <div id="hud" aria-live="polite"><div class="side"><small><span id="l0">Ton équipe</span> <b id="n0">0</b></small><div class="bar"><i id="s0"></i></div></div><b id="tm">2:30</b><div class="side"><small><span id="l1">Ennemis</span> <b id="n1">0</b></small><div class="bar r"><i id="s1"></i></div></div></div>
 <button id="mute" aria-label="Couper ou remettre le son">Son</button>
@@ -396,6 +396,7 @@ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 function stickBase(){return{x:Math.max(86,W*.1),y:H-Math.max(78,H*.2)};}
 cv.addEventListener('pointerdown',e=>{if(!playing())return;audioOn();cv.setPointerCapture(e.pointerId);
  if(e.pointerType==='mouse'){mouse={x:e.clientX,y:e.clientY};const w=toWorld(e.clientX,e.clientY),p=G.player;fire(p,Math.atan2(w.y-p.y,w.x-p.x));return;}
+ {const tr=$('trio').getBoundingClientRect();if(tr.width&&e.clientX<tr.right+16&&e.clientY<tr.bottom+16)return;}
  if(e.clientX<W*.55&&stick.id===null){stick.id=e.pointerId;stick.ox=stick.x=e.clientX;stick.oy=stick.y=e.clientY;}
  else if(aim.id===null){aim.id=e.pointerId;aim.ox=aim.x=e.clientX;aim.oy=aim.y=e.clientY;}});
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse={x:e.clientX,y:e.clientY};return;}if(e.pointerId===stick.id){stick.x=e.clientX;stick.y=e.clientY;}else if(e.pointerId===aim.id){aim.x=e.clientX;aim.y=e.clientY;}});
