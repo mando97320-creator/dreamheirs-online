@@ -1,0 +1,10 @@
+{
+  "name": "dreamheirs-online",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Serveur de match en ligne de Dreamheirs",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
