@@ -91,7 +91,7 @@ const server = http.createServer((req, res) => {
   if (req.url === '/' || req.url.startsWith('/?') || req.url === '/index.html') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
     res.end(fs.readFileSync(HTML_PATH));
-  } else if (/^\/models\/[a-z_]+\.glb$/.test(req.url)) {
+  } else if (/^\/models\/[a-z0-9_]+\.glb$/.test(req.url)) {
     const f = path.join(path.dirname(HTML_PATH), req.url);
     if (!fs.existsSync(f)) { res.writeHead(404); return res.end('Introuvable'); }
     res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Cache-Control': 'public, max-age=86400' });
