@@ -91,6 +91,11 @@ const server = http.createServer((req, res) => {
   if (req.url === '/' || req.url.startsWith('/?') || req.url === '/index.html') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
     res.end(fs.readFileSync(HTML_PATH));
+  } else if (/^\/models\/[a-z]+\.glb$/.test(req.url)) {
+    const f = path.join(path.dirname(HTML_PATH), req.url);
+    if (!fs.existsSync(f)) { res.writeHead(404); return res.end('Introuvable'); }
+    res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Cache-Control': 'public, max-age=86400' });
+    fs.createReadStream(f).pipe(res);
   } else if (req.url === '/sante') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ ok: true, matchs: rooms.size, enAttente: queue.length }));
