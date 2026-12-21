@@ -23,7 +23,7 @@ h1,h2{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-const KEYS=['viking','legion','griot','gaulois','sables','kitsune','jaguar','inca','sv','boss'];
+const KEYS=['viking','legion','griot','gaulois','sables','kitsune','jaguar','inca','sv','boss','p_column','p_crates','p_statue','p_tower','p_stall'];
 const TH=40*Math.PI/180,SN=Math.sin(TH),CS=Math.cos(TH),HPX=86;
 const cvs=document.createElement('canvas');let R=null;
 try{R=new THREE.WebGLRenderer({canvas:cvs,alpha:true,antialias:true});}catch(e){console.warn('3D indisponible',e);}
@@ -44,7 +44,9 @@ if(R){
   const run=A.Running||Object.values(A)[0],walk=A.Walking||run;let atk=null;const ac=b.g.animations.find(c=>c.name==='Attack');if(ac){atk=mx.clipAction(THREE.AnimationUtils.subclip(ac,'hit',8,33,24));atk.setLoop(THREE.LoopOnce,1);atk.clampWhenFinished=false;atk.timeScale=2.2;atk.setEffectiveWeight(0);}
   run.play();walk.play();walk.timeScale=0;walk.time=walk.getClip().duration*.25;run.setEffectiveWeight(0);walk.setEffectiveWeight(1);
   return{root,mats,mx,run,walk,atk,aw:0,as:null,seen:0,lx:null,ly:null,sp:0,ry:null,mw:0,fl:-1,al:1};}
- window.D3={on:true,_I:INST,ready:k=>!!BASE[k],
+ const PG=new THREE.Group();scene.add(PG);const PH={p_column:150,p_crates:105,p_statue:125,p_tower:175,p_stall:125};
+ window.D3={on:true,
+  setProps(list){for(const it of list)if(!BASE[it.k])return false;PG.clear();for(const it of list){const b=BASE[it.k],o=b.g.scene.clone(true);const bb=new THREE.Box3().setFromObject(b.g.scene),sz=bb.getSize(new THREE.Vector3());const sc=Math.min(it.w/sz.x,(it.h/SN)/sz.z,PH[it.k]/(sz.y*CS))*1.05;o.scale.setScalar(sc);o.position.set(it.x-(bb.min.x+sz.x/2)*sc,-bb.min.y*sc,(it.y/SN)-(bb.min.z+sz.z/2)*sc);o.traverse(n=>{if(n.isMesh){n.frustumCulled=false;}});PG.add(o);}return true;},_I:INST,ready:k=>!!BASE[k],
   begin(cx,cy,zoom,W,H,DPR,sh,sv){fr++;const n=performance.now();dt=Math.min(.1,(n-last)/1000);last=n;
    const d=Math.min(DPR,2);if(W!==sw||H!==shh||d!==sdpr){sw=W;shh=H;sdpr=d;R.setPixelRatio(d);R.setSize(W,H,false);}
    cam.left=-W/2/zoom;cam.right=W/2/zoom;cam.top=H/2/zoom;cam.bottom=-H/2/zoom;cam.updateProjectionMatrix();
@@ -626,7 +628,7 @@ function drawMini(){const mw=Math.min(150,W<H?W*.36:W*.2),mh=mw*WH/WW,mx=W-mw-14
  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.strokeRect(mx+(cam.x-W/2/zoom)*k,my+(cam.y-H/2/zoom)*k,W/zoom*k,H/zoom*k);}
 function drawEdge(){for(const l of G.lamps){const sx=(l.x-cam.x)*zoom+W/2,sy=(l.y-cam.y)*zoom+H/2;if(sx>30&&sx<W-30&&sy>30&&sy<H-30)continue;const a=Math.atan2(sy-H/2,sx-W/2);const ex=Math.max(210,Math.min(W-200,sx)),ey=Math.max(130,Math.min(H-190,sy));
  ctx.save();ctx.translate(ex,ey);ctx.rotate(a);ctx.fillStyle=l.owner<0?'#f4ecd8':TEAM[l.owner];ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-8,-10);ctx.lineTo(-8,10);ctx.closePath();ctx.fill();ctx.restore();}}
-let D3on=false;
+let D3on=false,propKey='';const PROPM={ruelles:'p_column',port:'p_crates',place:'p_statue',remparts:'p_tower',marche:'p_stall'};
 function render(){
  const p=G?G.player:null;
  if(p){cam.x+=(p.x-cam.x)*.15;cam.y+=(p.y-cam.y)*.15;}
@@ -640,7 +642,7 @@ function render(){
  drawWalls();
  for(const it of G.items){if(!seen(0,{team:1,x:it.x,y:it.y,reveal:0}))continue;const b=Math.sin(performance.now()/250+it.x)*3;ctx.fillStyle='rgba(244,236,216,.25)';ctx.beginPath();ctx.arc(it.x,it.y,14,0,7);ctx.fill();ctx.fillStyle='#f4ecd8';ctx.beginPath();ctx.moveTo(it.x,it.y-10+b);ctx.lineTo(it.x+7,it.y+b);ctx.lineTo(it.x,it.y+10+b);ctx.lineTo(it.x-7,it.y+b);ctx.closePath();ctx.fill();}
  for(const q of G.proj)drawProj(q);
- D3on=!!(window.D3&&window.D3.on);if(D3on)window.D3.begin(cam.x,cam.y,zoom,W,H,DPR,sh,sv);
+ D3on=!!(window.D3&&window.D3.on);if(D3on){const pk=AR.name+':'+walls.length;if(pk!==propKey){const m=PROPM[ARKEY[AR.name]];const L=m?walls.filter(w=>w[5]==='s'&&!(w[4]>0)&&Math.min(w[2],w[3])>=50&&Math.max(w[2],w[3])<=160).map(w=>({k:m,x:w[0]+w[2]/2,y:w[1]+w[3]/2,w:w[2],h:w[3]})):[];if(window.D3.setProps(L))propKey=pk;}window.D3.begin(cam.x,cam.y,zoom,W,H,DPR,sh,sv);}
  for(const u of G.units)if(!u.dead&&seen(0,u))drawUnit(u);
  if(D3on)window.D3.end(ctx);
  for(const f of G.fxs){if(f.type==='flash')continue;const k=f.t/.8;
