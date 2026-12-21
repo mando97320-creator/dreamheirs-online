@@ -84,18 +84,18 @@ if(R){
 #trio button.on{border-color:var(--me);opacity:1;box-shadow:0 0 14px rgba(127,230,214,.35)}#trio button.ok{opacity:1}
 #coach{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 48px);left:50%;transform:translateX(-50%);max-width:min(480px,56vw);background:rgba(11,20,24,.86);border:1px solid rgba(127,230,214,.35);box-shadow:0 0 18px rgba(127,230,214,.12);color:var(--moon);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;text-align:center;pointer-events:none}
 #coach:empty{display:none}
-#acts{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 14px);display:flex;gap:8px;align-items:flex-end}
+#acts{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 10px);width:150px;height:140px;display:block}#acts>*{position:absolute}#bAtk{right:0;bottom:0}#bSup{right:72px;bottom:2px}#bSk{right:8px;bottom:76px}#bSou{right:66px;bottom:66px}
 #bSou,#bSup,#bAtk{border-radius:50%;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05}
 #acts small{display:block;font-size:9px;font-weight:600;opacity:.85;margin-top:1px}#bSou small,#bAtk small{display:none}
-#bSou{width:44px;height:44px;background:rgba(11,20,24,.75);font-size:10px;border:2px solid var(--moon);box-shadow:0 0 14px rgba(246,234,208,.25)}#bSou:disabled{opacity:.3}
-#bSup{width:56px;height:56px;font-size:10px;background:conic-gradient(var(--gold) var(--p,0%),rgba(22,48,58,.95) 0);box-shadow:0 0 16px rgba(242,196,109,.25)}
-#bSup>span{width:46px;height:46px;border-radius:50%;background:#0e1f25;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#bSou{width:38px;height:38px;background:rgba(11,20,24,.7);font-size:9px;border:2px solid var(--moon);box-shadow:0 0 14px rgba(246,234,208,.25)}#bSou:disabled{opacity:.3}
+#bSup{width:50px;height:50px;font-size:9px;background:conic-gradient(var(--gold) var(--p,0%),rgba(22,48,58,.95) 0);box-shadow:0 0 16px rgba(242,196,109,.25)}
+#bSup>span{width:41px;height:41px;border-radius:50%;background:#0e1f25;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center}
 #bSup.full>span{background:var(--gold);color:#0b1418}#bSup.full{box-shadow:0 0 28px rgba(242,196,109,.7)}
-#bSk{width:52px;height:52px;border-radius:50%;font-weight:800;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05;background:conic-gradient(rgba(14,31,37,.96) var(--c,0%),rgba(255,122,138,.92) 0);border:2px solid var(--rose);color:#0b1418;box-shadow:0 0 10px rgba(255,122,138,.3)}
+#bSk{width:46px;height:46px;border-radius:50%;font-weight:800;font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05;background:conic-gradient(rgba(14,31,37,.96) var(--c,0%),rgba(255,122,138,.92) 0);border:2px solid var(--rose);color:#0b1418;box-shadow:0 0 10px rgba(255,122,138,.3)}
 #bSk.cool{color:var(--ink)}#bSk.lock{background:rgba(11,20,24,.88);border-color:#3e5a62;color:var(--soft);box-shadow:none}
-#bAtk{width:78px;height:78px;background:rgba(14,38,44,.7);border:2px solid var(--me);font-family:Cinzel,serif;font-size:12px;touch-action:none;box-shadow:0 0 24px rgba(127,230,214,.45),inset 0 0 20px rgba(127,230,214,.12)}
+#bAtk{width:66px;height:66px;background:rgba(14,38,44,.65);border:2px solid var(--me);font-family:Cinzel,serif;font-size:10px;touch-action:none;box-shadow:0 0 24px rgba(127,230,214,.45),inset 0 0 20px rgba(127,230,214,.12)}
 #tip{position:fixed;left:0;right:0;bottom:max(4px,env(safe-area-inset-bottom));text-align:center;font-size:11px;opacity:.6;color:var(--soft);pointer-events:none}
-@media(orientation:portrait){#acts{flex-direction:column;align-items:flex-end}#coach{max-width:94vw;font-size:13px;border-radius:14px}#trio{top:calc(max(8px,env(safe-area-inset-top)) + 120px)}}
+@media(orientation:portrait){#coach{max-width:94vw;font-size:13px;border-radius:14px}#trio{top:calc(max(8px,env(safe-area-inset-top)) + 120px)}}
 </style>
 <div id="hud" aria-live="polite"><div class="side"><small><span id="l0">Ton équipe</span> <b id="n0">0</b></small><div class="bar"><i id="s0"></i></div></div><b id="tm">2:30</b><div class="side"><small><span id="l1">Ennemis</span> <b id="n1">0</b></small><div class="bar r"><i id="s1"></i></div></div></div>
 <button id="mute" aria-label="Couper ou remettre le son">Son</button>
