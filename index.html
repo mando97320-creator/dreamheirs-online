@@ -187,6 +187,8 @@ if(R){
 </div>
 <style>
 #cine{position:fixed;inset:0;z-index:80;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#cnSc{position:absolute;inset:0;overflow:hidden;background:#000;opacity:0;transition:opacity .9s}#cnSc.on{opacity:1}#cnSc.shk{animation:scSh .5s}@keyframes scSh{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}#cnSc::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);pointer-events:none}#cnSc .sc{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;opacity:0;will-change:transform,opacity}#cnSc .sc.show{opacity:1}#scLeg{position:absolute;left:50%;bottom:13%;height:72%;transform:translateX(-50%) translateY(6%) scale(.92);opacity:0;transition:opacity 1.4s ease,transform 3s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 26px rgba(255,214,120,.85)) drop-shadow(0 0 60px rgba(255,190,90,.45));z-index:1}#scLeg.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}#scRay{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(from 0deg,rgba(255,214,120,.16) 0 9deg,transparent 9deg 18deg);opacity:0;transition:opacity 1.2s;animation:scRot 30s linear infinite;z-index:1}#scRay.show{opacity:1}@keyframes scRot{to{transform:rotate(360deg)}}#scName{position:absolute;left:0;right:0;top:7%;text-align:center;z-index:3;opacity:0;transform:scale(.5);transition:opacity .6s,transform .8s cubic-bezier(.2,1.7,.4,1)}#scName.show{opacity:1;transform:scale(1)}#scName small{display:block;font:800 13px Manrope,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#bff3ea}#scName span{display:block;font:900 clamp(30px,7vw,60px)/1.05 Cinzel,serif;color:#ffe2a0;text-shadow:0 4px 0 #6b3a10,0 0 30px rgba(255,190,90,.8)}
+#scFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #cnImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1.2s ease}
 #cnFade{position:absolute;inset:0;background:#000;opacity:1;pointer-events:none}
 .cnLid{position:absolute;left:0;right:0;height:0;background:#000;pointer-events:none}.cnLid.t{top:0;border-radius:0 0 50% 50%/0 0 30px 30px}.cnLid.b{bottom:0;border-radius:50% 50% 0 0/30px 30px 0 0}
@@ -201,7 +203,7 @@ if(R){
 body.isRev #trio{display:none!important}body.isRev #bSk{visibility:hidden}
 body.cineOn #acts,body.cineOn #trio,body.cineOn #coach,body.cineOn #tip,body.cineOn #say,body.cineOn #hud{visibility:hidden!important}
 </style>
-<div id="cine" hidden><img id="cnImg" alt=""><div id="cnFade"></div><div class="cnLid t" id="lidT"></div><div class="cnLid b" id="lidB"></div><div class="cnBar t"></div><div class="cnBar b"></div><div id="cnSub"><img id="cnO" alt="Oriel"><div><b id="cnW">Oriel</b><span id="cnT"></span></div><span id="cnNx">toucher ▼</span></div><button id="cnSkip">Passer ›</button></div>
+<div id="cine" hidden><div id="cnSc"><img class="sc" id="scA" alt=""><img class="sc" id="scB" alt=""><div id="scRay"></div><div id="scName"><small>Légende réveillée</small><span id="scNm"></span></div><img id="scLeg" alt=""><canvas id="scFx"></canvas></div><img id="cnImg" alt=""><div id="cnFade"></div><div class="cnLid t" id="lidT"></div><div class="cnLid b" id="lidB"></div><div class="cnBar t"></div><div class="cnBar b"></div><div id="cnSub"><img id="cnO" alt="Oriel"><div><b id="cnW">Oriel</b><span id="cnT"></span></div><span id="cnNx">toucher ▼</span></div><button id="cnSkip">Passer ›</button></div>
 <div class="ov" id="story" hidden><div class="sb"><img id="stImg" alt=""><div class="st"><img id="stO" alt="Oriel" hidden><div><div id="stK"></div><p id="stP"></p></div><button class="go" id="stGo">Suite</button></div></div></div>
 <div id="say" hidden><img id="sayI" alt="Oriel"><div><b>Oriel</b><span id="sayT"></span></div></div>
 <div class="ov" id="intro" hidden>
@@ -521,7 +523,7 @@ function cineNext(){const C=CINE;C.i++;C.t=0;C.line=null;$('cnSub').classList.re
 function cineEnd(){const C=CINE;if(!C)return;CINE=null;introOn=false;$('cine').hidden=true;$('cine').classList.remove('bars');document.body.classList.remove('cineOn');$('cnImg').style.opacity=0;if(C.done)C.done();}
 function cineSkip(){const C=CINE;if(!C)return;if(C.skip)C.skip();cineEnd();}
 function cineTap(){const C=CINE;if(!C)return;audioOn();const st=C.s[C.i];if(C.line){if(C.line.n<C.line.txt.length){C.line.n=C.line.txt.length;$('cnT').textContent=C.line.txt;$('cnSub').classList.add('done');C.t=Math.max(C.t,C.line.txt.length/38);return;}if(st.end)st.end();cineNext();}}
-function cineUpd(dt){const C=CINE;if(!C)return;C.t+=dt;const st=C.s[C.i];if(!st)return;
+function cineUpd(dt){const C=CINE;if(!C)return;scFx(dt);C.t+=dt;const st=C.s[C.i];if(!st)return;
  if(st.d){const k=Math.min(1,C.t/st.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;if(st.fn)st.fn(e,k);if(k>=1){if(st.end)st.end();cineNext();}return;}
  if(st.fn)st.fn(Math.min(1,C.t),C.t);
  if(C.line){const L=C.line;if(L.n<L.txt.length){L.n=Math.min(L.txt.length,Math.floor(C.t*38));$('cnT').textContent=L.txt.slice(0,L.n);if(L.n>=L.txt.length)$('cnSub').classList.add('done');}
@@ -533,98 +535,131 @@ function ch1SV(x,y){const u=mkUnit(1,'legion',false,1);u.sv=true;u.shield=0;u.x=
 const CAPN=()=>PRG.pays?PAYS[PRG.pays].cap:'ta ville';
 const LG=()=>LORE[myLeg()];
 const ELLE=()=>LG().g==='f'?'elle':'lui';
-function cineIntro(){const p=G.player,o0={x:p.x+560,y:p.y-300};
- G.greyX=WW;G.echoA=0;G.orO={x:o0.x,y:o0.y};G.orHide=true;
- const im=$('cnImg');im.src=STIMG.c1;im.style.transition='none';im.style.transform='scale(1.0)';lids(0);
+const CITYK=()=>({france:'paris',italie:'rome',norvege:'oslo',mali:'bamako',egypte:'lecaire',japon:'tokyo',mexique:'mexico',perou:'lima'})[PRG.pays]||'paris';
+const STORYSRC=k=>(window.STORYMAP&&window.STORYMAP[k])||((window.STORYBASE||'story/')+k+'.webp');
+const SC={a:true,cur:null,fx:'',P:[]};
+function scPre(keys){for(const k of keys){const i=new Image();i.src=STORYSRC(k);}}
+function scene(k,o){o=o||{};const el=SC.a?$('scB'):$('scA'),old=SC.a?$('scA'):$('scB');SC.a=!SC.a;const kb=o.kb||[0,0,1,0,0,1.08];
+ el.style.objectPosition=o.pos||'center 45%';el.style.transition='none';el.style.filter=o.grey?'saturate(0) brightness(.78)':'none';el.src=STORYSRC(k);el.style.transform=`translate(${kb[0]}%,${kb[1]}%) scale(${kb[2]})`;void el.offsetWidth;
+ el.style.transition=`opacity ${o.cut?.05:1.2}s ease, filter 3s ease, transform ${o.dur||15}s cubic-bezier(.25,.1,.3,1)`;el.classList.add('show');old.classList.remove('show');el.style.transform=`translate(${kb[3]}%,${kb[4]}%) scale(${kb[5]})`;
+ $('cnSc').classList.add('on');SC.fx=o.fx==null?'motes':o.fx;SC.cur=el;}
+function scGrey(on,t){const el=SC.cur;if(!el)return;el.style.transition=`filter ${t||3}s ease, opacity 1.2s ease, transform 15s cubic-bezier(.25,.1,.3,1)`;el.style.filter=on?'saturate(0) brightness(.75) contrast(1.06)':'none';}
+function scDim(v){const el=SC.cur;if(el){el.style.transition=`filter 1.5s ease, opacity 1.2s ease, transform 15s cubic-bezier(.25,.1,.3,1)`;el.style.filter=`brightness(${v}) saturate(.8)`;}}
+function scFlash(c){const f=$('cnFade');f.style.transition='none';f.style.background=c||'#fff6dc';f.style.opacity=.85;void f.offsetWidth;f.style.transition='opacity 1s ease';f.style.opacity=0;setTimeout(()=>{f.style.background='#000';f.style.transition='';},1050);}
+function scShake(){const e=$('cnSc');e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');}
+function scLeg(k){const l=$('scLeg');l.src=STORYSRC('leg_'+k);l.classList.remove('show');void l.offsetWidth;l.classList.add('show');$('scRay').classList.add('show');$('scNm').textContent=LORE[k].nom;setTimeout(()=>$('scName').classList.add('show'),500);}
+function scOff(){$('cnSc').classList.remove('on');setTimeout(()=>{if(!$('cnSc').classList.contains('on')){$('scA').classList.remove('show');$('scB').classList.remove('show');$('scLeg').classList.remove('show');}},1000);$('scRay').classList.remove('show');$('scName').classList.remove('show');SC.cur=null;SC.fx='';}
+function scFx(dt){const c=$('scFx');if(!c)return;const w=c.clientWidth,h=c.clientHeight;if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;const x=c.getContext('2d');x.clearRect(0,0,w,h);if(!SC.fx||!$('cnSc').classList.contains('on'))return;
+ const want=SC.fx==='sparks'?70:SC.fx==='ink'?40:45;while(SC.P.length<want)SC.P.push({x:Math.random()*w,y:h*(.3+Math.random()*.8),v:10+Math.random()*30,s:1+Math.random()*2.5,p:Math.random()*6,dx:(Math.random()-.5)*12});
+ if(SC.P.length>want)SC.P.length=want;x.globalCompositeOperation=SC.fx==='ink'?'source-over':'lighter';const t=performance.now()/1000;
+ for(const q of SC.P){q.y-=q.v*dt*(SC.fx==='sparks'?2.2:1);q.x+=q.dx*dt+Math.sin(t+q.p)*6*dt;if(q.y<-10){q.y=h+10;q.x=Math.random()*w;}
+  const a=.35+.35*Math.sin(t*2+q.p);
+  if(SC.fx==='ink'){x.fillStyle=`rgba(120,70,190,${a*.35})`;x.beginPath();x.arc(q.x,q.y,q.s*3,0,7);x.fill();}
+  else if(SC.fx==='dust'){x.fillStyle=`rgba(220,225,230,${a*.35})`;x.beginPath();x.arc(q.x,q.y,q.s,0,7);x.fill();}
+  else if(SC.fx==='dawn'){x.fillStyle=`rgba(255,200,150,${a*.5})`;x.beginPath();x.arc(q.x,q.y,q.s,0,7);x.fill();}
+  else{const g=x.createRadialGradient(q.x,q.y,0,q.x,q.y,q.s*4);g.addColorStop(0,`rgba(255,226,150,${a})`);g.addColorStop(1,'rgba(255,200,100,0)');x.fillStyle=g;x.beginPath();x.arc(q.x,q.y,q.s*4,0,7);x.fill();}}}
+const ORL=[ 'Hé… Tu me vois ? Tu me vois vraiment ?','Je m\'appelle Oriel. Et toi… tu es un Rêveur. Ça faisait longtemps qu\'il n\'en était plus venu par ici.','Tu es dans le Songe : le monde que les humains construisent sans le savoir, en rêvant. Chaque peuple y a son royaume, fait de ses souvenirs et de ses légendes.','Mais les gens oublient. Et ici, tout ce qu\'on oublie s\'éteint. Ces silhouettes, ce sont des Échos : des gens qui rêvent, mais qui ont oublié.','Cette ville est en train de mourir. Mais toi, tu peux encore te souvenir. C\'est ça, être un Rêveur. Viens, suis-moi jusqu\'au vieux réverbère !'];
+function cineIntro(){const p=G.player,c=CITYK();scPre(['chambre','rue_'+c,'echos','oriel','eclat','maree','toit']);G.greyX=0;G.echoA=1;G.orO=null;G.orHide=false;lids(0);
  cine([
-  {d:1.4,on:()=>{im.style.opacity=1;$('cnFade').style.opacity=1;},fn:e=>{$('cnFade').style.opacity=1-e;im.style.transform='scale('+(1+e*.03)+')';}},
-  {line:'Ce soir-là ressemblait à tous les autres.',fn:(e,t)=>{im.style.transform='scale('+(1.03+t*.012)+')';}},
-  {line:'Ton téléphone près de l\'oreiller. La lumière de la rue qui passait par le volet…',fn:(e,t)=>{im.style.transform='scale('+(1.07+t*.012)+')';}},
-  {line:'Tu t\'es endormi sans t\'en rendre compte.',fn:(e,t)=>{im.style.transform='scale('+(1.12+t*.008)+')';}},
-  {d:1.3,fn:e=>{lids(e);},end:()=>{im.style.opacity=0;$('cnFade').style.opacity=0;CINE.zm=1.7;CINE.cam={x:p.x,y:p.y};cam.x=p.x;cam.y=p.y;}},
-  {d:.7},
-  {d:1.6,on:()=>tone(220,1.4,'sine',.04,330),fn:e=>{lids(1-e*(e<.3?.5:1));}},
+  {d:1.4,on:()=>{$('cnFade').style.opacity=1;scene('chambre',{kb:[2,1,1.14,-2,0,1.02],dur:24});},fn:e=>{$('cnFade').style.opacity=1-e;}},
+  {line:'Ce soir-là ressemblait à tous les autres.'},
+  {line:'Ton téléphone près de l\'oreiller. La lumière de la rue qui passait par le volet. Les bruits de la ville qui s\'éteignaient, un à un…'},
+  {line:'Tu t\'es endormi sans t\'en rendre compte.'},
+  {d:1.5,fn:e=>lids(e),end:()=>{scene('rue_'+c,{kb:[0,4,1.2,0,0,1.04],dur:18,cut:true});}},
+  {d:.9},
+  {d:1.7,on:()=>tone(220,1.4,'sine',.04,330),fn:e=>lids(1-e*(e<.3?.5:1))},
   {line:'Et tu t\'es réveillé… debout, au milieu d\'une rue de '+CAPN()+'.'},
   {line:'Toujours toi, en pyjama, pieds dans tes baskets. Pas de pouvoir, pas d\'armure. Juste toi.'},
-  {d:2.6,on:()=>{tone(130,2.4,'sine',.06,65);tone(98,2.4,'triangle',.03,49);},fn:e=>{G.greyX=WW-(WW+200)*e;CINE.zm=1.7-.45*e;}},
-  {line:'Mais tout devenait gris, comme une vieille photo. La couleur s\'en allait.'},
-  {d:2.2,fn:e=>{G.echoA=e;CINE.cam={x:p.x+260*e,y:p.y};CINE.zm=1.25-.15*e;}},
-  {line:'Et partout, des silhouettes à moitié effacées.'},
-  {d:2.6,on:()=>{G.orHide=false;tone(1568,.5,'triangle',.04);tone(2093,.6,'triangle',.03,null,.15);},fn:e=>{const ex=p.x-66,ey=p.y-30,mx=(o0.x+ex)/2+120,my=Math.min(o0.y,ey)-140,u=1-e;G.orO={x:u*u*o0.x+2*u*e*mx+e*e*ex,y:u*u*o0.y+2*u*e*my+e*e*ey};if(Math.random()<.7)G.fxs.push({x:G.orO.x,y:G.orO.y,t:0,type:'spark',col:'#ffe2a0',vx:(Math.random()-.5)*50,vy:(Math.random()-.5)*50});CINE.cam={x:G.orO.x*.6+p.x*.4,y:G.orO.y*.6+p.y*.4};CINE.zm=1.1+.4*e;},end:()=>{G.orO=null;}},
-  {line:'Hé… Tu me vois ? Tu me vois vraiment ?',who:'oriel',on:()=>{CINE.cam={x:p.x-30,y:p.y-20};}},
-  {line:'Je m\'appelle Oriel. Et toi… tu es un Rêveur. Ça faisait longtemps qu\'il n\'en était plus venu par ici.',who:'oriel'},
-  {line:'Tu es dans le Songe, le monde que les humains construisent en rêvant. Ici, tout ce qu\'on oublie s\'éteint.',who:'oriel'},
-  {line:'Ces silhouettes, ce sont des Échos : des gens qui rêvent, mais qui ont oublié. Cette ville est en train de mourir.',who:'oriel',on:()=>{CINE.zm=1.2;CINE.cam={x:p.x+200,y:p.y};}},
-  {line:'Mais toi, tu peux encore te souvenir. C\'est ça, être un Rêveur. Viens, suis-moi jusqu\'au vieux réverbère !',who:'oriel',on:()=>{const l=G.lamps[0];CINE.zm=.95;CINE.cam={x:(p.x+l.x)/2,y:(p.y+l.y)/2};}}
- ],()=>{G.greyX=0;G.echoA=1;G.orO=null;G.orHide=false;lids(0);$('cnFade').style.opacity=0;G.ph=0;G.phT=0;},()=>{im.style.opacity=0;});}
+  {d:3.4,on:()=>{scGrey(true,3.2);SC.fx='dust';tone(130,3,'sine',.06,65);tone(98,3,'triangle',.03,49);}},
+  {line:'Mais la couleur s\'en allait. Tout devenait gris, comme une vieille photo. Pas un bruit. Pas même le vent.'},
+  {on:()=>scene('echos',{kb:[-3,0,1.12,3,0,1.12],dur:18,fx:'dust',grey:true}),line:'Et partout, sur les trottoirs, aux fenêtres, des silhouettes immobiles. À moitié effacées, comme des gens dessinés au crayon puis gommés.'},
+  {on:()=>{scene('oriel',{kb:[0,2,1.06,0,0,1.0],dur:22,fx:'sparks',pos:'center 12%'});tone(1568,.5,'triangle',.04);tone(2093,.6,'triangle',.03,null,.15);},line:ORL[0],who:'oriel'},
+  {line:ORL[1],who:'oriel'},{line:ORL[2],who:'oriel'},{line:ORL[3],who:'oriel'},{line:ORL[4],who:'oriel'},
+  {d:1.1,fn:e=>{$('cnFade').style.opacity=e;},end:()=>{scOff();cam.x=p.x;cam.y=p.y;}},
+  {d:1,fn:e=>{$('cnFade').style.opacity=1-e;}}
+ ],()=>{scOff();G.greyX=0;G.echoA=1;G.orO=null;G.orHide=false;lids(0);$('cnFade').style.opacity=0;G.ph=0;G.phT=0;});}
 function toRoof(){buildArena('ch1roof',0);const r={x:520,y:300,w:760,h:520};G.roof=r;G.echoes=[];G.tide=WW+400;G.units=G.units.filter(u=>!u.sv);const p=G.player;p.x=p.px=800;p.y=p.py=640;
  G.lamps=[{x:960,y:540,owner:0,hp:260,max:260,cap:[0,0]}];G.colR=LAMP_R*1.3;G.inkA=.94;G.greyX=0;cam.x=p.x;cam.y=p.y;propKey='';}
-function cineNight(){const p=G.player,l=G.lamps[0];
+function cineNight(){const p=G.player;
  cine([
-  {line:'Tu as pensé à l\'odeur du pain chaud, à la boulangerie de ton enfance. Une petite pierre lumineuse est apparue dans ta main : un Éclat de Songe.',on:()=>{CINE.cam={x:l.x,y:l.y};CINE.zm=1.3;}},
-  {line:'Tu l\'as posé dans le réverbère… et autour de lui, la couleur est revenue.'},
-  {line:'Attends… Tu sens ça ?',who:'oriel',on:()=>{CINE.cam={x:p.x,y:p.y};}},
-  {d:2,on:()=>tone(80,2,'sawtooth',.05,45),fn:e=>{G.dark=.38*e;CINE.zm=1.3-.35*e;}},
-  {d:2.6,on:()=>{CINE.cam={x:WW-380,y:G.player.y};},fn:e=>{G.tide=WW+160-460*e;G.shake=Math.max(G.shake||0,.08);}},
-  {d:1.6,on:()=>{const xs=[WW-270,WW-230,WW-290,WW-210,WW-250];[330,470,600,730,860].forEach((y,i)=>setTimeout(()=>{if(G&&G.mode==='ch1'&&CINE){ch1SV(xs[i],y);sfx('off');G.shake=.25;}},i*260));}},
-  {line:'Au bout de la rue, une marée noire, épaisse comme de l\'encre. Et dans l\'encre… des silhouettes au visage parfaitement lisse.'},
-  {line:'Le Cauchemar… Et ça, ce sont les Sans-Visages. Tu n\'as pas de quoi te battre contre eux. Cours ! Monte sur le toit !',who:'oriel',on:()=>{CINE.cam={x:p.x,y:p.y};CINE.zm=1.05;}},
-  {d:1,fn:e=>{$('cnFade').style.opacity=e;},end:()=>{toRoof();G.dark=.2;CINE.cam={x:G.player.x+80,y:G.player.y-40};CINE.zs=1.15;CINE.zm=1.15;}},
-  {d:1,fn:e=>{$('cnFade').style.opacity=1-e;}},
-  {line:'Tu as passé ta première nuit sur un toit, dos à une cheminée. En bas, la marée montait, étage après étage.'},
-  {line:'Pose ton Éclat contre la cheminée. Sa lumière les repousse : vise-les, et tiens jusqu\'à l\'aube. Je surveille la marée !',who:'oriel',on:()=>{CINE.zm=1;}}
- ],()=>{if(!G.roof)toRoof();$('cnFade').style.opacity=0;G.dark=0;const L=G.lamps[0];G.ph=3;G.phT=0;G.waveT=3;G.wave=0;L.hp=L.max=260;setHudLabels();say('Les voilà, ils grimpent ! Repousse-les avec ta lumière !');G.sayT=4;});}
-function cineEndCh1(){const im=$('cnImg');
+  {on:()=>scene('eclat',{kb:[0,1,1.22,0,-2,1.05],dur:18,fx:'sparks'}),line:'Tu as fermé les yeux et tu as pensé à quelque chose de vrai : l\'odeur du pain chaud, le matin, à la boulangerie où tu allais enfant.'},
+  {line:'Quand tu les as rouverts, il y avait une petite pierre lumineuse dans ta main, comme un morceau d\'aube. Un Éclat de Songe.'},
+  {line:'Tu l\'as posé dans le réverbère. La lampe s\'est allumée. Et autour d\'elle, la couleur est revenue.'},
+  {line:'Attends… Tu sens ça ?',who:'oriel',on:()=>scDim(.55)},
+  {d:1.8,on:()=>{scene('maree',{kb:[0,5,1.28,0,0,1.05],dur:16,fx:'ink'});tone(80,2,'sawtooth',.05,45);scShake();buzz([30,40,60]);}},
+  {line:'Puis le ciel a changé. Au bout de la rue, quelque chose montait : une marée noire, épaisse comme de l\'encre, qui glissait sur les pavés sans un bruit.'},
+  {line:'Et dans l\'encre, des formes se levaient. Grandes, maigres. Au visage parfaitement lisse. Pas d\'yeux, pas de bouche. Rien.'},
+  {line:'Le Cauchemar… Et ça, ce sont les Sans-Visages. Ne reste pas là. Cours ! Monte sur le toit !',who:'oriel'},
+  {on:()=>scene('toit',{kb:[-4,0,1.16,2,0,1.05],dur:18,fx:'ink'}),line:'Tu as passé ta première nuit sur un toit, dos à une cheminée. En bas, la marée montait, étage après étage.'},
+  {line:'Pose ton Éclat contre la cheminée. Sa lumière les repousse. Vise-les, et tiens jusqu\'à l\'aube. Je surveille la marée !',who:'oriel'},
+  {d:1,fn:e=>{$('cnFade').style.opacity=e;},end:()=>{scOff();toRoof();G.dark=0;}},
+  {d:1,fn:e=>{$('cnFade').style.opacity=1-e;}}
+ ],()=>{scOff();if(!G.roof)toRoof();$('cnFade').style.opacity=0;G.dark=0;const L=G.lamps[0];G.ph=3;G.phT=0;G.waveT=3;G.wave=0;L.hp=L.max=260;setHudLabels();say('Les voilà, ils grimpent ! Repousse-les avec ta lumière !');G.sayT=4;});}
+function cineEndCh1(){scPre(['aube','reveil']);
  cine([
-  {d:1.6,on:()=>{im.src=STIMG.c5;im.style.transition='opacity 1.6s ease';im.style.transform='scale(1.08)';im.style.opacity=1;},fn:e=>{im.style.transform='scale('+(1.08-e*.04)+')';}},
-  {line:'Quand le ciel a pâli, la marée s\'est retirée. Tu t\'es réveillé dans ton lit, le cœur battant.',fn:(e,t)=>{im.style.transform='scale('+(1.04-Math.min(t,8)*.004)+')';}},
+  {d:1.2,on:()=>{scene('aube',{kb:[0,3,1.16,0,0,1.03],dur:16,fx:'dawn'});}},
+  {line:'Quand le ciel a pâli, la marée s\'est retirée. Les Sans-Visages se sont dissous comme de la fumée.'},
+  {line:'Tu as tenu, Rêveur. Demain soir, je t\'attendrai ici.',who:'oriel'},
+  {on:()=>scene('reveil',{kb:[2,2,1.22,0,0,1.06],dur:18,fx:'motes'}),line:'Tu t\'es réveillé dans ton lit, le cœur battant.'},
   {line:'Un rêve, évidemment.'},
-  {line:'Sauf que, pendant quelques secondes, le bout de tes doigts brillait encore…',fn:(e,t)=>{im.style.transform='scale('+(1.0+t*.01)+')';}}
- ],()=>{im.style.opacity=0;finish(true);});}
-/* ---------- chapitre 2 : Pip ---------- */
+  {line:'Sauf que, pendant quelques secondes, le bout de tes doigts brillait encore…'}
+ ],()=>{scOff();finish(true);});}
 function ch2Shard(x,y){G.shards.push({x,y,ph:Math.random()*6});}
 function ch2Carrier(x,y){const u=ch1SV(x,y);u.carryS=1;u.reveal=1e9;return u;}
-function cineCh2(){const p=G.player,l=G.lamps[0];
+function cineCh2(){const p=G.player,c=CITYK();scPre(['rue_'+c,'pip','statue','eveil','leg_'+myLeg()]);
  cine([
-  {d:1.2,on:()=>{$('cnFade').style.opacity=1;CINE.cam={x:l.x,y:l.y};CINE.zm=1.3;CINE.zs=1.3;cam.x=l.x;cam.y=l.y;},fn:e=>{$('cnFade').style.opacity=1-e;}},
-  {line:'La nuit suivante, tu es revenu au même endroit. Et le réverbère brillait toujours.'},
-  {line:'Tu vois ? Tu n\'as pas rêvé ce rêve-là.',who:'oriel',on:()=>{CINE.cam={x:p.x,y:p.y};}},
-  {line:'Les Éclats se cachent partout : dans un souvenir, dans un lieu que tu aimes… Et les Sans-Visages en gardent prisonniers. Ceux-là brillent sur leur tête.',who:'oriel',on:()=>{CINE.zm=.95;CINE.cam={x:(p.x+900)/2,y:p.y};}},
-  {line:'Ramasse-les. Il nous en faudra beaucoup.',who:'oriel',on:()=>{CINE.zm=1;CINE.cam={x:p.x,y:p.y};}}
- ],()=>{$('cnFade').style.opacity=0;G.ph=10;G.phT=0;say('Les Éclats brillent : va les chercher.');G.sayT=4;});}
-function cinePip(){const p=G.player,P=G.pip;
+  {d:1.4,on:()=>{$('cnFade').style.opacity=1;scene('rue_'+c,{kb:[0,3,1.18,0,0,1.04],dur:18});},fn:e=>{$('cnFade').style.opacity=1-e;}},
+  {line:'La nuit suivante, tu t\'es endormi… et tu es revenu au même endroit.'},
+  {line:'Le réverbère brillait toujours. Tu n\'avais donc pas rêvé ce rêve-là.'},
+  {on:()=>scene('oriel',{kb:[0,2,1.06,0,0,1.0],dur:18,fx:'sparks',pos:'center 12%'}),line:'Te revoilà ! Je savais que tu reviendrais.',who:'oriel'},
+  {line:'Les Éclats se cachent partout : dans un souvenir précis, dans un lieu que tu aimes… Et les Sans-Visages en gardent prisonniers. Ceux-là brillent au-dessus de leur tête.',who:'oriel'},
+  {line:'Ramasse-les, rue après rue. Il nous en faudra beaucoup.',who:'oriel'},
+  {d:1,fn:e=>{$('cnFade').style.opacity=e;},end:()=>{scOff();cam.x=p.x;cam.y=p.y;}},
+  {d:1,fn:e=>{$('cnFade').style.opacity=1-e;}}
+ ],()=>{scOff();$('cnFade').style.opacity=0;G.ph=10;G.phT=0;say('Les Éclats brillent : va les chercher.');G.sayT=4;});}
+function cinePip(){const p=G.player;
  cine([
-  {line:'Rue après rue, les Échos reprenaient des couleurs. Ils ne parlaient pas encore, mais ils te regardaient passer.',on:()=>{CINE.cam={x:P.x,y:P.y};CINE.zm=1.35;}},
-  {line:'Le premier à te parler fut un enfant, assis en haut d\'une échelle, contre un réverbère éteint.'},
+  {d:1,fn:e=>{$('cnFade').style.opacity=e;},end:()=>{scene('pip',{kb:[0,2,1.08,0,0,1.0],dur:20,cut:true,pos:'center 20%'});}},
+  {d:1,fn:e=>{$('cnFade').style.opacity=1-e;}},
+  {line:'Rue après rue, les Échos reprenaient des couleurs. Ils ne parlaient pas encore, mais ils te regardaient passer.'},
+  {line:'Le premier à te parler fut un enfant, assis en haut d\'une échelle, contre un réverbère éteint. Une perche d\'allumeur beaucoup trop grande pour lui.'},
   {line:'T\'es en retard. Ça fait cent ans que j\'attends quelqu\'un pour m\'aider.',who:'pip'},
-  {line:'Pip… C\'est l\'Écho de tous les allumeurs de réverbères qui ont jamais existé. Chaque ville du Songe a son Pip.',who:'oriel'},
-  {line:'Je connais le nom de chaque rue, chaque raccourci. Viens, je vais te montrer quelque chose.',who:'pip',on:()=>{P.st='follow';}},
-  {d:2.2,on:()=>{CINE.cam={x:G.statue.x,y:G.statue.y};CINE.zm=1.3;}},
-  {line:'La vieille statue, couverte de mousse grise. Tu ne l\'avais jamais vraiment regardée dans la vraie vie.'},
+  {line:'Pip… C\'est l\'Écho de tous les allumeurs de réverbères qui ont jamais existé. Chaque ville du Songe a son Pip, et c\'est toujours le même.',who:'oriel'},
+  {line:'Je connais le nom de chaque rue, chaque raccourci, chaque passage secret. Viens, je vais te montrer quelque chose.',who:'pip'},
+  {on:()=>scene('statue',{kb:[0,2,1.2,0,-1,1.04],dur:20,fx:'motes'}),line:'Au milieu de la place, une vieille statue couverte de mousse grise. Tu ne l\'avais jamais vraiment regardée, dans la vraie vie.'},
   {line:'Ici, c\'est le cœur du quartier. Quelqu\'un dort là-dedans depuis très longtemps. Il faut sept Éclats pour le réveiller.',who:'pip'},
-  {line:'Sept ? Alors on continue. Je suis avec toi.',who:'oriel',on:()=>{CINE.cam={x:p.x,y:p.y};CINE.zm=1;}}
- ],()=>{G.pip.st='follow';G.ph=11;G.phT=0;G.waveT=2;});}
+  {line:'Sept ? Alors on continue. On est avec toi.',who:'oriel'},
+  {d:1,fn:e=>{$('cnFade').style.opacity=e;},end:()=>{scOff();cam.x=p.x;cam.y=p.y;}},
+  {d:1,fn:e=>{$('cnFade').style.opacity=1-e;}}
+ ],()=>{scOff();$('cnFade').style.opacity=0;G.pip.st='follow';G.ph=11;G.phT=0;G.waveT=2;});}
 function becomeLegend(){const p=G.player,k=myLeg(),x=G.statue.x,y=G.statue.y+60;p.leg=k;p.trio=[k];spawn(p);p.x=p.px=x;p.y=p.py=y;p.shield=0;G.statue=null;buildTrio();}
-function cineWake(){const p=G.player,S=G.statue,O=LG();
+function becomeLegend(){const p=G.player,k=myLeg(),x=G.statue.x,y=G.statue.y+60;p.leg=k;p.trio=[k];spawn(p);p.x=p.px=x;p.y=p.py=y;p.shield=0;G.statue=null;buildTrio();}
+function cineWake(){const p=G.player,O=LG(),k=myLeg();
  cine([
-  {line:'Pose les sept Éclats sur la pierre. Un par un.',who:'pip',on:()=>{CINE.cam={x:S.x,y:S.y};CINE.zm=1.35;}},
-  {d:2.4,on:()=>{G.fly=0;tone(330,2.2,'sine',.04,660);},fn:e=>{G.fly=e;G.shake=Math.max(G.shake||0,.05+.1*e);if(Math.random()<.5)G.fxs.push({x:S.x+(Math.random()-.5)*50,y:S.y-20-Math.random()*60,t:0,type:'spark',col:'#c8cfc8',vx:(Math.random()-.5)*160,vy:-40-Math.random()*120});}},
-  {d:.9,on:()=>{G.pfl={t:0,c:'#ffe2a0'};G.shake=.4;buzz([60,40,90]);tone(110,.7,'sawtooth',.08,55);for(let i=0;i<30;i++)G.fxs.push({x:S.x,y:S.y-40,t:0,type:'spark',col:i%2?'#9aa596':'#ffe2a0',vx:(Math.random()-.5)*400,vy:(Math.random()-.5)*300});G.fxs.push({x:S.x,y:S.y,t:0,type:'burst',col:'#ffe2a0'});},end:()=>{S.stone=false;G.fly=null;sfx('win');}},
-  {line:'Au septième, la mousse tomba en poussière, la pierre se fendit, et une silhouette en sortit, couverte de la poussière des siècles. Ta première légende.'},
+  {d:1,fn:e=>{$('cnFade').style.opacity=e;},end:()=>{scene('statue',{kb:[0,0,1.1,0,-2,1.2],dur:12,cut:true,fx:'sparks'});}},
+  {d:1,fn:e=>{$('cnFade').style.opacity=1-e;}},
+  {line:'Vas-y. Pose les sept Éclats sur la pierre. Un par un.',who:'pip'},
+  {d:2.2,on:()=>{tone(330,2.2,'sine',.04,660);},fn:e=>{if(Math.random()<.08)scShake();}},
+  {d:1.2,on:()=>{scene('eveil',{kb:[0,0,1.25,0,0,1.05],dur:14,fx:'sparks',cut:true});scFlash();scShake();buzz([60,40,90]);tone(110,.8,'sawtooth',.08,55);tone(880,.6,'triangle',.05,1320,.1);}},
+  {line:'Au septième, la mousse tomba en poussière, la pierre se fendit… et une silhouette en sortit, couverte de la poussière des siècles.'},
+  {on:()=>{scDim(.35);scLeg(k);tone(523,.4,'triangle',.05);tone(784,.6,'triangle',.05,null,.2);},line:'Ta première légende. '+O.nom+', '+O.d.charAt(0).toLowerCase()+O.d.slice(1)+'. Quelqu\'un de ton peuple.'},
   {line:'Combien de temps ai-je dormi ?',who:'leg'},
   {line:'Trop longtemps. Mais on a besoin de toi.',who:'pip'},
   {line:O.rev.replace(/^« | »$/g,''),who:'leg'},
-  {line:'Tu t\'es souvenu de moi. C\'est un pacte. Désormais, quand tu m\'appelleras, je viendrai.',who:'leg',on:()=>{G.pfl={t:0,c:'#7fe6d6'};}},
+  {line:'Tu t\'es souvenu de moi. C\'est un pacte. Désormais, quand tu m\'appelleras, je viendrai.',who:'leg',on:()=>{scFlash('#bff3ea');tone(659,.8,'sine',.05);}},
   {line:'Un Pacte de Souvenir. Maintenant, c\'est '+ELLE()+' qui se battra pour toi. Toi, tu deviens sa lumière, juste au-dessus.',who:'oriel'},
-  {line:'Ce soir-là, quand la marée revint, tu n\'étais plus seul.',on:()=>{becomeLegend();CINE.cam={x:G.player.x,y:G.player.y};CINE.zm=1;}}
- ],()=>{if(G.statue){S.stone=false;becomeLegend();}G.fly=null;G.ph=14;G.phT=0;G.night=G.nightMax=45;G.tide=WW+160;G.waveT=3;G.wave=0;const L=G.lamps[0];L.hp=L.max=260;setHudLabels();say('Montre-leur, '+O.nom+' ! Protège le réverbère jusqu\'à l\'aube.');G.sayT=4;});}
-function cineEndCh2(){const im=$('cnImg'),O=LG();
+  {line:'Ce soir-là, quand la marée revint, tu n\'étais plus seul.'},
+  {d:1,fn:e=>{$('cnFade').style.opacity=e;},end:()=>{scOff();if(G.statue)becomeLegend();cam.x=G.player.x;cam.y=G.player.y;}},
+  {d:1,fn:e=>{$('cnFade').style.opacity=1-e;}}
+ ],()=>{scOff();$('cnFade').style.opacity=0;if(G.statue)becomeLegend();G.fly=null;G.ph=14;G.phT=0;G.night=G.nightMax=45;G.tide=WW+160;G.waveT=3;G.wave=0;const L=G.lamps[0];L.hp=L.max=260;setHudLabels();say('Montre-leur, '+O.nom+' ! Protège le réverbère jusqu\'à l\'aube.');G.sayT=4;});}
+function cineEndCh2(){const O=LG();scPre(['aube','reveil']);
  cine([
-  {d:1.6,on:()=>{im.src=STIMG.c5;im.style.transition='opacity 1.6s ease';im.style.transform='scale(1.08)';im.style.opacity=1;},fn:e=>{im.style.transform='scale('+(1.08-e*.04)+')';}},
-  {line:'Au matin, tu t\'es réveillé dans ton lit.'},
+  {d:1.2,on:()=>scene('aube',{kb:[0,3,1.16,0,0,1.03],dur:16,fx:'dawn'})},
+  {line:'À l\'aube, '+O.nom+' a posé la main sur ton épaule. « Repose-toi, Rêveur. Je serai là. »'},
+  {on:()=>scene('reveil',{kb:[2,2,1.22,0,0,1.06],dur:18,fx:'motes'}),line:'Au matin, tu t\'es réveillé dans ton lit.'},
   {line:'Sur ton épaule, là où '+O.nom+' avait posé la main, ta peau était encore tiède.'},
-  {line:'Et quelque part dans le Songe, une statue vide attendait ton retour.',fn:(e,t)=>{im.style.transform='scale('+(1.0+t*.01)+')';}}
- ],()=>{im.style.opacity=0;finish(true);});}
+  {line:'Et quelque part dans le Songe, une statue vide attendait ton retour.'}
+ ],()=>{scOff();finish(true);});}
 function newCh1(){const c2=G_CHAP===2;G=baseG(c2?'ch2':'ch1');G.mode='ch1';G.chap=c2?2:1;const p=mkUnit(0,'reveur',true,1);p.trio=['reveur'];p.x=p.px=c2?420:170;p.y=p.py=560;p.ang=0;p.shield=0;G.player=p;G.units.push(p);
  G.eclUsed=true;G.botEcl=9e9;G.time=9999;G.ph=c2?9:0;G.phT=0;G.colR=0;G.tide=WW+160;G.night=G.nightMax=75;G.wave=0;G.waveT=4;G.roof=null;G.inkA=0;G.dark=0;G.greyX=0;G.echoA=1;
  G.echoes=[[300,300],[520,820],[760,260],[880,840],[1120,250],[1250,820],[1500,320],[1620,760],[690,560]].map(([x,y],i)=>({x,y,lit:false,ph:i*1.7}));
