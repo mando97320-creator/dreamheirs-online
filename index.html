@@ -44,9 +44,9 @@ if(R){
   const run=A.Running||Object.values(A)[0],walk=A.Walking||run;let atk=null;const ac=b.g.animations.find(c=>c.name==='Attack');if(ac){atk=mx.clipAction(THREE.AnimationUtils.subclip(ac,'hit',8,33,24));atk.setLoop(THREE.LoopOnce,1);atk.clampWhenFinished=false;atk.timeScale=2.2;atk.setEffectiveWeight(0);}
   run.play();walk.play();walk.timeScale=0;walk.time=walk.getClip().duration*.25;run.setEffectiveWeight(0);walk.setEffectiveWeight(1);
   return{root,mats,mx,run,walk,atk,aw:0,as:null,seen:0,lx:null,ly:null,sp:0,ry:null,mw:0,fl:-1,al:1};}
- const PG=new THREE.Group();scene.add(PG);const PH={p_column:150,p_crates:105,p_statue:125,p_tower:175,p_stall:125};
+ const PG=new THREE.Group();scene.add(PG);const PH={p_column:190,p_crates:140,p_statue:165,p_tower:220,p_stall:165};
  window.D3={on:true,
-  setProps(list){for(const it of list)if(!BASE[it.k])return false;PG.clear();for(const it of list){const b=BASE[it.k],o=b.g.scene.clone(true);const bb=new THREE.Box3().setFromObject(b.g.scene),sz=bb.getSize(new THREE.Vector3());const sc=Math.min(it.w/sz.x,(it.h/SN)/sz.z,PH[it.k]/(sz.y*CS))*1.05;o.scale.setScalar(sc);o.position.set(it.x-(bb.min.x+sz.x/2)*sc,-bb.min.y*sc,(it.y/SN)-(bb.min.z+sz.z/2)*sc);o.traverse(n=>{if(n.isMesh){n.frustumCulled=false;}});PG.add(o);}return true;},_I:INST,ready:k=>!!BASE[k],
+  setProps(list){for(const it of list)if(!BASE[it.k])return false;PG.clear();for(const it of list){const b=BASE[it.k],o=b.g.scene.clone(true);const bb=new THREE.Box3().setFromObject(b.g.scene),sz=bb.getSize(new THREE.Vector3());const sc=Math.min(it.w/sz.x,(it.h/SN)/sz.z,PH[it.k]/(sz.y*CS))*1.3;o.scale.setScalar(sc);o.position.set(it.x-(bb.min.x+sz.x/2)*sc,-bb.min.y*sc,(it.y/SN)-(bb.min.z+sz.z/2)*sc);o.traverse(n=>{if(n.isMesh){n.frustumCulled=false;const m=n.material=n.material.clone();if(m.map&&m.emissive){m.emissive.setScalar(1);m.emissiveMap=m.map;m.emissiveIntensity=.45;m.needsUpdate=true;}}});PG.add(o);}return true;},_I:INST,ready:k=>!!BASE[k],
   begin(cx,cy,zoom,W,H,DPR,sh,sv){fr++;const n=performance.now();dt=Math.min(.1,(n-last)/1000);last=n;
    const d=Math.min(DPR,2);if(W!==sw||H!==shh||d!==sdpr){sw=W;shh=H;sdpr=d;R.setPixelRatio(d);R.setSize(W,H,false);}
    cam.left=-W/2/zoom;cam.right=W/2/zoom;cam.top=H/2/zoom;cam.bottom=-H/2/zoom;cam.updateProjectionMatrix();
