@@ -1324,7 +1324,7 @@ function updCh3a(dt){const p=G.player;
   {line:'Le cœur de la ville. Pas encore. D\'abord, le Marché.',who:'oriel',on:()=>mus('gris')},
   {line:'Tu sens ? Une odeur de soupe. Ici, où plus rien n\'a de goût… Suis-la vite, avant qu\'elle s\'efface !',who:'oriel'}
  ],()=>{G.ph=201;G.phT=0;setHudLabels();m3Guard(1);say('Suis l\'odeur avant qu\'elle disparaisse. Les Sans-Visages la mangent !');G.sayT=4;mus('maree');});return;}
- if(G.ph===201){const w=M3W[G.wi];G.scent-=dt*6.5;
+ if(G.ph===201){const w=M3W[G.wi];if(!G.units.some(u=>u.sv&&!u.dead&&Math.hypot(u.x-p.x,u.y-p.y)<260))G.scent-=dt*4.5;
   const gd=G.units.filter(u=>u.sv&&!u.dead&&u.guard===G.wi&&Math.hypot(u.x-w[0],u.y-w[1])<240);const blocked=gd.length>0;
   G.hint=blocked?{t:'Chasse le Sans-Visage qui mange l\'odeur !',x:gd[0].x,y:gd[0].y,c:'#ff5f7a'}:{t:G.wi<5?'Suis l\'odeur de soupe':'La marmite !',x:w[0],y:w[1],c:'#ffe2a0'};
   if(Math.random()<dt*(blocked?4:14))G.fxs.push({x:w[0]+(Math.random()-.5)*30,y:w[1]-10,t:0,type:'spark',col:blocked?'#b06cff':'#fff0c8',vx:(Math.random()-.5)*20,vy:-50});
