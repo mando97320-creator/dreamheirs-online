@@ -932,7 +932,7 @@ function ezraLegs(){const mine=myLeg();return['kitsune','viking','jaguar','griot
 function newCh6(){chBase('ch6',6,950,820,100);G.ezra={x:950,y:200,legs:ezraLegs(),i:0};G.duel=null;setPr(0,'Duel');}
 function ezraSpawn(){const E=G.ezra,k=E.legs[E.i];const u=mkUnit(1,k,false,1);u.trio=[k];u.max=u.hp=u.max*1.5;u.x=u.px=950;u.y=u.py=330;u.ezra=true;G.units.push(u);G.duel=u;G.fxs.push({x:u.x,y:u.y,t:0,type:'ring',col:'#c8a0ff',r:160});txt(u,LORE[k].nom,'#c8a0ff');}
 function updCh6(dt){const p=G.player,E=G.ezra;
- if(G.ph===60){G.ph=60.5;cineCh6();return;}
+ if(G.ph===60){G.ph=60.5;(G.sub===2?cineCh6short:cineCh6)();return;}
  if(G.ph===61){const u=G.duel;G.lamps[0].hp=G.lamps[0].max;p.hp=Math.max(p.hp,p.max*.1);p.dead=false;
   if(u&&!u.dead&&u.hp<u.max*.22){if(E.i<E.legs.length-1){u.dead=true;G.fxs.push({x:u.x,y:u.y,t:0,type:'burst',col:'#c8a0ff'});E.i++;ezraSpawn();say('Ezra invoque '+LORE[E.legs[E.i]].nom+' !');G.sayT=2.5;}else u.hp=u.max*.22;}
   if(u&&u.dead&&E.i<E.legs.length-1){E.i++;ezraSpawn();}
@@ -948,7 +948,7 @@ function cineCh6(){cine([
   {line:'Ezra. Tout le Songe le connaissait : le Rêveur qui avait rallumé le plus de villes, toujours premier au classement de la Coupe des Capitales.'},
   {line:'Un duel ? Montre-moi ce que vaut ta ville.',who:'ezra'}
  ],()=>{G.ph=61;G.phT=0;ezraSpawn();setHudLabels();say('Duel contre Ezra ! Tiens le plus longtemps possible.');G.sayT=4;mus('maree');});}
-function cineEndCh6(){cine([
+function cineEndCh6(){if(G.sub===2){cine([{line:()=>G.near?'Tu as perdu, évidemment. Mais pas de beaucoup, et Ezra s\'en est aperçu.':'Tu as perdu, évidemment. Mais Ezra avait l\'air intrigué.',on:()=>mus('aube')},{line:'Pas mal, pour quelqu\'un qui n\'a qu\'une ville.',who:'ezra'}],()=>finish(true));return;}cine([
   {line:()=>G.near?'Le duel dura quatre minutes. Tu as perdu, évidemment. Mais pas de beaucoup, et Ezra s\'en est aperçu.':'Le duel dura quatre minutes. Tu as perdu, évidemment. Mais Ezra avait l\'air intrigué.',on:()=>mus('aube')},
   {line:'Pas mal, pour quelqu\'un qui n\'a qu\'une ville.',who:'ezra'},
   {line:'Vous avez parlé jusqu\'au lever du jour, assis en haut des gradins. Il t\'a raconté Rome et son Colisée plein de gladiateurs fantômes, les fjords gelés du Nord, les pyramides qui chantent la nuit.'},
@@ -979,7 +979,7 @@ function cineCh7(){cine([
   {line:'La marée monta plus haut que jamais, jusqu\'aux Jardins suspendus que tu venais de rallumer, des terrasses de fleurs accrochées au-dessus de la ville.'},
   {line:'Les Sans-Visages arrivaient par centaines. Tes légendes tenaient la ligne.'}
  ],()=>{G.ph=71;G.phT=0;G.waveT=1;setHudLabels();say('Ils arrivent par la gauche ! Protège les Jardins !');G.sayT=4;mus('maree');});}
-function cinePipPris(){cine([
+function cinePipPris(){if(G.sub===0){cine([{line:'Et au milieu du chaos, tu as entendu Pip crier.',on:()=>{G.pip=null;}},{line:'La marée l\'avait pris.'},{line:'N\'y va pas ! Personne n\'entre dans le Cauchemar. Personne n\'en revient !',who:'oriel'}],()=>finish(true));return;}cine([
   {line:'Et au milieu du chaos, tu as entendu Pip crier.',on:()=>{G.pip=null;}},
   {line:'La marée l\'avait pris.'},
   {line:'N\'y va pas ! Personne n\'entre dans le Cauchemar. Personne n\'en revient !',who:'oriel'},
@@ -987,7 +987,7 @@ function cinePipPris(){cine([
   {line:'À l\'intérieur, il n\'y avait pas de haut, pas de bas, juste une encre froide et un silence total. Puis tu l\'as entendue : la mélodie. Quatre notes, simples, un peu fausses.',on:()=>berceuse()},
   {line:'La berceuse que tu avais toujours entendue juste avant de t\'endormir. Et au fond de l\'encre, très loin, tu as cru voir une porte, une simple porte en bois, entrouverte, avec de la lumière derrière.'}
  ],()=>{killSV();G.ph=72;G.phT=0;G.waveT=2;G.cauch=true;const p=G.player;p.x=p.px=900;p.y=p.py=230;G.pipT={x:300+Math.random()*1200,y:880,free:false};for(let i=0;i<4;i++)ch1SV(G.pipT.x+(Math.random()-.5)*220,G.pipT.y-60+(Math.random()-.5)*120);setHudLabels();say('Trouve Pip dans le noir. Il est tout au fond.');G.sayT=4;});}
-function cineEndCh7(){cine([
+function cineEndCh7(){if(G.sub===1){cine([{line:'Tu l\'as arraché à eux et tu as nagé vers le haut de toutes tes forces. Quand vous êtes ressortis, le jour se levait.',on:()=>{G.cauch=false;mus('aube');}},{line:'Pip respirait. Mais quelque chose avait changé.'}],()=>finish(true));return;}cine([
   {line:'Tu l\'as arraché à eux et tu as nagé vers le haut de toutes tes forces. Quand vous êtes ressortis, le jour se levait.',on:()=>{G.cauch=false;mus('aube');}},
   {line:'Pip respirait. Mais son visage était flou, comme une photo bougée. Et quand tu lui as demandé le nom de la rue où vous étiez, il t\'a regardé sans comprendre.'},
   {line:'Je sais plus. Je sais plus aucun nom.',who:'pip'},
@@ -1015,7 +1015,7 @@ function cineCh8(){cine([
   {line:'Elle indique l\'heure exacte à laquelle ta ville a été oubliée : le moment où le dernier habitant a cessé de rêver d\'elle.',who:'biblio'},
   {line:'Pour la remonter, il faut réparer chaque engrenage avec des Éclats. Les Sans-Visages en portent : bats-les, ramasse les Éclats et apporte-les aux engrenages.',who:'oriel'}
  ],()=>{G.ph=81;G.phT=0;G.waveT=1;setHudLabels();say('Bats les Sans-Visages qui portent des Éclats, puis apporte-les aux 4 engrenages.');G.sayT=5;mus('maree');});}
-function cineEndCh8(){cine([
+function cineEndCh8(){if(G.sub===2){cine([{line:'Les quatre engrenages tournaient. Il ne restait plus qu\'à enclencher le dernier rouage, tout en haut de la tour.',on:()=>mus('oriel')}],()=>finish(true));return;}cine([
   {line:'Quand la grande aiguille bougea enfin, toute la ville l\'entendit. Le temps recommença à passer dans le Songe.',on:()=>mus('aube')},
   {line:'Les nuits devinrent régulières, et la marée revint désormais chaque soir à heure fixe. Ta ville avait un rythme de nouveau : un cœur.'},
   {line:'J\'ai vu des milliers d\'horloges s\'arrêter. Tu es le premier que je vois en remettre une en marche.',who:'oriel'},
@@ -1042,7 +1042,7 @@ function cineCh9(){cine([
   {line:'Alors tout le monde est venu : Mamie Sel, le Bibliothécaire, les horlogers, les marins du Port. Et Pip, qui lisait lentement, en suivant les lettres du doigt, parce qu\'il réapprenait.'},
   {line:'Marche sur les pavés pour lire leurs noms. Les Sans-Visages vont essayer de les effacer !',who:'oriel'}
  ],()=>{G.ph=91;G.phT=0;G.waveT=3;setHudLabels();say('Marche sur les pavés pour lire les noms. Allume toute la place !');G.sayT=5;mus('maree');});}
-function cineEndCh9(){cine([
+function cineEndCh9(){if(G.sub===2){cine([{line:'Au lever du jour, la place entière brillait comme un champ d\'étoiles, et toutes tes légendes se tenaient côte à côte au centre, éclairées par en dessous.',on:()=>mus('aube')}],()=>finish(true));return;}cine([
   {line:'Au lever du jour, la place entière brillait comme un champ d\'étoiles, et toutes tes légendes se tenaient côte à côte au centre, éclairées par en dessous.',on:()=>mus('aube')},
   {line:'C\'est à ce moment-là, dans ce moment parfait, qu\'un Éclat énorme est né au milieu de la place, gros comme un cœur.',on:()=>{G.bigE=1;}},
   {line:'Et Oriel l\'a absorbé.',on:()=>{G.bigE=2;mus('gris');}},
@@ -1072,16 +1072,16 @@ function cineCh10(){cine([
   {line:'C\'était un lieutenant atlante, mais la mer l\'avait abîmé : son armure de corail était couverte d\'algues noires, son corps à moitié fait d\'eau.'},
   {line:'Il était entouré d\'un tourbillon qui aspirait les couleurs de toute la ville. C\'était lui qui retenait ton monument au fond du Cauchemar.'}
  ],()=>{if(!G.boss10||G.boss10.dead)noyeSpawn(1600);G.ph=101;G.phT=0;setHudLabels();say('Le Noyé attaque ! Tiens bon.');G.sayT=3;mus('maree');});}
-function cineNoyeN1(){cine([
+function cineNoyeN1(){if(G.sub===1){cine([{line:'Le combat dura trois nuits. La première, tu as perdu.',on:()=>mus('gris')}],()=>finish(true));return;}cine([
   {line:'Le combat dura trois nuits. La première, tu as perdu.',on:()=>mus('gris')},
   {line:'Son tourbillon le protège. Brise les quatre piliers d\'eau autour de lui, et il ne pourra plus se cacher.',who:'oriel'}
  ],()=>{const p=G.player;p.hp=p.max;p.x=p.px=950;p.y=p.py=960;G.anchors=[[620,300],[1280,300],[620,660],[1280,660]].map(([x,y])=>({x,y,f:0,done:false}));G.ph=102;G.phT=0;G.waveT=3;say('Deuxième nuit : reste près des piliers d\'eau pour les briser.');G.sayT=4;mus('maree');});}
-function cineNoyeN2(){cine([
+function cineNoyeN2(){if(G.sub===2){cine([{line:'La deuxième nuit, tes légendes ont brisé son tourbillon.',on:()=>mus('oriel')}],()=>finish(true));return;}cine([
   {line:'La deuxième nuit, tes légendes ont brisé son tourbillon.',on:()=>mus('oriel')},
   {line:'La troisième nuit, avec Pip qui criait les noms des rues pour guider tes alliés dans le noir…'},
   {line:'Rue des Lilas ! À gauche ! Place du Marché, tout droit ! Je m\'en souviens, je m\'en souviens !',who:'pip'}
  ],()=>{const B=G.boss10;if(B){B.hp=B.max;}const p=G.player;p.hp=p.max;G.ph=103;G.phT=0;G.waveT=4;G.dark10=true;say('Troisième nuit : fais-le tomber à genoux !');G.sayT=4;mus('maree');});}
-function cineEndCh10(){cine([
+function cineEndCh10(){if(G.sub===3){cine([{line:'Le Noyé tomba à genoux.',on:()=>{G.dark10=false;mus('gris');}}],()=>finish(true));return;}cine([
   {line:'Il ne s\'est pas relevé. Il t\'a regardé, et sous les algues, tu as vu un visage jeune, presque un enfant.',on:()=>{G.dark10=false;mus('gris');}},
   {line:'Pardon. On voulait juste… qu\'on se souvienne de nous.',who:'noye'},
   {line:'Tu ne connaissais pas son nom. Personne ne le connaissait. Alors tu le lui as demandé.'},
@@ -1370,6 +1370,120 @@ function cineCh4short(){const L=LG();cine([
  ],()=>{G.ph=41;G.phT=0;G.waveT=2;$('cnFade').style.opacity=0;setHudLabels();say('Va près d\'une étagère blanche et reste-y pour raconter une histoire.');G.sayT=5;mus('maree');});}
 function cineEndCh4short(){cine([{d:1,on:()=>mus('aube')},{line:'Les étagères débordaient de mots et d\'images. Le Bibliothécaire passait de rayon en rayon en caressant les dos des livres.'},{line:'Merci. Mais il manque encore un livre. Celui qu\'on a enfermé, il y a très longtemps.',who:'biblio',on:()=>mus('gris')}],()=>finish(true));}
 function cineEndCh5short(){cine([{d:1,on:()=>mus('aube')},{line:'Les digues tenaient, la capitainerie brillait, les bateaux avaient retrouvé leurs couleurs.'},{line:'Ne te réjouis pas trop vite. La mer n\'a pas dit son dernier mot.',who:'oriel',on:()=>mus('gris')}],()=>finish(true));}
+/* ===== Épisodes 6 à 10 : moteur de missions ===== */
+function misNew(chap,sub,px,py,cfg){chBase('ch'+chap,chap,px,py,100);G.sub=sub;G.ph=chap*100+sub*10;G.ph0=G.ph;G.mis=cfg;G.mt={i:0,done:[],f:[],hp:cfg.protect?cfg.protect.hp||100:0,sc:[0,0],off:0,bad:0};if(cfg.setup)cfg.setup();}
+function misDone(){const c=G.mis;G.ph=G.ph0+2;killSV();for(const u of G.units)if(u.atl&&!u.noye)u.dead=true;cine(c.end,()=>finish(true));}
+function updMis(dt){const c=G.mis,p=G.player,T=G.mt;G.lamps[0].hp=G.lamps[0].max;
+ if(G.ph===G.ph0){G.ph+=.5;if(c.mus)mus(c.mus);intro(c.intro,()=>{G.ph=G.ph0+1;G.phT=0;if(c.start)c.start();say(c.say||'');G.sayT=5;mus(c.mus2||'maree');});return;}
+ if(G.ph!==G.ph0+1){regen(dt);return;}
+ const waves=(n,every)=>{G.waveT-=dt;if(G.waveT<=0&&G.units.filter(u=>u.sv&&!u.dead&&!u.atl).length<n){G.waveT=every;svSpawnFar();}};
+ if(c.sv)waves(c.sv,c.svEvery||4);
+ if(c.type==='pts'){const P=c.pts;const next=c.order?[T.i]:P.map((_,i)=>i).filter(i=>!T.done.includes(i));
+  for(const i of next){const q=P[i];if(i>=P.length||T.done.includes(i))continue;if(dist(p,q)<(q.r||75)){T.done.push(i);T.i++;sfx('pick');if(q.line){say(q.line,q.who);G.sayT=5;}G.fxs.push({x:q.x,y:q.y-20,t:0,type:'ring',col:'#ffe2a0',r:90});break;}}
+  const nq=P.find((_,i)=>!T.done.includes(i));setPr(T.done.length/P.length,T.done.length+' / '+P.length);G.hint=nq&&(c.order||c.show)?{t:c.hint,x:nq.x,y:nq.y,c:'#ffe2a0'}:{t:c.hint,x:null};
+  if(T.done.length>=P.length&&!CINE)misDone();}
+ else if(c.type==='spots'){const S=c.spots;let n=0;const sv=G.units.filter(u=>u.sv&&!u.dead);
+  S.forEach((q,i)=>{T.f[i]=T.f[i]||0;if(T.f[i]>=1){n++;return;}if(dist(p,q)<95&&!sv.some(u=>dist(u,p)<150)){T.f[i]=Math.min(1,T.f[i]+dt/(c.fill||3));if(T.f[i]>=1){sfx('win');if(q.line){say(q.line,q.who);G.sayT=4;}G.fxs.push({x:q.x,y:q.y-20,t:0,type:'ring',col:'#ffe2a0',r:140});}}
+   for(const u of sv)if(dist(u,q)<60&&dist(u,p)>200)T.f[i]=Math.max(0,T.f[i]-dt/8);});
+  for(const u of sv){if(dist(u,p)<230)continue;let b=null,bd=1e9;S.forEach((q,i)=>{if(T.f[i]>0){const d=dist(u,q);if(d<bd){bd=d;b=q;}}});if(b&&bd>55){const a=Math.atan2(b.y-u.y,b.x-u.x);u.x+=Math.cos(a)*dt*70;u.y+=Math.sin(a)*dt*70;}}
+  setPr(n/S.length,n+' / '+S.length);G.colR=60+n/S.length*900;const nq=S.find((_,i)=>(T.f[i]||0)<1);G.hint=nq?{t:c.hint,x:nq.x,y:nq.y,c:'#ffe2a0'}:null;if(n>=S.length&&!CINE)misDone();}
+ else if(c.type==='survive'){const left=c.dur-G.phT;setPr(G.phT/c.dur,Math.ceil(Math.max(0,left))+' s');waves(c.svMax?Math.min(c.svMax,3+Math.floor(G.phT/12)):4,c.svEvery||2.4);
+  if(c.protect){const P=c.protect;for(const u of G.units.filter(u=>u.sv&&!u.dead)){if(dist(u,p)<180)continue;const a=Math.atan2(P.y-u.y,P.x-u.x),dd=dist(u,P);if(dd>55){u.x+=Math.cos(a)*dt*75;u.y+=Math.sin(a)*dt*75;}else T.hp=Math.max(0,T.hp-dt*(c.dps||7));}
+   if(c.protect.walk){const W=c.protect.walk;if(P.x<W.x){P.x+=dt*W.sp;}}
+   G.hint={t:c.hint,x:P.x,y:P.y,c:'#ffe2a0'};if(T.hp<=0){finish(false);return;}}else G.hint={t:c.hint,x:null};
+  if(p.hp<=1&&!c.protect){finish(false);return;}
+  if(left<=0&&!CINE)misDone();}
+ else if(c.type==='race'){T.sh=T.sh||[];if(T.sh.length<4&&Math.random()<dt*1.5)T.sh.push({x:200+Math.random()*1400,y:250+Math.random()*700});
+  const R=G.rival;let rb=null,rd=1e9;for(const s of T.sh){const d=Math.hypot(s.x-R.x,s.y-R.y);if(d<rd){rd=d;rb=s;}}if(rb){const a=Math.atan2(rb.y-R.y,rb.x-R.x);R.x+=Math.cos(a)*dt*(c.rsp||125);R.y+=Math.sin(a)*dt*(c.rsp||125);}
+  for(let i=T.sh.length-1;i>=0;i--){const s=T.sh[i];if(dist(p,s)<45){T.sh.splice(i,1);T.sc[0]++;sfx('pick');}else if(Math.hypot(s.x-R.x,s.y-R.y)<40){T.sh.splice(i,1);T.sc[1]++;}}
+  setPr(T.sc[0]/c.goal,'Toi '+T.sc[0]+' · '+c.rname+' '+T.sc[1]);G.hint={t:'Ramasse les Éclats avant '+c.rname,x:null};
+  if(T.sc[1]>=c.goal){finish(false);return;}if(T.sc[0]>=c.goal&&!CINE)misDone();}
+ else if(c.type==='follow'){const u=G.tgt;if(!u||u.dead){misDone();return;}u.stun=1e9;const W=c.path[T.i];if(W){const a=Math.atan2(W[1]-u.y,W[0]-u.x);u.x+=Math.cos(a)*dt*80;u.y+=Math.sin(a)*dt*80;u.px=u.x;u.py=u.y;u.ang=a;if(Math.hypot(W[0]-u.x,W[1]-u.y)<20)T.i++;}
+  const d=dist(p,u);if(d<140){T.bad+=dt*2;if(Math.random()<dt*2)txt(p,'Trop près !','#ff8a8a');}else if(d>480){T.bad+=dt;if(Math.random()<dt*2)txt(p,'Tu le perds !','#ff8a8a');}else T.bad=Math.max(0,T.bad-dt*.5);
+  setPr(T.i/c.path.length,'Filature');G.hint={t:'Suis-le de loin',x:u.x,y:u.y,c:'#c8a0ff'};if(T.bad>5){finish(false);return;}if(T.i>=c.path.length&&!CINE)misDone();}
+ else if(c.type==='boss'){const B=G.boss10;if(B){setPr(1-B.hp/B.max,Math.ceil(B.hp/B.max*100)+' %');G.hint={t:c.hint,x:B.x,y:B.y,c:'#ff5f7a'};B.swT=(B.swT||4)-dt;if(B.swT<=0){B.swT=5;G.fxs.push({x:B.x,y:B.y,t:0,type:'ring',col:'#c8a0ff',r:200});for(const a of G.units)if(a.team===0&&!a.dead&&dist(a,B)<200)damage(a,16,B);}
+   if((B.dead||B.hp<=1)&&!CINE)misDone();}if(p.hp<=p.max*.1){p.hp=p.max*.5;}}
+ else if(c.type==='dodge'){const C=c.center,ang=G.phT*(c.spin||.9);T.beams=[0,1,2].map(k=>ang+k*Math.PI*2/3);
+  const pa=Math.atan2(p.y-C.y,p.x-C.x),pd=dist(p,C);if(pd<c.len){for(const b of T.beams){const da=Math.abs(Math.atan2(Math.sin(pa-b),Math.cos(pa-b)));if(da*pd<26){p.x=p.px=c.from.x;p.y=p.py=c.from.y;sfx('off');say('Les aiguilles t\'ont rejeté en bas !');G.sayT=2;break;}}}
+  setPr(1-Math.min(1,dist(p,c.goal)/dist(c.from,c.goal)),'Montée');G.hint={t:c.hint,x:c.goal.x,y:c.goal.y,c:'#ffe2a0'};if(dist(p,c.goal)<70&&!CINE)misDone();}
+ regen(dt);}
+function drawMis(){if(!G||!G.mis||G.chap<6)return;const c=G.mis,T=G.mt,t=performance.now()/1000;
+ if(c.type==='pts')c.pts.forEach((q,i)=>{if(T.done.includes(i)){if(q.npc)drawNpc(q.npc,q.x,q.y+20,q.h||120,true,t);return;}if(q.npc){drawNpc(q.npc,q.x,q.y+20,q.h||120,false,t);}if(q.pip)pipDraw(q.x,q.y+20,true);ctx.save();ctx.globalAlpha=.55+.3*Math.sin(t*3+i);ctx.fillStyle=c.col||'#ffe2a0';ctx.beginPath();ctx.arc(q.x,q.y-(q.npc?140:30),8,0,7);ctx.fill();if(q.sign){ctx.fillStyle='#3a6a8a';ctx.fillRect(q.x-34,q.y-70,68,26);ctx.fillStyle='#f4ecd8';ctx.font='800 10px Manrope,sans-serif';ctx.textAlign='center';ctx.fillText(q.sign,q.x,q.y-53);}ctx.restore();});
+ if(c.type==='spots')c.spots.forEach((q,i)=>{const f=T.f[i]||0;ctx.save();ctx.globalAlpha=.4+.6*f;ctx.fillStyle=q.col||'#7fe6d6';ctx.beginPath();ctx.ellipse(q.x,q.y,46,22,0,0,7);ctx.fill();if(f>=1){for(let k=0;k<6;k++){ctx.fillStyle=['#ff8ac8','#ffd23c','#c8a0ff'][k%3];ctx.beginPath();ctx.arc(q.x+Math.cos(k+t)*30,q.y-10+Math.sin(k*2+t)*10,6,0,7);ctx.fill();}}ctx.globalAlpha=1;ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(q.x-36,q.y+28,72,6);ctx.fillStyle='#ffe2a0';ctx.fillRect(q.x-36,q.y+28,72*f,6);ctx.restore();});
+ if(c.type==='survive'&&c.protect){const P=c.protect;if(P.npc)drawNpc(P.npc,P.x,P.y+20,P.h||120,true,t);else if(P.pip)pipDraw(P.x,P.y+20);else if(P.eclat){const r=50+8*Math.sin(t*2);const g=ctx.createRadialGradient(P.x,P.y-40,4,P.x,P.y-40,r*2);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(1,'rgba(255,220,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(P.x,P.y-40,r*2,0,7);ctx.fill();}
+  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(P.x-40,P.y+30,80,7);ctx.fillStyle='#ffe2a0';ctx.fillRect(P.x-40,P.y+30,80*T.hp/(c.protect.hp||100),7);}
+ if(c.type==='race'){const R=G.rival;if(R)drawNpc(c.rnpc||'ezra',R.x,R.y,110,true,t);for(const s of T.sh||[]){ctx.fillStyle='#fff2c8';ctx.beginPath();ctx.moveTo(s.x,s.y-12);ctx.lineTo(s.x+7,s.y);ctx.lineTo(s.x,s.y+12);ctx.lineTo(s.x-7,s.y);ctx.closePath();ctx.fill();}}
+ if(c.type==='dodge'&&T.beams){const C=c.center;ctx.save();ctx.strokeStyle='rgba(60,40,20,.95)';ctx.lineCap='round';for(const b of T.beams){ctx.lineWidth=22;ctx.beginPath();ctx.moveTo(C.x,C.y);ctx.lineTo(C.x+Math.cos(b)*c.len,C.y+Math.sin(b)*c.len);ctx.stroke();}ctx.fillStyle='#e0b040';ctx.beginPath();ctx.arc(C.x,C.y,26,0,7);ctx.fill();ctx.fillStyle='rgba(255,226,160,.6)';ctx.beginPath();ctx.arc(c.goal.x,c.goal.y,40+5*Math.sin(t*3),0,7);ctx.fill();ctx.restore();}}
+function drawMisTop(){if(!G||!G.mis||G.chap<6)return;if(G.mis.dark&&G.ph===G.ph0+1){const p=G.player;darkVeil(G.mis.dark,p.x,p.y-30);}}
+const EPF={};
+/* ---------- CH6 · Le Théâtre (forme Classique) ---------- */
+EPN[6]=5;EPM[6]=['Les gradins vides','Le défi d\'Ezra','Le duel','En haut des gradins','La lumière froide'];EPL[6]=['Torches','Course','Duel','Récits','Survie'];
+EPF[6]=[
+ ()=>misNew(6,0,950,820,{type:'spots',mus:'oriel',intro:[{line:'Le Théâtre de ta ville était une arène, un cercle de gradins vides autour d\'une scène en pierre.'},{line:'C\'est ici que les Rêveurs se défient. Mais un Théâtre éteint n\'attire personne. Rallume ses torches.',who:'oriel'}],say:'Rallume les 5 torches du Théâtre.',hint:'Rallume les torches',fill:2.5,sv:3,
+  spots:[{x:420,y:300},{x:1480,y:300},{x:420,y:820},{x:1480,y:820},{x:950,y:180}].map(q=>Object.assign(q,{col:'#ff8a4c'})),end:[{line:'Les torches s\'allumèrent une à une. Et dans la lumière, quelqu\'un applaudissait déjà, assis en haut des gradins.',on:()=>mus('oriel')},{line:'Pas mal. Tu es le Rêveur de cette ville ? Moi, c\'est Ezra.',who:'ezra'}]}),
+ ()=>misNew(6,1,950,820,{type:'race',goal:10,rname:'Ezra',rnpc:'ezra',rsp:120,intro:[{line:'Avant de se battre, on se mesure. Le premier qui ramasse dix Éclats. D\'accord ?',who:'ezra'},{line:'Il avait à peu près ton âge, un manteau usé par les voyages, un sourire tranquille.'}],say:'Ramasse 10 Éclats avant Ezra !',setup:()=>{G.rival={x:1000,y:500};},
+  end:[{line:'Tu l\'as battu de justesse. Il a éclaté de rire.',on:()=>mus('oriel')},{line:'D\'accord, d\'accord. Maintenant, un vrai duel. Avec nos légendes.',who:'ezra'}]}),
+ ()=>{newCh6();G.sub=2;},
+ ()=>misNew(6,3,950,900,{type:'pts',order:true,mus:'aube',show:true,hint:'Monte les gradins avec Ezra',intro:[{line:'Vous avez parlé jusqu\'au lever du jour, assis en haut des gradins.'}],say:'Monte les gradins avec Ezra.',mus2:'aube',
+  pts:[{x:500,y:700,line:'Rome et son Colisée, plein de gladiateurs fantômes. Ils se battent encore, chaque nuit.',who:'ezra'},{x:700,y:400,line:'Les fjords gelés du Nord. La glace chante quand on marche dessus.',who:'ezra'},{x:1250,y:400,line:'Les pyramides qui chantent la nuit. Tu n\'as jamais rien entendu d\'aussi beau.',who:'ezra'},{x:1450,y:220,line:'Et puis il y a l\'Aube.',who:'ezra'}],
+  end:[{line:'Il paraît qu\'il existe un endroit, au bout du Songe. Le Rêveur qui l\'atteindra réveillera la Terre entière, pour toujours. Plus de Cauchemar, plus de Sans-Visages, plus jamais.',who:'ezra'},{line:'Moi, j\'irai. Seul s\'il le faut.',who:'ezra'},{line:'Pour ta ville. On se reverra en arène.',who:'ezra',on:()=>addEcl(30)},{line:'Il t\'a donné un Éclat rare, d\'une couleur que tu n\'avais jamais vue.'}]}),
+ ()=>misNew(6,4,950,560,{type:'survive',dur:45,dark:200,svMax:6,svEvery:2.2,mus:'gris',intro:[{line:'Quand Ezra fut parti, les torches du Théâtre faiblirent toutes en même temps.'},{line:'Oriel ne disait rien. Sa lumière était restée faible et froide.'}],say:'Oriel éclaire à peine. Tiens 45 secondes dans le noir !',hint:'Tiens dans le noir',
+  end:[{line:'Au matin, la lumière d\'Oriel revint doucement.',on:()=>mus('aube')},{line:'Oriel ne l\'aimait pas. Elle n\'a rien dit. Mais pendant tout le temps où Ezra était là, sa lumière était restée faible et froide.'},{line:'Pourquoi ?'}]})];
+/* ---------- CH7 · Les Jardins (forme Rupture) ---------- */
+EPN[7]=5;EPM[7]=['La nuit la plus longue','Dans la marée','Un nom par nuit','Les Jardins piétinés','D\'où viennent-ils ?'];EPL[7]=['Nuit','Cauchemar','Noms','Terrasses','Filature'];
+function enterCauch(){killSV();G.ph=72;G.phT=0;G.waveT=2;G.cauch=true;const p=G.player;p.x=p.px=900;p.y=p.py=230;G.pipT={x:300+Math.random()*1200,y:880,free:false};for(let i=0;i<4;i++)ch1SV(G.pipT.x+(Math.random()-.5)*220,G.pipT.y-60+(Math.random()-.5)*120);setHudLabels();say('Trouve Pip dans le noir. Il est tout au fond.');G.sayT=4;}
+EPF[7]=[
+ ()=>{newCh7();G.sub=0;},
+ ()=>{newCh7();G.sub=1;G.pip=null;G.ph=71.6;intro([{line:'Tu y es allé quand même.'},{line:'À l\'intérieur, il n\'y avait pas de haut, pas de bas, juste une encre froide et un silence total. Puis tu l\'as entendue : la mélodie. Quatre notes, simples, un peu fausses.',on:()=>berceuse()},{line:'Et au fond de l\'encre, très loin, tu as cru voir une porte, une simple porte en bois, entrouverte, avec de la lumière derrière.'}],enterCauch);},
+ ()=>misNew(7,2,900,560,{type:'pts',mus:'oriel',show:true,hint:'Lis les plaques de rue à Pip',intro:[{line:'Pip respirait. Mais son visage était flou, comme une photo bougée.'},{line:'Je sais plus. Je sais plus aucun nom.',who:'pip'},{line:'Alors tu as commencé à te souvenir des rues pour lui.'}],say:'Lis les plaques de rue à Pip, une par une.',mus2:'oriel',setup:()=>{G.pip={x:960,y:600,st:'follow'};},
+  pts:[{x:350,y:350,sign:'Rue des Lilas',line:'Rue… des… Lilas. Rue des Lilas ! Il y avait un chat roux, là.',who:'pip'},{x:1450,y:350,sign:'Place du Marché',line:'Place du Marché. Ça sent la soupe. Ça, je m\'en souviens.',who:'pip'},{x:350,y:850,sign:'Quai des Brumes',line:'Quai des Brumes… les bateaux, le soir. Oui.',who:'pip'},{x:1450,y:850,sign:'Allée des Jardins',line:'Allée des Jardins. C\'est ici. C\'est ici qu\'elle m\'a pris.',who:'pip'}],
+  end:[{line:'Chaque nom rendait un peu de netteté à son visage.'},{line:'Tu reviendras demain ? Tu m\'en apprendras un autre ?',who:'pip'}]}),
+ ()=>misNew(7,3,900,560,{type:'spots',mus:'oriel',intro:[{line:'La marée avait piétiné les Jardins suspendus. Les terrasses de fleurs n\'étaient plus que de la boue grise.'},{line:'Replante-les. Les fleurs se souviennent du soleil.',who:'oriel'}],say:'Replante les 4 terrasses de fleurs.',hint:'Replante la terrasse',fill:3,sv:3,svEvery:4,
+  spots:[{x:450,y:320},{x:1450,y:320},{x:450,y:820},{x:1450,y:820}].map(q=>Object.assign(q,{col:'#7ad35a'})),end:[{line:'Les terrasses refleurirent, accrochées au-dessus de la ville comme des lanternes de couleur.',on:()=>mus('aube')},{line:'Mais au bout du jardin, un Sans-Visage repartait vers la marée. Lentement. Comme s\'il rentrait chez lui.'}]}),
+ ()=>misNew(7,4,300,900,{type:'follow',mus:'gris',intro:[{line:'Ce matin-là, tu as compris ce que faisaient vraiment les Sans-Visages. Ils ne tuaient pas : ils faisaient oublier.'},{line:'Et tu t\'es demandé, pour la première fois, d\'où ils venaient.'},{line:'Suis-le. Mais de loin. S\'il te voit, il disparaîtra.',who:'oriel'}],say:'Suis le Sans-Visage sans t\'approcher, sans le perdre.',
+  setup:()=>{},start:()=>{const u=ch1SV(500,850);u.max=u.hp=9999;u.stun=1e9;u.reveal=1e9;G.tgt=u;},path:[[700,700],[1000,800],[1300,600],[1100,350],[1500,250],[1700,200]],
+  end:[{line:'Le Sans-Visage s\'arrêta au bord de la marée. Il resta longtemps immobile, à regarder l\'encre noire. Puis il y entra, doucement, comme on rentre chez soi.'},{line:'Pendant une seconde, tu as cru voir un visage sur lui. Un vrai visage, triste.'},{line:'D\'où viennent-ils ? Qui étaient-ils, avant ?'}]})];
+/* ---------- CH8 · L'Horloge (forme Enquête) ---------- */
+EPN[8]=5;EPM[8]=['L\'heure de l\'oubli','Rouille','Les engrenages','Les aiguilles','En haut de la tour'];EPL[8]=['Enquête','Boss','Engrenages','Montée','Oriel'];
+EPF[8]=[
+ ()=>misNew(8,0,950,980,{type:'pts',mus:'oriel',hint:'Trouve les ateliers des horlogers',intro:[{line:'Au centre de la vieille ville se dressait une tour avec une horloge immense, dont les aiguilles étaient arrêtées.'},{line:'Elle indique l\'heure exacte à laquelle ta ville a été oubliée. Pour la remonter, il faudra les horlogers. Leurs ateliers sont autour de la tour.',who:'biblio'}],say:'Trouve les 4 ateliers des horlogers et parle à leurs Échos.',sv:2,svEvery:6,
+  pts:[{x:350,y:250,line:'Une horloge ? Je réparais des montres, je crois. Toutes petites.'},{x:1550,y:250,line:'Les ressorts ! Il faut des ressorts tendus comme une corde de violon.'},{x:350,y:900,line:'Le grand engrenage… on l\'a perdu. Une chose rouillée l\'a emporté sous la tour.'},{x:1550,y:900,line:'Si la grande aiguille bouge, toute la ville l\'entendra. Ça, j\'en suis sûr.'}],
+  end:[{line:'Les quatre Échos des horlogers te suivirent jusqu\'au pied de la tour.'},{line:'Sous la tour, quelque chose grinçait. Quelque chose de rouillé.'}]}),
+ ()=>misNew(8,1,950,980,{type:'boss',mus:'gris',hint:'Bats Rouille',intro:[{line:'Sous la tour, un Sans-Visage énorme, couvert de rouille, serrait le grand engrenage contre lui comme un trésor.'},{line:'Il ne te le rendra pas. Il faudra le lui prendre.',who:'oriel'}],say:'Bats Rouille et reprends le grand engrenage !',sv:2,svEvery:7,
+  start:()=>{const u=ch1SV(950,420);u.boss=true;u.max=u.hp=700;u.reveal=1e9;G.boss10=u;},end:[{line:'Rouille s\'effondra dans un grand bruit de ferraille. Le grand engrenage roula jusqu\'à tes pieds.',on:()=>mus('oriel')},{line:'Il en faudra d\'autres. Et des Éclats pour chacun.',who:'oriel'}]}),
+ ()=>{newCh8();G.sub=2;},
+ ()=>misNew(8,3,950,1000,{type:'dodge',mus:'gris',hint:'Monte en haut de la tour',center:{x:950,y:560},len:420,spin:.8,from:{x:950,y:1000},goal:{x:950,y:120},intro:[{line:'Pour enclencher le dernier rouage, il fallait monter en haut de la tour. Mais les aiguilles s\'étaient remises à tourner, folles, sans s\'arrêter.'}],say:'Monte jusqu\'en haut sans te faire toucher par les aiguilles.',
+  end:[{line:'Tu es arrivé en haut. Tu as poussé le dernier rouage de toutes tes forces.'},{line:'Les aiguilles ralentirent… puis s\'arrêtèrent pile sur l\'heure juste.'}]}),
+ ()=>misNew(8,4,950,980,{type:'pts',order:true,show:true,mus:'aube',mus2:'aube',hint:'Rejoins Oriel',intro:[{line:'Quand la grande aiguille bougea enfin, toute la ville l\'entendit. Le temps recommença à passer dans le Songe.'},{line:'Les nuits devinrent régulières, et la marée revint désormais chaque soir à heure fixe. Ta ville avait un rythme de nouveau : un cœur.'}],say:'Rejoins Oriel en haut de la tour.',
+  pts:[{x:950,y:200}],end:[{line:'J\'ai vu des milliers d\'horloges s\'arrêter. Tu es le premier que je vois en remettre une en marche.',who:'oriel'},{line:'Des milliers ? Tu as quel âge, Oriel ?',who:'rev'},{line:'Je ne sais plus. C\'est ça, le problème avec le Songe. On finit par oublier même ça.',who:'oriel'}]})];
+/* ---------- CH9 · La Place des Noms (forme Calme) ---------- */
+EPN[9]=5;EPM[9]=['Tout le monde est venu','Lire avec Pip','Les millions de noms','Le grand Éclat','Ce que tout le monde a vu'];EPL[9]=['Échos','Pip','Noms','Éclat','Doute'];
+EPF[9]=[
+ ()=>misNew(9,0,950,1000,{type:'pts',mus:'oriel',mus2:'oriel',show:true,hint:'Va chercher les Échos',intro:[{line:'Le dernier quartier avant le cœur de la ville était une immense place pavée. Sur chaque pavé, un nom était gravé. Des millions de noms.'},{line:'Pour la rallumer, il faut les lire à voix haute, tous. Seul, tu n\'y arriveras jamais. Va chercher ceux que tu as aidés.',who:'oriel'}],say:'Va chercher les Échos que tu as aidés.',
+  pts:[{x:350,y:300,npc:'mamie',h:110,line:'Lire des noms ? J\'ai mes lunettes quelque part. J\'arrive, petit !',who:'mamie'},{x:1550,y:300,npc:'biblio',h:140,line:'Lire, c\'est mon métier. Enfin… c\'était.',who:'biblio'},{x:350,y:850,line:'Les horlogers viendront aussi. Ils ont une bonne vue, à force de regarder des rouages.'},{x:1550,y:850,line:'Le marin au bateau bleu se leva sans un mot et te suivit.'}],
+  end:[{line:'Alors tout le monde est venu : Mamie Sel, le Bibliothécaire, les horlogers, les marins du Port, des centaines d\'Échos qui avaient retrouvé leurs couleurs.'},{line:'Et Pip, qui lisait lentement, en suivant les lettres du doigt, parce qu\'il réapprenait.'}]}),
+ ()=>misNew(9,1,950,1000,{type:'survive',dur:40,svMax:5,svEvery:3,protect:{x:950,y:560,hp:100,pip:true},dps:6,mus:'oriel',hint:'Protège Pip pendant qu\'il lit',intro:[{line:'Pip voulait lire une rangée entière, tout seul. Il lisait lentement, en suivant les lettres du doigt.'},{line:'Ne les laisse pas me distraire, d\'accord ? Je dois aller jusqu\'au bout.',who:'pip'}],say:'Protège Pip pendant qu\'il lit sa rangée.',
+  end:[{line:'Il est arrivé au bout de la rangée. Le dernier nom, il l\'a lu sans hésiter.'},{line:'J\'ai réussi. Tout seul. Enfin, presque.',who:'pip'}]}),
+ ()=>{newCh9();G.sub=2;},
+ ()=>misNew(9,3,950,1000,{type:'survive',dur:40,svMax:7,svEvery:2,protect:{x:950,y:500,hp:100,eclat:true},dps:8,mus:'gris',hint:'Protège le grand Éclat',intro:[{line:'C\'est à ce moment-là, dans ce moment parfait, qu\'un Éclat énorme est né au milieu de la place, gros comme un cœur.'},{line:'Le Cauchemar l\'a senti. Ils arrivent de partout !',who:'oriel'}],say:'Protège le grand Éclat !',
+  end:[{line:'Les Sans-Visages reculèrent. L\'Éclat brillait toujours au milieu de la place.'},{line:'Et Oriel l\'a absorbé.',on:()=>mus('gris')},{line:'Sa lumière a grandi d\'un coup, si forte que tout le monde a dû se cacher les yeux. Quand tu as pu regarder de nouveau, l\'Éclat avait disparu.'},{line:'C\'était trop dangereux de le laisser là. Le Cauchemar l\'aurait senti. Je le garde pour le protéger.',who:'oriel'}]}),
+ ()=>misNew(9,4,950,560,{type:'pts',mus:'gris',mus2:'gris',show:true,hint:'Parle à ceux qui ont vu',intro:[{line:'Sur la place, personne ne parlait plus. Tout le monde avait vu.'}],say:'Parle à ceux qui ont vu Oriel absorber l\'Éclat.',
+  pts:[{x:400,y:350,npc:'mamie',h:110,line:'Elle l\'a mangé, petit. Je l\'ai vu. Elle l\'a mangé comme moi je mange ma soupe.',who:'mamie'},{x:1500,y:350,npc:'biblio',h:140,line:'Dans les vieux livres, il y a des histoires de lumières qui avalent les étoiles. Je n\'aime pas ces histoires.',who:'biblio'},{x:950,y:880,pip:true,line:'Elle a dit qu\'elle le protégeait. C\'est vrai, hein ? Elle dit toujours vrai, Oriel ?',who:'pip'}],
+  end:[{line:'Tu n\'as pas su quoi répondre à Pip.'},{line:'C\'était la première fois que tu la voyais faire ça. Ce ne serait pas la dernière.'}]})];
+/* ---------- CH10 · Le Noyé (forme Épique, 3 nuits) ---------- */
+EPN[10]=5;EPM[10]=['Le monument noyé','Première nuit','Deuxième nuit','Troisième nuit','Nérée'];EPL[10]=['Approche','Nuit 1','Nuit 2','Nuit 3','Le nom'];
+EPF[10]=[
+ ()=>misNew(10,0,950,1000,{type:'dodge',mus:'gris',hint:'Approche du monument',center:{x:950,y:560},len:460,spin:.6,from:{x:950,y:1000},goal:{x:950,y:120},intro:[{line:'Le cœur de la ville, c\'était son plus grand monument. Le tien était noyé sous la marée.'},{line:'Pour l\'atteindre, il fallait traverser le grand tourbillon qui tournait autour.'}],say:'Traverse le tourbillon sans te faire emporter.',
+  end:[{line:'Au sommet du monument attendait la forme sombre que tu voyais depuis le début.'},{line:'Le Noyé.'}]}),
+ ()=>{newCh10();G.sub=1;},
+ ()=>{newCh10();G.sub=2;G.ph=101.6;noyeSpawn(1600);intro([{line:'Deuxième nuit. Son tourbillon le protège. Brise les quatre piliers d\'eau autour de lui.',who:'oriel'}],()=>{const p=G.player;p.hp=p.max;G.anchors=[[620,300],[1280,300],[620,660],[1280,660]].map(([x,y])=>({x,y,f:0,done:false}));G.ph=102;G.phT=0;G.waveT=3;say('Reste près des piliers d\'eau pour les briser.');G.sayT=4;mus('maree');});},
+ ()=>{newCh10();G.sub=3;G.ph=102.6;noyeSpawn(1600);intro([{line:'La troisième nuit, avec Pip qui criait les noms des rues pour guider tes alliés dans le noir…'},{line:'Rue des Lilas ! À gauche ! Place du Marché, tout droit ! Je m\'en souviens, je m\'en souviens !',who:'pip'}],()=>{G.ph=103;G.phT=0;G.waveT=4;G.dark10=true;say('Fais-le tomber à genoux !');G.sayT=4;mus('maree');});},
+ ()=>misNew(10,4,950,560,{type:'pts',order:true,show:true,mus:'gris',mus2:'gris',hint:'Le pavé neuf, sur la Place des Noms',intro:[{line:'Il ne s\'est pas relevé. Il t\'a regardé, et sous les algues, tu as vu un visage jeune, presque un enfant.'},{line:'Pardon. On voulait juste… qu\'on se souvienne de nous.',who:'noye'},{line:'Nérée. Je m\'appelais Nérée.',who:'noye'}],say:'Grave le nom de Nérée sur un pavé neuf de la Place des Noms.',
+  pts:[{x:950,y:900,line:'Tu as gravé le nom, lettre après lettre : N, É, R, É, E.'}],end:[{line:'Le pavé s\'est allumé. Au sommet du monument, le Noyé a souri, puis il s\'est dissous en écume, doucement, en paix.',on:()=>mus('aube')},{line:'C\'était ça, le vrai pouvoir d\'un Rêveur : pas vaincre, mais se souvenir.'},{line:'Le monument est sorti de l\'eau. Ta ville entière s\'est illuminée d\'un coup, et pour la première fois depuis des siècles, la marée n\'est pas revenue ce soir-là.',on:()=>{G.colR=2600;}},{line:'Sur le mur du monument, une fresque était apparue : toutes les grandes civilisations du monde, disposées en cercle. Et au centre, plus grande et plus ancienne que toutes les autres, une ville entourée d\'anneaux d\'eau.'},{line:'L\'Atlantide n\'était pas au bord de l\'histoire. Elle était au milieu.'}]})];
+for(const c of [6,7,8,9,10]){NEWCH[c]=(c=>()=>{const s=G_SUB==null?epNext(c):G_SUB;G_SUB=null;EPF[c][Math.max(0,Math.min(4,s))]();})(c);}
+const UPD610=UPDCH;for(const c of [6,7,8,9,10]){const base=UPD610[c];UPDCH[c]=(b=>dt=>{if(G.mis)updMis(dt);else b(dt);})(base);}
+
+function cineCh6short(){cine([{d:1,on:()=>{$('cnFade').style.opacity=1;mus('oriel');},fn:e=>{$('cnFade').style.opacity=1-e;}},{line:'Un duel ? Montre-moi ce que vaut ta ville.',who:'ezra'}],()=>{G.ph=61;G.phT=0;ezraSpawn();setHudLabels();say('Duel contre Ezra ! Tiens le plus longtemps possible.');G.sayT=4;mus('maree');});}
 function biblioPor(){return NPCPOR('biblio');}
 function drawCh4Over(){if(G.chap!==4)return;const t=performance.now()/1000,B=G.biblio;
  for(const sh of G.shelves){ctx.save();ctx.translate(sh.x,sh.y);
@@ -1845,7 +1959,7 @@ function renderCore(){
  drawGround();
  for(const l of G.lamps)drawLamp(l);
  drawWalls();
- if(G.mode==='ch1'){drawCh1Under();drawCh5Under();drawCh6Under();drawCh3E();drawEp45();}
+ if(G.mode==='ch1'){drawCh1Under();drawCh5Under();drawCh6Under();drawCh3E();drawEp45();drawMis();}
  for(const it of G.items){if(!seen(0,{team:1,x:it.x,y:it.y,reveal:0}))continue;const b=Math.sin(performance.now()/250+it.x)*3;ctx.fillStyle='rgba(244,236,216,.25)';ctx.beginPath();ctx.arc(it.x,it.y,14,0,7);ctx.fill();ctx.fillStyle='#f4ecd8';ctx.beginPath();ctx.moveTo(it.x,it.y-10+b);ctx.lineTo(it.x+7,it.y+b);ctx.lineTo(it.x,it.y+10+b);ctx.lineTo(it.x-7,it.y+b);ctx.closePath();ctx.fill();}
  for(const q of G.proj)drawProj(q);
  D3on=!!(window.D3&&window.D3.on);if(D3on){const pk=AR.name+':'+walls.length;if(pk!==propKey){const m=PROPM[ARKEY[AR.name]];const L=m?walls.filter(w=>w[5]==='s'&&!(w[4]>0)&&Math.min(w[2],w[3])>=50&&Math.max(w[2],w[3])<=160).map(w=>({k:m,x:w[0]+w[2]/2,y:w[1]+w[3]/2,w:w[2],h:w[3]})):[];if(window.D3.setProps(L))propKey=pk;}window.D3.begin(cam.x,cam.y,zoom,W,H,DPR,sh,sv);}
@@ -1853,7 +1967,7 @@ function renderCore(){
  if(G.mode==='ch1'){const op=orielPos();G.or3=false;if(op&&D3on)G.or3=window.D3.oriel(op.x,op.y,0);if(op&&!G.or3){const oi=SHI.oriel||(SHI.oriel=Object.assign(new Image(),{src:(window.SPRMAP&&window.SPRMAP.oriel)||((window.SPRBASE||'spr/')+'oriel.webp')}));if(oi.complete&&oi.naturalWidth){const t=performance.now()/1000,h=78,w=h*oi.naturalWidth/oi.naturalHeight;ctx.save();ctx.shadowColor='rgba(255,210,130,.9)';ctx.shadowBlur=16;ctx.drawImage(oi,op.x-w/2,op.y-h+6+Math.sin(t*2.2)*5,w,h);ctx.restore();}}if(G.statue&&D3on)window.D3.unit(G.statue);if(G.pip&&D3on&&window.D3.ready('pip')){const P=G.pip,pl=G.player;G.pipU=G.pipU||{id:-88,leg:'pip',giant:0,invis:0,decoy:false,hitT:0,rage:0,shield:0,sv:false,boss:false,atkS:0};const U=G.pipU;U.x=P.x;U.y=P.st==='wait'?P.y-30:P.y;U.ang=P.st==='wait'?Math.PI/2:Math.atan2(pl.y-P.y,pl.x-P.x);window.D3.unit(U);}}
  if(D3on)window.D3.end(ctx);
  drawPow();
- if(G.mode==='ch1'){drawCh2Over();drawCh3Over();drawCh4Over();drawCh5Over();drawCh6Top();}
+ if(G.mode==='ch1'){drawCh2Over();drawCh3Over();drawCh4Over();drawCh5Over();drawCh6Top();drawMisTop();}
  if(G.mode==='ch1')drawOriel();
  for(const f of G.fxs){if(f.type==='flash'||f.type==='pw')continue;const k=f.t/.8;
   if(f.type==='num'){ctx.globalAlpha=1-k;ctx.fillStyle=f.col;ctx.font='800 16px Manrope,sans-serif';ctx.textAlign='center';ctx.fillText(f.v,f.x,f.y-f.t*40);ctx.globalAlpha=1;continue;}
