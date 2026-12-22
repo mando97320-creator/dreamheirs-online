@@ -141,7 +141,8 @@ h1,h2{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
 .csC{background:linear-gradient(180deg,#221d45,#14112c);border:1px solid #3a3466;border-radius:14px;padding:8px}.csC.ok{border-color:#3a7a6e}.csC.now{border-color:#ffe2a0;box-shadow:0 0 14px rgba(255,226,160,.3)}.csC.lock{opacity:.5}
 .csH{display:flex;align-items:center;gap:8px}.csH b{width:26px;height:26px;border-radius:8px;background:#3a2f78;display:grid;place-items:center;font:900 13px Manrope,sans-serif}.csH span{flex:1;font:800 13px Manrope,sans-serif}.csH em{font-style:normal;color:#7be05a}
 .csMs{display:flex;flex-direction:column;gap:4px;margin-top:6px}.csM{text-align:left;background:#2a2258;border:1px solid #4a3f80;color:#fff;border-radius:9px;padding:6px 8px;font:700 12px Manrope,sans-serif}.csM:active{transform:translateY(2px)}.csM.lk{color:#6f6a90;background:#15122e}
-.csAll{margin-top:14px;width:100%;background:transparent;border:1px dashed #5a4fa0;color:#9a94ba;border-radius:12px;padding:9px;font:700 12px Manrope,sans-serif}
+.csAll{background:linear-gradient(180deg,#ffe58f,#f2b84b);border:0;color:#3a2200;border-radius:12px;padding:8px 14px;font:900 13px Manrope,sans-serif;box-shadow:0 3px 0 #a8701a}.csAll.on{background:#1a3a34;color:#bff3ea;box-shadow:0 3px 0 #0a1a18}
+#csBody,#lgList,#wdBody,#rdList,#chList{touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 </style>
 <script>window.D3EXTRA=["av1","av2","av3","av4","av5","av6","av7","av8","pip"];</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -373,7 +374,7 @@ if(R){
   </div>
  </div>
 </div>
-<div class="hmOv" id="chSel" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Chapitres</h2></div><div id="csBody"></div></div>
+<div class="hmOv" id="chSel" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Chapitres</h2><button id="csAll" class="csAll"></button></div><div id="csBody"></div></div>
 <div class="hmOv" id="wdOv" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Le Monde</h2></div><div id="wdBody"></div></div>
 
 <div class="hmOv" id="lgOv" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Légendes</h2><div class="hmPill" style="background:rgba(8,10,24,.75);border:1px solid rgba(255,226,160,.35);border-radius:14px;padding:6px 12px;font-weight:800">◈ <span id="lgOr">0</span></div></div><div id="lgList"></div></div>
@@ -2069,8 +2070,8 @@ const NORMC={};function normImg(img){if(!img||!img.src||img.dataset.norm===img.s
 function chOpen(){const nc=nextChapter()||CHMAX+1;const all=!!PRG.allCh;const acts=[['Acte 1 · Ta ville',1,5],['Acte 2 · Le cœur de la ville',6,10],['Acte 3 · Ton pays',11,CHMAX]];
  const card=c=>{const done=!!STORY['ch'+c],cur=c===nc,open=done||cur||all;const n=EPN[c]||1;const got=done||all?n:cur?Math.min(n,(STORY['ep'+c]||0)+1):0;
   const ms=EPN[c]?EPM[c].map((m,i)=>`<button class="csM${i<got?'':' lk'}" data-c="${c}" data-s="${i}" ${i<got?'':'disabled'}>${i<got?(i+1)+'. '+m:'🔒 '+(i+1)}</button>`).join(''):`<button class="csM" data-c="${c}" data-s="-1" ${open?'':'disabled'}>${open?'Jouer le chapitre':'🔒'}</button>`;
-  return `<div class="csC${done?' ok':cur?' now':''}${open?'':' lock'}"><div class="csH"><b>${c}</b><span>${open?(CHN2[c]||''):'???'}</span><em>${done?'✓':cur?'▶':'🔒'}</em></div>${open?`<div class="csMs">${ms}</div>`:''}</div>`;};
- $('csBody').innerHTML=acts.map(([t,a,b])=>`<h3>${t}</h3><div class="csG">${Array.from({length:b-a+1},(_,i)=>card(a+i)).join('')}</div>`).join('')+`<button id="csAll" class="csAll">${all?'Mode test actif : tous les chapitres ouverts (toucher pour désactiver)':'Mode test : ouvrir tous les chapitres'}</button>`;
+  return `<div class="csC${done?' ok':cur?' now':''}${open?'':' lock'}"><div class="csH"><b>${c}</b><span>${open?(CHN2[c]||''):'???'}</span><em>${done?'✓':cur?'▶':open?'':'🔒'}</em></div>${open?`<div class="csMs">${ms}</div>`:''}</div>`;};
+ $('csBody').innerHTML=acts.map(([t,a,b])=>`<h3>${t}</h3><div class="csG">${Array.from({length:b-a+1},(_,i)=>card(a+i)).join('')}</div>`).join('');$('csAll').textContent=all?'🔓 Tout est ouvert (toucher pour refermer)':'🔓 Ouvrir tous les chapitres';$('csAll').classList.toggle('on',all);
  $('csBody').querySelectorAll('.csM:not([disabled])').forEach(b=>b.onclick=()=>{const c=+b.dataset.c,s=+b.dataset.s;if(c===1&&!PRG.pays){$('chSel').hidden=true;$('pays').hidden=false;return;}$('chSel').hidden=true;G_CHAP=c;G_SUB=s<0?null:s;startGame(newCh1);});
  $('csAll').onclick=()=>{PRG.allCh=PRG.allCh?0:1;savePRG();chOpen();};
  $('chSel').hidden=false;}
