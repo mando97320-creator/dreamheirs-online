@@ -114,7 +114,7 @@ h1,h2{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
 #hbFight{background:linear-gradient(135deg,#c0702a 0%,#5a2a10 100%);border-color:#ffd27a;box-shadow:0 6px 0 #2a1205}
 #hub .hRec{position:relative;font:italic 600 11px Manrope,sans-serif;color:#d6ccf0;max-width:62%;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #hub .hPr{position:relative;height:7px;border-radius:4px;background:rgba(0,0,0,.4);max-width:60%;margin-top:6px;overflow:hidden}#hub .hPr i{display:block;height:100%;background:linear-gradient(90deg,#7fe6d6,#ffe2a0)}
-#hub .hRow{grid-column:1/3;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#hub .hRow{grid-column:1/3;display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
 #hub .hSm{position:relative;background:linear-gradient(180deg,#3a2f78,#1c1645);border:2px solid #5a4fa0;border-radius:16px;box-shadow:0 4px 0 #0c0a22;color:#fff;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
 #hub .hSm em{font-style:normal;font-size:clamp(20px,3.6vw,26px)}#hub .hSm b{font:900 12px Manrope,sans-serif}#hub .hSm span{font:700 10px Manrope,sans-serif;color:#b9b3d6;white-space:nowrap}
 #hub .hSm.glow{border-color:#ffd23c}#hub .hSm.glow::after{content:'!';position:absolute;top:-7px;right:-5px;width:20px;height:20px;border-radius:50%;background:#ff4a5a;color:#fff;font:900 13px/20px Manrope,sans-serif;text-align:center;box-shadow:0 2px 0 #8a1020}
@@ -135,6 +135,13 @@ h1,h2{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
 @media (orientation:landscape){#hud{justify-content:flex-start!important;padding-left:126px!important;padding-right:0!important}#hud .bar{width:min(14vw,170px)}
 #coach{left:auto!important;right:64px!important;transform:none!important;top:max(8px,env(safe-area-inset-top))!important;max-width:calc(100vw - 126px - 28vw - 150px - 64px)!important;font-size:12px!important;padding:5px 12px!important;border-radius:14px!important;line-height:1.25}}
 .lgC img{width:auto!important;height:120px!important;max-width:130px;object-fit:contain}
+
+#csBody{flex:1;overflow:auto;padding-bottom:10px}#csBody h3{margin:8px 0 6px;font:800 15px Cinzel,serif;color:#ffe2a0}
+.csG{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;align-items:start}
+.csC{background:linear-gradient(180deg,#221d45,#14112c);border:1px solid #3a3466;border-radius:14px;padding:8px}.csC.ok{border-color:#3a7a6e}.csC.now{border-color:#ffe2a0;box-shadow:0 0 14px rgba(255,226,160,.3)}.csC.lock{opacity:.5}
+.csH{display:flex;align-items:center;gap:8px}.csH b{width:26px;height:26px;border-radius:8px;background:#3a2f78;display:grid;place-items:center;font:900 13px Manrope,sans-serif}.csH span{flex:1;font:800 13px Manrope,sans-serif}.csH em{font-style:normal;color:#7be05a}
+.csMs{display:flex;flex-direction:column;gap:4px;margin-top:6px}.csM{text-align:left;background:#2a2258;border:1px solid #4a3f80;color:#fff;border-radius:9px;padding:6px 8px;font:700 12px Manrope,sans-serif}.csM:active{transform:translateY(2px)}.csM.lk{color:#6f6a90;background:#15122e}
+.csAll{margin-top:14px;width:100%;background:transparent;border:1px dashed #5a4fa0;color:#9a94ba;border-radius:12px;padding:9px;font:700 12px Manrope,sans-serif}
 </style>
 <script>window.D3EXTRA=["av1","av2","av3","av4","av5","av6","av7","av8","pip"];</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -360,11 +367,13 @@ if(R){
    <button class="hSm" id="hbLg"><em>🌟</em><b>Légendes</b><span id="hbLgS"></span></button>
    <button class="hSm" id="hbCh"><em>🎁</em><b>Coffres</b><span id="hbChS"></span></button>
    <button class="hSm" id="hbRd"><em>🏆</em><b>Trophées</b><span id="hbRdS"></span></button>
+   <button class="hSm" id="hbChap"><em>📚</em><b>Chapitres</b><span>Rejouer</span></button>
    <button class="hSm" id="hbWorld"><em>🗺️</em><b>Le Monde</b><span>Ton avancée</span></button>
    <button class="hSm" id="hbCity"><em>🏙️</em><b>Ma ville</b><span>Quartiers</span></button>
   </div>
  </div>
 </div>
+<div class="hmOv" id="chSel" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Chapitres</h2></div><div id="csBody"></div></div>
 <div class="hmOv" id="wdOv" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Le Monde</h2></div><div id="wdBody"></div></div>
 
 <div class="hmOv" id="lgOv" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Légendes</h2><div class="hmPill" style="background:rgba(8,10,24,.75);border:1px solid rgba(255,226,160,.35);border-radius:14px;padding:6px 12px;font-weight:800">◈ <span id="lgOr">0</span></div></div><div id="lgList"></div></div>
@@ -1998,10 +2007,10 @@ function hubInit(){
  $('hbSt').onclick=()=>$('hmSt').click();
  $('hbFight').onclick=()=>{if(!myLegs().length){toastH('Réveille ta première légende dans le chapitre 2 de l\'Histoire.');return;}HUBON=false;homeSync();};
  $('hbOnl').onclick=()=>{if(!myLegs().length){toastH('Il te faut d\'abord une légende (chapitre 2).');return;}$('hmOnl').click();};
- $('hbLg').onclick=()=>openLegs();$('hbCh').onclick=()=>openChests();$('hbRd').onclick=()=>openRoad();$('hbCity').onclick=()=>rmOpen();$('hbWorld').onclick=()=>worldOpen();
+ $('hbLg').onclick=()=>openLegs();$('hbCh').onclick=()=>openChests();$('hbRd').onclick=()=>openRoad();$('hbCity').onclick=()=>rmOpen();$('hbWorld').onclick=()=>worldOpen();$('hbChap').onclick=()=>chOpen();
  $('hmBack').onclick=()=>{HUBON=true;homeSync();};
- document.querySelectorAll('#hub button,#wdOv button').forEach(b=>b.addEventListener('pointerdown',()=>{try{audioOn();tone(700,.05,'triangle',.035,900);}catch(e){}}));
- document.querySelectorAll('#wdOv [data-hmclose]').forEach(b=>b.onclick=()=>{b.closest('.hmOv').hidden=true;homeSync();});
+ document.querySelectorAll('#hub button,#wdOv button,#chSel .bk').forEach(b=>b.addEventListener('pointerdown',()=>{try{audioOn();tone(700,.05,'triangle',.035,900);}catch(e){}}));
+ document.querySelectorAll('#wdOv [data-hmclose],#chSel [data-hmclose]').forEach(b=>b.onclick=()=>{b.closest('.hmOv').hidden=true;homeSync();});
  titleShow();}
 /* ===== Rien sous les objets : on déplace tout ce qui est caché par un mur ou un décor ===== */
 function blockedAt(x,y,m){for(const w of walls)if(w[5]!=='w'&&x>w[0]-m&&x<w[0]+w[2]+m&&y>w[1]-m&&y<w[1]+w[3]+m)return true;return x<70||x>WW-70||y<100||y>WH-60;}
@@ -2056,6 +2065,15 @@ const NORMC={};function normImg(img){if(!img||!img.src||img.dataset.norm===img.s
 {const _o=openLegs;openLegs=function(){_o();document.querySelectorAll('#lgList .lgC img').forEach(normImg);};}
 {const _h=homeRender;homeRender=function(){_h();normImg($('hmArt'));};}
 {const _h=hubRender;hubRender=function(){_h();normImg($('hbFiI'));};}
+/* ===== Choix des chapitres et des missions ===== */
+function chOpen(){const nc=nextChapter()||CHMAX+1;const all=!!PRG.allCh;const acts=[['Acte 1 · Ta ville',1,5],['Acte 2 · Le cœur de la ville',6,10],['Acte 3 · Ton pays',11,CHMAX]];
+ const card=c=>{const done=!!STORY['ch'+c],cur=c===nc,open=done||cur||all;const n=EPN[c]||1;const got=done||all?n:cur?Math.min(n,(STORY['ep'+c]||0)+1):0;
+  const ms=EPN[c]?EPM[c].map((m,i)=>`<button class="csM${i<got?'':' lk'}" data-c="${c}" data-s="${i}" ${i<got?'':'disabled'}>${i<got?(i+1)+'. '+m:'🔒 '+(i+1)}</button>`).join(''):`<button class="csM" data-c="${c}" data-s="-1" ${open?'':'disabled'}>${open?'Jouer le chapitre':'🔒'}</button>`;
+  return `<div class="csC${done?' ok':cur?' now':''}${open?'':' lock'}"><div class="csH"><b>${c}</b><span>${open?(CHN2[c]||''):'???'}</span><em>${done?'✓':cur?'▶':'🔒'}</em></div>${open?`<div class="csMs">${ms}</div>`:''}</div>`;};
+ $('csBody').innerHTML=acts.map(([t,a,b])=>`<h3>${t}</h3><div class="csG">${Array.from({length:b-a+1},(_,i)=>card(a+i)).join('')}</div>`).join('')+`<button id="csAll" class="csAll">${all?'Mode test actif : tous les chapitres ouverts (toucher pour désactiver)':'Mode test : ouvrir tous les chapitres'}</button>`;
+ $('csBody').querySelectorAll('.csM:not([disabled])').forEach(b=>b.onclick=()=>{const c=+b.dataset.c,s=+b.dataset.s;if(c===1&&!PRG.pays){$('chSel').hidden=true;$('pays').hidden=false;return;}$('chSel').hidden=true;G_CHAP=c;G_SUB=s<0?null:s;startGame(newCh1);});
+ $('csAll').onclick=()=>{PRG.allCh=PRG.allCh?0:1;savePRG();chOpen();};
+ $('chSel').hidden=false;}
 function biblioPor(){return NPCPOR('biblio');}
 function drawCh4Over(){if(G.chap!==4)return;const t=performance.now()/1000,B=G.biblio;
  for(const sh of G.shelves){ctx.save();ctx.translate(sh.x,sh.y);
