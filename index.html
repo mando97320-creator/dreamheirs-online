@@ -551,7 +551,7 @@ function newGame(){
 function newTuto(){
  G=baseG('tuto');if(!trio.length)trio=[myLeg()];const p=mkUnit(0,trio[0],true,1);p.trio=trio.slice();p.x=p.px=200;p.y=p.py=550;G.player=p;G.units.push(p);G.lamps=[{x:560,y:550,owner:-1,hp:100,cap:[0,0]}];G.eclUsed=true;G.botEcl=9e9;G.time=999;
  buildTrio();$('bSou').disabled=true;$('tip').hidden=true;setHudLabels();}
-function setHudLabels(){const m=G.mode;$('hud').style.visibility=m==='tuto'||(m==='ch1'&&!(G.chap===2?G.ph>=14:G.ph>=3))?'hidden':'visible';if(m==='ch1'){$('l0').textContent=G.chap>=6?CHHUD[G.chap][0]:G.chap===5?'Le Port':G.chap===4?'La Bibliothèque':G.chap===3?'Le Marché':'Ton réverbère';$('l1').textContent=G.chap>=6?CHHUD[G.chap][1]:G.chap===5?'Réparations':G.chap===4?'Livres':G.chap===3?'Recettes':'Aube';return;}
+function setHudLabels(){const m=G.mode;$('hud').style.visibility=m==='tuto'||(m==='ch1'&&!(G.chap===2?G.ph>=14:G.ph>=3))?'hidden':'visible';if(m==='ch1'){$('l0').textContent=G.chap>=6?CHHUD[G.chap][0]:G.chap===5?'Le Port':G.chap===4?'La Bibliothèque':G.chap===3?'Le Marché':'Ton réverbère';$('l1').textContent=G.sub!=null&&EPL[G.chap]?EPL[G.chap][G.sub]:G.chap>=6?CHHUD[G.chap][1]:G.chap===5?'Réparations':G.chap===4?'Livres':G.chap===3?'Recettes':'Aube';return;}
  $('l0').textContent=m==='nuit'?'Réverbères allumés':m==='eclats'?'Tes Éclats':'Ton équipe';$('l1').textContent=m==='nuit'?(G.boss?'Boss':'Nuit'):m==='eclats'?'Éclats ennemis':'Ennemis';}
 
 function inLamp(team,x,y){for(const l of G.lamps)if(l.owner===team&&d2(l.x,l.y,x,y)<LAMP_R*LAMP_R)return true;return false;}
@@ -804,7 +804,7 @@ function cineEndCh2(){const O=LG();scPre(['aube','reveil']);
   {line:'Sur ton épaule, là où '+O.nom+' avait posé la main, ta peau était encore tiède.'},
   {line:'Et quelque part dans le Songe, une statue vide attendait ton retour.'}
  ],()=>{scOff();finish(true);});}
-function newCh1(){if(G_CHAP===3){newCh3();return;}if(G_CHAP===4){newCh4();return;}if(G_CHAP===5){newCh5();return;}if(G_CHAP>=6&&NEWCH[G_CHAP]){NEWCH[G_CHAP]();return;}const c2=G_CHAP===2;G=baseG(c2?'ch2':'ch1');G.mode='ch1';G.chap=c2?2:1;const p=mkUnit(0,'reveur',true,1);p.trio=['reveur'];p.x=p.px=c2?420:170;p.y=p.py=560;p.ang=0;p.shield=0;G.player=p;G.units.push(p);
+function newCh1(){if(G_CHAP===3){newCh3E();return;}if(G_CHAP===4){newCh4();return;}if(G_CHAP===5){newCh5();return;}if(G_CHAP>=6&&NEWCH[G_CHAP]){NEWCH[G_CHAP]();return;}const c2=G_CHAP===2;G=baseG(c2?'ch2':'ch1');G.mode='ch1';G.chap=c2?2:1;const p=mkUnit(0,'reveur',true,1);p.trio=['reveur'];p.x=p.px=c2?420:170;p.y=p.py=560;p.ang=0;p.shield=0;G.player=p;G.units.push(p);
  G.eclUsed=true;G.botEcl=9e9;G.time=9999;G.ph=c2?9:0;G.phT=0;G.colR=0;G.tide=WW+160;G.night=G.nightMax=75;G.wave=0;G.waveT=4;G.roof=null;G.inkA=0;G.dark=0;G.greyX=0;G.echoA=1;
  G.echoes=[[300,300],[520,820],[760,260],[880,840],[1120,250],[1250,820],[1500,320],[1620,760],[690,560]].map(([x,y],i)=>({x,y,lit:false,ph:i*1.7}));
  if(c2){const l=G.lamps[0];l.owner=0;l.hp=l.max=260;G.colR=LAMP_R*1.6;G.echoes.forEach((e,i)=>{if(dist(e,l)<360)e.lit=true;});
@@ -818,7 +818,7 @@ function newCh3(){G=baseG('ch3');G.mode='ch1';G.chap=3;const L=myLeg();const p=m
  const l=G.lamps[0];l.owner=0;l.hp=l.max=300;G.mamie={x:900,y:600};G.del=0;G.sh=0;G.need=3;G.shards=[];G.stallOn=[];G.c3=0;
  buildTrio();$('bSou').disabled=true;$('tip').hidden=true;setHudLabels();say('');}
 function updCh3(dt){const p=G.player,l=G.lamps[0],M=G.mamie;
- if(G.ph===20){G.ph=20.5;cineCh3();return;}
+ if(G.ph===20){G.ph=20.5;(G.sub===2?cineCh3short:cineCh3)();return;}
  for(let i=G.shards.length-1;i>=0;i--){const s=G.shards[i];if(!p.dead&&d2(p.x,p.y,s.x,s.y)<44*44){G.shards.splice(i,1);G.sh++;sfx('pick');for(let k=0;k<12;k++)G.fxs.push({x:s.x,y:s.y,t:0,type:'spark',col:'#ffe2a0',vx:(Math.random()-.5)*170,vy:(Math.random()-.5)*170});const R3=CH3R[G.del+G.sh-1];if(R3){say(R3.mem);G.sayT=5;}txt(p,'Souvenir retrouvé !','#ffe2a0');}}
  for(const u of G.units)if(u.sv&&u.dead&&u.carryS){u.carryS=0;ch2Shard(u.x,u.y);}
  if(G.ph===21){G.waveT-=dt;
@@ -828,7 +828,7 @@ function updCh3(dt){const p=G.player,l=G.lamps[0],M=G.mamie;
   if(G.sh>0&&dist(p,M)<110){for(let k=0;k<G.sh;k++){const R3=CH3R[G.del];G.del++;G.night=3-G.del;G.stallOn.push(R3.st);G.colR=[60,420,820,2600][G.del];say('');const R=R3;setTimeout(()=>{if(G&&G.chap===3){say(R.ma,'mamie');G.sayT=5.5;}},200);G.fxs.push({x:M.x,y:M.y-40,t:0,type:'ring',col:R3.col,r:260});sfx('win');for(const e of G.echoes)if(dist(e,M)<G.colR)e.lit=true;}G.sh=0;
    if(G.del>=3){G.ph=22;G.phT=0;for(const u of G.units)if(u.sv&&!u.dead){u.dead=true;G.fxs.push({x:u.x,y:u.y,t:0,type:'burst',col:'#f4ecd8'});}}}
   if(l.owner!==0){finish(false);return;}}
- if(G.ph===22){G.phT+=0;G.colR=Math.min(2600,G.colR+dt*900);if(!CINE&&G.phT>2.5){G.ph=23;cineEndCh3();}}
+ if(G.ph===22){G.phT+=0;G.colR=Math.min(2600,G.colR+dt*900);if(!CINE&&G.phT>2.5){G.ph=23;(G.sub===2?cineEndCh3short:cineEndCh3)();}}
  p.hp=Math.max(p.hp,Math.min(p.max,p.hp+dt*6));}
 function newCh4(){G=baseG('ch4');G.mode='ch1';G.chap=4;const L=myLeg();const p=mkUnit(0,L,true,1);p.trio=[L];p.x=p.px=950;p.y=p.py=760;p.ang=-Math.PI/2;G.player=p;G.units.push(p);
  G.eclUsed=true;G.botEcl=9e9;G.time=9999;G.ph=40;G.phT=0;G.colR=60;G.tide=WW+160;G.night=G.nightMax=4;G.wave=0;G.waveT=5;G.roof=null;G.inkA=0;G.dark=0;G.greyX=0;G.echoA=1;G.shards=[];
@@ -1114,6 +1114,123 @@ const CHEND={6:['Le Théâtre est rallumé. Ezra est reparti… mais il t\'a pro
 const CHHUD={6:['Le Théâtre','Duel','Théâtre'],7:['Les Jardins','Nuit','Jardins'],8:['L\'Horloge','Engrenages','Horloge'],9:['La Place des Noms','Noms lus','Place'],10:['Le Cœur','Le Noyé','Le Cœur']};
 
 const NEWCH={6:newCh6,7:newCh7,8:newCh8,9:newCh9,10:newCh10},UPDCH={6:updCh6,7:updCh7,8:updCh8,9:updCh9,10:updCh10};
+/* ===== Épisodes : le Marché en 5 missions ===== */
+var G_SUB=null;
+const EPN={3:5};
+const EPM={3:['L\'odeur de soupe','Le tablier','Les recettes perdues','La nuit des voleurs','La soupe de Mamie Sel']};
+const EPL={3:['Odeur','Tablier','Recettes','Étals','Bols']};
+function epNext(c){const n=EPN[c];if(!n)return null;return STORY['ch'+c]?0:Math.min(n-1,STORY['ep'+c]||0);}
+function epMissionEnd(win){const c=G.chap,s=G.sub,n=EPN[c],M=EPM[c];
+ $('endT').textContent=win?'Mission '+(s+1)+' / '+n+' réussie':'Mission ratée';
+ if(win){STORY['ep'+c]=Math.max(STORY['ep'+c]||0,s+1);G_SUB=s+1;addEcl(2);try{localStorage.setItem('dh_story',JSON.stringify(STORY));}catch(e){}
+  $('endS').textContent='« '+M[s]+' » terminée.\n\nProchaine mission : « '+M[s+1]+' ».\n\n+2 Éclats pour ta ville.';$('again').textContent='Continuer : '+M[s+1];}
+ else{G_SUB=s;$('endS').textContent='« '+M[s]+' » : réessaie, Oriel croit en toi.';$('again').textContent='Réessayer';}}
+function m3base(sub,px,py){G=baseG('ch3');G.mode='ch1';G.chap=3;G.sub=sub;const L=myLeg();const p=mkUnit(0,L,true,1);p.trio=myLegs().length?[L].concat(myLegs().filter(k=>k!==L).slice(0,2)):[L];p.x=p.px=px;p.y=p.py=py;p.ang=0;G.player=p;G.units.push(p);
+ G.eclUsed=true;G.botEcl=9e9;G.time=9999;G.ph=200+sub*10;G.phT=0;G.colR=60;G.tide=WW+160;G.night=G.nightMax=100;G.wave=0;G.waveT=4;G.roof=null;G.inkA=0;G.dark=0;G.greyX=0;G.echoA=1;
+ G.echoes=[[300,420],[300,700],[700,300],[700,820],[1100,300],[1100,820],[1500,430],[1500,700]].map(([x,y],i)=>({x,y,lit:false,ph:i*1.7}));
+ const l=G.lamps[0];l.owner=0;l.hp=l.max=300;G.mamie={x:900,y:600};G.del=0;G.sh=0;G.need=3;G.shards=[];G.stallOn=[];G.c3=0;G.pr=0;G.prT='';G.hint=null;
+ buildTrio();$('bSou').disabled=true;$('tip').hidden=true;setHudLabels();say('');return p;}
+/* M1 · L'odeur de soupe (enquête) */
+const M3W=[[420,560],[900,380],[1380,560],[1450,860]];
+function newCh3a(){m3base(0,160,560);G.mamie={x:-999,y:-999};G.wi=0;}
+function updCh3a(dt){const p=G.player;
+ if(G.ph===200){G.ph=200.5;cine([
+  {d:1,on:()=>{$('cnFade').style.opacity=1;mus('oriel');},fn:e=>{$('cnFade').style.opacity=1-e;}},
+  {line:'Ton quartier rallumé, Oriel t\'emmena plus loin. Ta ville entière était là, sous la brume grise : une douzaine de quartiers éteints, chacun avec son monument endormi.'},
+  {line:'Et tout au centre, à peine visible, une forme sombre au sommet du plus grand monument de la ville.'},
+  {line:'Le cœur de la ville. On n\'y va pas encore.',who:'oriel'},
+  {line:'Le premier quartier, c\'était le Marché. Des allées d\'étals vides, des paniers sans fruits, des balances qui ne pesaient rien.',on:()=>mus('gris')},
+  {line:'Tu sens ? Une odeur de soupe. Ici, où plus rien n\'a de goût… Suis-la.',who:'oriel'}
+ ],()=>{G.ph=201;G.phT=0;setHudLabels();for(let i=0;i<3;i++)ch1SV(600+i*350,250+Math.random()*600);say('Suis les volutes d\'odeur. Les Sans-Visages rôdent dans l\'ombre.');G.sayT=4;mus('maree');});return;}
+ if(G.ph===201){const w=M3W[G.wi];G.hint={t:G.wi<3?'Suis l\'odeur de soupe':'La marmite !',x:w[0],y:w[1],c:'#ffe2a0'};
+  if(Math.random()<dt*14)G.fxs.push({x:w[0]+(Math.random()-.5)*30,y:w[1]-10,t:0,type:'spark',col:'#fff0c8',vx:(Math.random()-.5)*20,vy:-50});
+  if(d2(p.x,p.y,w[0],w[1])<70*70){G.wi++;sfx('pick');if(G.wi<4){say(['L\'odeur est plus forte par ici…','Des oignons… et du thym ?','Là-bas, au fond du Marché !'][G.wi-1]);G.sayT=3;}}
+  setPr(G.wi/4,G.wi+' / 4');
+  G.waveT-=dt;if(G.waveT<=0&&G.units.filter(u=>u.sv&&!u.dead).length<3){G.waveT=6;svSpawnFar();}
+  if(G.wi>=4&&!CINE){G.ph=202;G.mamie={x:1450,y:860};killSV();cine([
+   {line:'Au fond du Marché, une vieille femme en tablier remuait une marmite vide avec une cuillère en bois. L\'Écho de Mamie Sel.'},
+   {line:'J\'ai oublié toutes mes recettes. Toutes. Je sais que je savais… C\'est le pire.',who:'mamie'},
+   {line:'Et toi, petit, tu es qui ? Et moi… comment je m\'appelle, déjà ?',who:'mamie'},
+   {line:'Elle avait oublié jusqu\'à son propre nom. Et quelque part dans le Marché, un Sans-Visage s\'enfuyait avec un morceau de tissu dans les mains.'}
+  ],()=>finish(true));}}
+ p.hp=Math.max(p.hp,Math.min(p.max,p.hp+dt*6));}
+/* M2 · Le tablier (poursuite) */
+function newCh3b(){m3base(1,900,700);G.thief=null;G.apron=null;G.hasApron=false;}
+function updCh3b(dt){const p=G.player,M=G.mamie;
+ if(G.ph===210){G.ph=210.5;cine([
+  {d:1,on:()=>{$('cnFade').style.opacity=1;mus('gris');},fn:e=>{$('cnFade').style.opacity=1-e;}},
+  {line:'Mon tablier… Il était là, sur le crochet. Un de ces êtres sans visage l\'a pris !',who:'mamie'},
+  {line:'Il est rapide. Ne le lâche pas !',who:'oriel'}
+ ],()=>{G.ph=211;G.phT=0;setHudLabels();const u=ch1SV(1500,300);u.thief=true;u.max=u.hp=140;u.stun=1e9;u.reveal=1e9;G.thief=u;say('Rattrape le voleur et reprends le tablier !');G.sayT=4;mus('maree');});return;}
+ if(G.ph===211){const u=G.thief;
+  if(u&&!u.dead){u.stun=1e9;const d=dist(u,p);if(d<420){const a=Math.atan2(u.y-p.y,u.x-p.x)+Math.sin(G.phT*1.7)*.6;let nx=u.x+Math.cos(a)*dt*(d<200?165:120),ny=u.y+Math.sin(a)*dt*(d<200?165:120);nx=Math.max(80,Math.min(WW-80,nx));ny=Math.max(120,Math.min(WH-80,ny));if(!inWall(nx,ny)){u.x=u.px=nx;u.y=u.py=ny;}else{u.x=u.px=Math.max(80,Math.min(WW-80,u.x+(Math.random()-.5)*60));u.y=u.py=Math.max(120,Math.min(WH-80,u.y+(Math.random()-.5)*60));}if(nx<=81||nx>=WW-81||ny<=121||ny>=WH-81){u.x=u.px=u.x+(WW/2-u.x)*.02;u.y=u.py=u.y+(WH/2-u.y)*.02;}u.ang=a;}
+   G.hint={t:'Rattrape le voleur !',x:u.x,y:u.y,c:'#ff5f7a'};setPr(1-u.hp/u.max,'Voleur '+Math.ceil(u.hp/u.max*100)+' %');
+   G.waveT-=dt;if(G.waveT<=0&&G.units.filter(v=>v.sv&&!v.dead&&!v.thief).length<2){G.waveT=5;ch1SV(u.x+(Math.random()-.5)*120,u.y+(Math.random()-.5)*120);}}
+  else if(u&&u.dead&&!G.apron&&!G.hasApron){G.apron={x:u.x,y:u.y};say('Il a lâché le tablier !');G.sayT=3;}
+  if(G.apron){G.hint={t:'Ramasse le tablier',x:G.apron.x,y:G.apron.y,c:'#ffe2a0'};if(dist(p,G.apron)<50){G.apron=null;G.hasApron=true;sfx('pick');killSV();}}
+  if(G.hasApron){G.hint={t:'Rapporte le tablier à la vieille dame',x:M.x,y:M.y,c:'#ffe2a0'};setPr(1,'Tablier');if(dist(p,M)<110&&!CINE){G.ph=212;cine([
+   {line:'Le tablier était brodé, en lettres rouges un peu effacées : « Sel ».'},
+   {line:'Sel… Sel ! Je m\'appelle Sel ! Les enfants du quartier m\'appelaient Mamie Sel, parce que je salais toujours trop la soupe !',who:'mamie'},
+   {line:'Et au dos du tablier, cousu à la main, il y avait un petit bateau bleu.',on:()=>mus('gris')},
+   {line:'Ce bateau… je l\'ai déjà vu quelque part. Mais où ?',who:'mamie'}
+  ],()=>finish(true));}}}
+ p.hp=Math.max(p.hp,Math.min(p.max,p.hp+dt*6));}
+/* M3 · Les recettes perdues : la mission existante */
+function newCh3c(){newCh3();G.sub=2;}
+function cineCh3short(){const L=LG();cine([
+  {d:1,on:()=>{$('cnFade').style.opacity=1;mus('oriel');},fn:e=>{$('cnFade').style.opacity=1-e;}},
+  {line:'Maintenant que j\'ai mon nom, je veux mes recettes. Toutes. Sans elles, ce Marché n\'est qu\'un tas de planches.',who:'mamie'},
+  {line:'Les Sans-Visages gardent les souvenirs prisonniers. Avec '+L.nom+', libère-les et rapporte-les à Mamie Sel : un plat de fête, une épice, un goûter.',who:'oriel'}
+ ],()=>{G.ph=21;G.phT=0;G.waveT=1.5;setHudLabels();$('cnFade').style.opacity=0;say('Bats les Sans-Visages qui gardent les souvenirs, puis rapporte-les à Mamie Sel.');G.sayT=5;mus('maree');});}
+function cineEndCh3short(){cine([
+  {d:1,on:()=>mus('aube')},
+  {line:'Quand le Marché brilla enfin, les étals débordaient de couleurs. Les Échos s\'étaient mis à marcher entre les allées.'},
+  {line:'Le Marché est le premier bâtiment de ton royaume. Chaque jour, il te donnera des Éclats pour rallumer le reste de la ville.',who:'oriel'},
+  {line:'Mais à la tombée de la nuit, Oriel s\'arrêta net. Au bout des allées, la brume grise se remettait à bouger.',on:()=>mus('gris')}
+ ],()=>finish(true));}
+/* M4 · La nuit des voleurs (protéger) */
+function newCh3d(){m3base(3,900,700);G.stallOn=[2,0,4];G.stallHp=[100,100,100];G.colR=820;G.del=3;}
+function updCh3d(dt){const p=G.player,l=G.lamps[0];l.hp=l.max;
+ if(G.ph===230){G.ph=230.5;cine([
+  {d:1,on:()=>{$('cnFade').style.opacity=1;mus('gris');},fn:e=>{$('cnFade').style.opacity=1-e;}},
+  {line:'La première nuit après un réveil est toujours la pire. Ils vont venir reprendre ce que tu leur as pris.',who:'oriel'},
+  {line:'Mes étals ! Ne les laisse pas toucher à mes étals !',who:'mamie'}
+ ],()=>{G.ph=231;G.phT=0;G.waveT=1;setHudLabels();say('Protège les 3 étals rallumés jusqu\'à l\'aube !');G.sayT=4;mus('maree');});return;}
+ if(G.ph===231){G.waveT-=dt;const sv=G.units.filter(u=>u.sv&&!u.dead);if(G.waveT<=0&&sv.length<3+Math.floor(G.phT/15)){G.waveT=2.6;svSpawnFar();}
+  for(const u of sv){let bi=-1,bd=1e9;G.stallOn.forEach((si,k)=>{if(G.stallHp[k]<=0)return;const st=CH3ST[si];const d=Math.hypot(u.x-st[0],u.y-st[1]);if(d<bd){bd=d;bi=k;}});if(bi<0)continue;const st=CH3ST[G.stallOn[bi]];if(dist(u,p)>200){const a=Math.atan2(st[1]-u.y,st[0]-u.x);if(bd>70){u.x+=Math.cos(a)*dt*75;u.y+=Math.sin(a)*dt*75;}else{G.stallHp[bi]=Math.max(0,G.stallHp[bi]-dt*9);if(G.stallHp[bi]<=0){say('Un étal s\'est éteint !');G.sayT=3;sfx('off');}}}}
+  const alive=G.stallHp.filter(h=>h>0).length;setPr(G.phT/60,'Aube '+Math.floor(Math.min(1,G.phT/60)*100)+' %');
+  let w=null,wh=101;G.stallOn.forEach((si,k)=>{if(G.stallHp[k]>0&&G.stallHp[k]<wh){wh=G.stallHp[k];w=CH3ST[si];}});G.hint=w&&wh<90?{t:'Défends l\'étal attaqué',x:w[0],y:w[1],c:'#ff5f7a'}:{t:'Protège les étals',x:null};
+  if(alive===0){finish(false);return;}
+  if(G.phT>=60&&!CINE){G.ph=232;killSV();cine([
+   {line:'L\'aube se leva sur le Marché. Les étals brillaient encore. Pour la première fois, les Sans-Visages n\'avaient rien repris.',on:()=>mus('aube')},
+   {line:'Tu as tenu. Mamie Sel t\'attend : elle a quelque chose pour toi.',who:'oriel'}
+  ],()=>finish(true));}}
+ p.hp=Math.max(p.hp,Math.min(p.max,p.hp+dt*6));}
+/* M5 · La soupe de Mamie Sel (calme) */
+const M3E=['Un bol de soupe… J\'avais oublié que j\'avais un estomac !','Ça sent comme chez ma grand-mère. Merci, petit.','Je vendais des pommes ici, avant. Des rouges et des vertes. Je m\'en souviens !','Chaud ! C\'est chaud ! Ça faisait si longtemps que rien n\'était chaud.'];
+function newCh3e(){m3base(4,900,760);G.stallOn=[2,0,4];G.del=3;G.colR=2600;for(const e of G.echoes)e.lit=true;G.bowls=0;G.served=[];}
+function updCh3e(dt){const p=G.player,M=G.mamie;
+ if(G.ph===240){G.ph=240.5;cine([
+  {d:1,on:()=>{$('cnFade').style.opacity=1;mus('aube');},fn:e=>{$('cnFade').style.opacity=1-e;}},
+  {line:'Tiens, porte ces bols aux Échos du Marché. Ils n\'ont rien mangé depuis deux cents ans, les pauvres.',who:'mamie'}
+ ],()=>{G.ph=241;G.phT=0;G.bowls=4;setHudLabels();say('Porte un bol de soupe à 4 Échos du Marché.');G.sayT=4;});return;}
+ if(G.ph===241){const tg=[0,3,4,7].filter(i=>!G.served.includes(i));const e=tg.length?G.echoes[tg[0]]:null;
+  for(const i of tg){const E=G.echoes[i];if(dist(p,E)<70){G.served.push(i);G.bowls--;sfx('pick');say(M3E[G.served.length-1]);G.sayT=4;G.fxs.push({x:E.x,y:E.y-30,t:0,type:'ring',col:'#ffe2a0',r:90});break;}}
+  setPr(G.served.length/4,G.served.length+' / 4');G.hint=e?{t:'Porte la soupe à l\'Écho',x:e.x,y:e.y,c:'#ffe2a0'}:{t:'Retourne voir Mamie Sel',x:M.x,y:M.y,c:'#ffe2a0'};
+  if(!tg.length&&dist(p,M)<110&&!CINE){G.ph=242;cine([
+   {line:'Tiens, petit. C\'est la soupe que faisait ma mère. Je l\'avais oubliée il y a deux cents ans.',who:'mamie'},
+   {line:'Le petit bateau bleu, sur mon tablier… Je me souviens, maintenant. C\'est mon fils qui l\'avait cousu. Il était marin. Un soir, il est parti au Port, et il n\'est jamais revenu.',who:'mamie'},
+   {line:'Méfie-toi de la mer, petit. Les choses qui sortent de l\'eau ne sont pas toutes méchantes. Mais elles ont toutes faim de quelque chose.',who:'mamie',on:()=>mus('gris')}
+  ],()=>finish(true));}}
+ p.hp=Math.max(p.hp,Math.min(p.max,p.hp+dt*6));}
+function drawCh3E(){if(!G||G.chap!==3||G.sub==null)return;const t=performance.now()/1000;
+ if(G.sub===0&&G.ph===201){const w=M3W[G.wi];if(w){ctx.save();for(let k=0;k<3;k++){const yy=w[1]-((t*40+k*25)%75);ctx.strokeStyle=`rgba(255,240,210,${.6-(((t*40+k*25)%75)/130)})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w[0]-8+k*8,yy+12);ctx.quadraticCurveTo(w[0]-18+k*8,yy,w[0]-6+k*8,yy-12);ctx.stroke();}ctx.restore();}}
+ if(G.sub===1&&G.apron){ctx.save();ctx.translate(G.apron.x,G.apron.y-10+Math.sin(t*3)*3);ctx.fillStyle='#d64a3a';ctx.fillRect(-14,-16,28,30);ctx.fillStyle='#f4ecd8';for(let i=0;i<3;i++)for(let j=0;j<3;j++)if((i+j)%2)ctx.fillRect(-14+i*9.3,-16+j*10,9.3,10);ctx.restore();}
+ if(G.sub===1&&G.thief&&!G.thief.dead){const u=G.thief;ctx.save();ctx.fillStyle='#d64a3a';ctx.fillRect(u.x+10,u.y-70,16,20);ctx.restore();}
+ if(G.sub===3&&G.stallHp)G.stallOn.forEach((si,k)=>{const st=CH3ST[si],h=G.stallHp[k];ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(st[0]-50,st[1]-60,100,8);ctx.fillStyle=h>50?'#7fe6d6':h>0?'#ff8a4c':'#555';ctx.fillRect(st[0]-50,st[1]-60,h,8);});
+ if(G.sub===4&&G.served)for(const i of [0,3,4,7]){const E=G.echoes[i];if(!G.served.includes(i)){ctx.save();ctx.fillStyle='rgba(255,226,160,.9)';ctx.beginPath();ctx.arc(E.x,E.y-70+Math.sin(t*3+i)*4,7,0,7);ctx.fill();ctx.restore();}}}
+const UPD3={0:updCh3a,1:updCh3b,3:updCh3d,4:updCh3e};
+function newCh3E(){const s=G_SUB==null?epNext(3):G_SUB;G_SUB=null;[newCh3a,newCh3b,newCh3c,newCh3d,newCh3e][Math.max(0,Math.min(4,s))]();}
 function biblioPor(){return NPCPOR('biblio');}
 function drawCh4Over(){if(G.chap!==4)return;const t=performance.now()/1000,B=G.biblio;
  for(const sh of G.shelves){ctx.save();ctx.translate(sh.x,sh.y);
@@ -1184,7 +1301,7 @@ function cineEndCh3(){
  ],()=>{finish(true);});}
 function ch1Spawn(n){const r=G.roof;for(let i=0;i<n;i++){let x,y;if(r){const s=Math.floor(Math.random()*4);if(s<2){x=r.x+30+Math.random()*(r.w-60);y=s?r.y+r.h-24:r.y+24;}else{y=r.y+30+Math.random()*(r.h-60);x=s===2?r.x+24:r.x+r.w-24;}ch1SV(x,y);}else{const u=mkUnit(1,'legion',false,1);u.sv=true;u.shield=0;u.x=u.px=G.tide+40+Math.random()*160;u.y=u.py=230+Math.random()*640;u.max=u.hp=46;G.units.push(u);}}sfx('off');}
 function updCh1(dt){const p=G.player,l=G.lamps[0];G.phT+=dt;if(G.sayT>0){G.sayT-=dt;if(G.sayT<=0)say('');}
- if(G.chap===2){updCh2(dt);return;}if(G.chap===3){updCh3(dt);return;}if(G.chap===4){updCh4(dt);return;}if(G.chap===5){updCh5(dt);return;}if(G.chap>=6&&UPDCH[G.chap]){UPDCH[G.chap](dt);return;}
+ if(G.chap===2){updCh2(dt);return;}if(G.chap===3){(G.sub!=null&&UPD3[G.sub]?UPD3[G.sub]:updCh3)(dt);return;}if(G.chap===4){updCh4(dt);return;}if(G.chap===5){updCh5(dt);return;}if(G.chap>=6&&UPDCH[G.chap]){UPDCH[G.chap](dt);return;}
  if(G.ph<=1){if(G.ph===0&&G.phT>0.3)say(G.phT<5?'Par là ! Le vieux réverbère, au bout de la rue.':'');
   if(G.ph===0&&dist(p,l)<CAP_R+10){G.ph=1;G.phT=0;}
   if(G.ph===1)say('Pense à quelque chose de vrai, quelque chose d\'ici que tu n\'as jamais oublié… Reste près du réverbère.');
@@ -1423,7 +1540,7 @@ function finish(win){if(G.over)return;G.over=true;if(typeof mus==='function')mus
  $('endT').textContent=win===true?'Victoire':win===false?'Défaite':'Égalité';
  const a=Math.floor(G.score[0]),b=Math.floor(G.score[1]);
  $('endS').textContent=G.mode==='ch1'?(win?'Chapitre 1 terminé. Tu as rallumé ton premier réverbère et tenu jusqu\'à l\'aube. Prochain chapitre : Pip (bientôt).':'La marée d\'encre a éteint ton réverbère. Oriel croit en toi : réessaie !'):G.mode==='nuit'?(win?'Le jour s\'est levé et le boss est tombé. Ta ville est sauvée.':'Tous tes réverbères se sont éteints. Le Cauchemar a gagné cette nuit.'):G.mode==='eclats'?`Éclats : ${a} contre ${b}.`:`Points : ${a} contre ${b}. `+(win?'Ta lumière a tenu.':win===false?'Le Cauchemar a gagné cette fois.':'Personne n\'a gagné.');
- if(G.mode==='ch1'){say('');document.body.classList.remove('isRev');if(G.chap>=6){const C=G.chap,E=CHEND[C];$('endT').textContent=win?'Chapitre '+C+' réussi':'La nuit a gagné';$('again').textContent=win?(C<CHMAX?'Continuer : chapitre '+(C+1):'Rejouer le chapitre'):'Réessayer';$('endS').textContent=win?E[0]:E[1];if(win){if(C<CHMAX)G_CHAP=C+1;const _ck='ch'+C,_f=!STORY[_ck];STORY[_ck]=true;if(_f){addChest(C===10?'grand':'coffre');$('endS').textContent+='\n\n🎁 '+(C===10?'Un Grand coffre':'Un Coffre du Songe')+' t\'attend à l\'accueil.';}addEcl(_f?10:3);$('endS').textContent+='\n\n+'+(_f?10:3)+' Éclats pour ta ville.';try{localStorage.setItem('dh_story',JSON.stringify(STORY));}catch(e){}}}
+ if(G.mode==='ch1'){say('');document.body.classList.remove('isRev');if(EPN[G.chap]&&G.sub!=null&&G.sub<EPN[G.chap]-1){epMissionEnd(win);}else if(G.chap>=6){const C=G.chap,E=CHEND[C];$('endT').textContent=win?'Chapitre '+C+' réussi':'La nuit a gagné';$('again').textContent=win?(C<CHMAX?'Continuer : chapitre '+(C+1):'Rejouer le chapitre'):'Réessayer';$('endS').textContent=win?E[0]:E[1];if(win){if(C<CHMAX)G_CHAP=C+1;const _ck='ch'+C,_f=!STORY[_ck];STORY[_ck]=true;if(_f){addChest(C===10?'grand':'coffre');$('endS').textContent+='\n\n🎁 '+(C===10?'Un Grand coffre':'Un Coffre du Songe')+' t\'attend à l\'accueil.';}addEcl(_f?10:3);$('endS').textContent+='\n\n+'+(_f?10:3)+' Éclats pour ta ville.';try{localStorage.setItem('dh_story',JSON.stringify(STORY));}catch(e){}}}
   else{const c5=G.chap===5,c4=G.chap===4,c3=G.chap===3,c2=G.chap===2,O=LORE[myLeg()];$('endT').textContent=win?(c5?'Chapitre 5 réussi':c4?'Chapitre 4 réussi':c3?'Chapitre 3 réussi':c2?'Chapitre 2 réussi':'Chapitre 1 réussi'):'La nuit a gagné';$('again').textContent=win?(c5?'Rejouer le chapitre':c4?'Continuer : chapitre 5':c3?'Continuer : chapitre 4':c2?'Continuer : chapitre 3':'Continuer : chapitre 2'):'Réessayer';if(win&&!c2&&!c3)G_CHAP=2;if(win&&c2)G_CHAP=3;if(win&&c3)G_CHAP=4;if(win&&c4)G_CHAP=5;
   if(c5)$('endS').textContent=win?'Le Port est reconstruit. Mais la phrase du soldat atlante ne te quitte plus : « Éteins tes lumières. »':'La mer a englouti le Port. Réessaie !';
   else if(c4)$('endS').textContent=win?'La Bibliothèque est rallumée : ses livres racontent à nouveau. Mais pourquoi Oriel a-t-elle détruit la page de l\'Atlantide ?':'Les Sans-Visages ont mangé les histoires. Le Bibliothécaire t\'attend : réessaie !';
@@ -1550,6 +1667,7 @@ function objective(p){if(!p||p.dead)return null;
  if(foe&&fd<L.range+80)return{t:'Ennemi en vue : appuie sur Attaque'+(p.sup>=100?', ou sur Pouvoir !':''),x:foe.x,y:foe.y,c:'#ff5f7a'};
  if(p.sup>=100)return{t:'Ton Pouvoir est chargé : appuie sur Pouvoir',x:null};
  if(G.mode!=='tuto'&&hasSkill(p)&&!(p.skCd>0)&&foe&&fd<450)return{t:'Ta compétence « '+SK[p.leg].sk.n+' » est prête : bouton jaune',x:foe.x,y:foe.y,c:'#e8c46a'};
+ if(G.mode==='ch1'&&G.hint&&G.sub!=null)return G.hint;
  if(G.mode==='ch1'&&G.chap>=6){const c=G.chap;if(c===8&&G.ph===81){if(G.sh>0){const g=G.gears.find(x=>!x.done);if(g)return{t:'Apporte l\'Éclat à l\'engrenage',x:g.x,y:g.y,c:'#ffe2a0'};}const s=G.shards[0];if(s)return{t:'Ramasse l\'Éclat',x:s.x,y:s.y,c:'#ffe2a0'};return{t:'Bats un Sans-Visage qui porte un Éclat',x:null};}
   if(c===7&&G.ph===72&&G.pipT)return G.pipT.free?{t:'Remonte vers la lumière !',x:900,y:100,c:'#ffe2a0'}:{t:'Trouve Pip',x:G.pipT.x,y:G.pipT.y,c:'#ffe2a0'};
   if(c===10&&G.ph===102){const a=G.anchors.find(x=>!x.done);if(a)return{t:'Brise le pilier d\'eau',x:a.x,y:a.y,c:'#7fe6ff'};}
@@ -1588,7 +1706,7 @@ function renderCore(){
  drawGround();
  for(const l of G.lamps)drawLamp(l);
  drawWalls();
- if(G.mode==='ch1'){drawCh1Under();drawCh5Under();drawCh6Under();}
+ if(G.mode==='ch1'){drawCh1Under();drawCh5Under();drawCh6Under();drawCh3E();}
  for(const it of G.items){if(!seen(0,{team:1,x:it.x,y:it.y,reveal:0}))continue;const b=Math.sin(performance.now()/250+it.x)*3;ctx.fillStyle='rgba(244,236,216,.25)';ctx.beginPath();ctx.arc(it.x,it.y,14,0,7);ctx.fill();ctx.fillStyle='#f4ecd8';ctx.beginPath();ctx.moveTo(it.x,it.y-10+b);ctx.lineTo(it.x+7,it.y+b);ctx.lineTo(it.x,it.y+10+b);ctx.lineTo(it.x-7,it.y+b);ctx.closePath();ctx.fill();}
  for(const q of G.proj)drawProj(q);
  D3on=!!(window.D3&&window.D3.on);if(D3on){const pk=AR.name+':'+walls.length;if(pk!==propKey){const m=PROPM[ARKEY[AR.name]];const L=m?walls.filter(w=>w[5]==='s'&&!(w[4]>0)&&Math.min(w[2],w[3])>=50&&Math.max(w[2],w[3])<=160).map(w=>({k:m,x:w[0]+w[2]/2,y:w[1]+w[3]/2,w:w[2],h:w[3]})):[];if(window.D3.setProps(L))propKey=pk;}window.D3.begin(cam.x,cam.y,zoom,W,H,DPR,sh,sv);}
@@ -1623,7 +1741,7 @@ function renderCore(){
 let coachTxt='';
 function hud(){if(!G||!G.player)return;const p=G.player,m=G.mode;let a,b,na,nb;
  if(m==='nuit'){const lit=G.lamps.filter(l=>l.owner===0).length;a=lit*20;na=lit+'/5';if(G.boss){b=Math.max(0,G.boss.hp/G.boss.max*100);nb=Math.ceil(b)+'%';}else{b=(1-G.night/MATCH)*100;nb=Math.floor(b)+'%';}}
- else if(m==='ch1'){const l=G.lamps[0];a=l.owner===0?Math.max(0,l.hp/(l.max||100)*100):0;na=Math.ceil(a)+'%';b=(1-Math.max(0,G.night)/(G.nightMax||75))*100;nb=G.chap>=6?(G.prT||''):G.chap===5?(G.c5||0)+' / 5':G.chap===4?(G.c4||0)+' / 4':G.chap===3?(G.del||0)+' / 3':Math.floor(b)+'%';}
+ else if(m==='ch1'){const l=G.lamps[0];a=l.owner===0?Math.max(0,l.hp/(l.max||100)*100):0;na=Math.ceil(a)+'%';b=(1-Math.max(0,G.night)/(G.nightMax||75))*100;nb=(G.chap>=6||(G.sub!=null&&G.sub!==2))?(G.prT||''):G.chap===5?(G.c5||0)+' / 5':G.chap===4?(G.c4||0)+' / 4':G.chap===3?(G.del||0)+' / 3':Math.floor(b)+'%';}
  else if(m==='eclats'){a=G.score[0]*10;b=G.score[1]*10;na=G.score[0];nb=G.score[1];}
  else{a=G.score[0];b=G.score[1];na=Math.floor(a);nb=Math.floor(b);}
  $('s0').style.width=Math.min(100,a)+'%';$('s1').style.width=Math.min(100,b)+'%';$('n0').textContent=na;$('n1').textContent=nb;
@@ -1731,7 +1849,7 @@ function homeRender(){const h=HM();if(!h)return;const L=myLegs();const k=trio.fi
  $('hmRoadS').textContent=ni<0?'Terminée':claim?'Récompense prête !':tt+' / '+ROAD[ni][0];$('hmRoad').classList.toggle('glow',claim);
  const nc=(PRG.chs||[]).length+(giftReady()?1:0);$('hmChS').textContent=nc?nc+' à ouvrir':'Clés '+(PRG.keys||0)+' / 3';$('hmCh').classList.toggle('glow',nc>0);
  const up=L.some(canUp);$('hmLgS').textContent=up?'Amélioration prête !':L.length+' / '+KEYS.length;$('hmLg').classList.toggle('glow',up);
- const nc2=nextChapter();$('hmStS').textContent=nc2?'Chapitre '+nc2+' · '+CHN2[nc2]:'Bientôt la suite';
+ const nc2=nextChapter();{const es=nc2?epNext(nc2):null;$('hmStS').textContent=nc2?'Chapitre '+nc2+' · '+(es!=null?'mission '+(es+1)+' / '+EPN[nc2]+' · '+EPM[nc2][es]:CHN2[nc2]):'Bientôt la suite';}
  $('hmMode').textContent=MODES[mode==='nuit'?'nuit':mode].n;
  const has=L.length>0;$('hmPlay').hidden=!has;$('hmOnl').hidden=!has;$('hmMode').hidden=!has;$('hmCity').hidden=!PRG.pays;}
 function homeSync(){const h=HM();if(!h)return;const other=[...document.querySelectorAll('.ov')].some(o=>o.id!=='start'&&!o.hidden)||!$('royaume').hidden||!$('cine').hidden;const show=HOMEON&&!$('start').hidden&&!other;h.hidden=!show;if(show)homeRender();}
@@ -1739,7 +1857,7 @@ function homeInit(){const h=HM();if(!h)return;new MutationObserver(()=>{clearTim
  $('hmPlay').onclick=()=>{if(trio.length>=1&&PRG.unl.length){if(mode==='nuit')mode='lamps';startGame(newGame);}};
  $('hmOnl').onclick=()=>{if(trio.length>=1&&PRG.unl.length){audioOn();netStart();}};
  $('hmMode').onclick=()=>{mode=mode==='lamps'?'eclats':mode==='eclats'?'nuit':'lamps';homeRender();toastH(MODES[mode].d);};
- $('hmSt').onclick=()=>{const c=nextChapter()||Math.min(CHMAX,5);if(c===1&&!PRG.pays){$('pays').hidden=false;return;}G_CHAP=c;startGame(newCh1);};
+ $('hmSt').onclick=()=>{const c=nextChapter()||Math.min(CHMAX,5);if(c===1&&!PRG.pays){$('pays').hidden=false;return;}G_CHAP=c;G_SUB=null;startGame(newCh1);};
  $('hmCity').onclick=()=>rmOpen();
  $('hmMore').onclick=()=>{HOMEON=false;homeSync();};
  $('hmLgB').onclick=$('hmLg').onclick=()=>openLegs();$('hmArt').onclick=()=>openLegs();
