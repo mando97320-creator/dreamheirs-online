@@ -153,9 +153,9 @@ if(R){
   <div style="flex:1;text-align:center"><div id="rmTitle" style="font:700 clamp(18px,4.4vw,28px) Cinzel,serif;color:#ffe2a0;text-shadow:0 0 18px rgba(242,196,109,.5)"></div><div id="rmSub" style="font:600 12px Manrope,sans-serif;color:#b9c4d8"></div></div>
   <div style="pointer-events:auto;min-height:40px;padding:6px 12px;border-radius:12px;background:rgba(10,16,30,.8);color:#ffe2a0;font:800 15px Manrope,sans-serif;border:1px solid rgba(242,196,109,.4);display:flex;align-items:center;gap:6px">✦ <span id="rmE">0</span></div>
  </div>
- <div style="position:absolute;top:calc(58px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:6px;max-width:28vw">
-  <button id="rmHarv" style="min-height:38px;padding:4px 12px;border-radius:12px;font-size:13px!important;background:linear-gradient(90deg,#f2c46d,#ffe2a0);color:#2a1a08;font:800 14px Manrope,sans-serif"></button>
-  <button id="rmWake" style="min-height:34px;padding:4px 12px;border-radius:12px;background:rgba(10,16,30,.85);color:#9fe6d8;font:800 13px Manrope,sans-serif;border:1px solid rgba(127,230,214,.5)"></button>
+ <div style="position:absolute;top:calc(56px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));display:flex;justify-content:space-between;gap:6px;pointer-events:none">
+  <button id="rmHarv" style="pointer-events:auto;max-width:22vw;min-height:34px;padding:4px 10px;border-radius:12px;font-size:12px!important;background:linear-gradient(90deg,#f2c46d,#ffe2a0);color:#2a1a08;font:800 14px Manrope,sans-serif"></button>
+  <button id="rmWake" style="pointer-events:auto;max-width:24vw;min-height:34px;padding:4px 10px;font-size:12px!important;border-radius:12px;background:rgba(10,16,30,.85);color:#9fe6d8;font:800 13px Manrope,sans-serif;border:1px solid rgba(127,230,214,.5)"></button>
  </div>
  <div id="rmInfo" hidden style="position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));width:min(300px,34vw);background:rgba(10,14,28,.94);border:1px solid rgba(242,196,109,.45);border-radius:16px;padding:12px 14px;color:#ece6ff;font:14px/1.4 Manrope,sans-serif;box-shadow:0 10px 30px #000a">
   <div id="rmIK" style="font:800 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fe6d8"></div>
@@ -355,7 +355,14 @@ const QUART=[
  {k:'horloge',n:'L\'Horloge',ch:[8],t:'Chapitre 8 · L\'Horloge',d:'Le temps s\'y est arrêté.',x:.2,y:-.66,c:'#ffd23c'},
  {k:'place',n:'La Place des Noms',ch:[9],t:'Chapitre 9 · La Place des Noms',d:'Chaque pavé porte le nom de quelqu\'un qu\'on a sauvé.',x:-.22,y:-.66,c:'#f4ecd8'},
  {k:'coeur',n:'Le Cœur',ch:[10],t:'Chapitre 10 · Le Noyé',d:'La forme sombre au sommet du plus grand monument. On n\'y va pas encore.',x:0,y:0,c:'#b06cff'}];
-const CARTEPOS={france:{quartier:[.31,.62],marche:[.25,.42],biblio:[.34,.2],port:[.28,.84],theatre:[.64,.2],jardins:[.75,.37],horloge:[.86,.4],place:[.69,.63],coeur:[.5,.36]}};
+const CARTEPOS={france:{quartier:[.31,.62],marche:[.25,.42],biblio:[.34,.2],port:[.28,.84],theatre:[.64,.2],jardins:[.75,.37],horloge:[.86,.4],place:[.69,.63],coeur:[.5,.36]},
+ italie:{quartier:[.86,.36],marche:[.23,.35],biblio:[.345,.14],port:[.78,.48],theatre:[.70,.69],jardins:[.36,.74],horloge:[.635,.12],place:[.21,.6],coeur:[.51,.44]},
+ norvege:{quartier:[.56,.74],marche:[.73,.38],biblio:[.35,.11],port:[.3,.86],theatre:[.67,.12],jardins:[.25,.56],horloge:[.89,.3],place:[.24,.35],coeur:[.5,.4]},
+ mali:{quartier:[.77,.82],marche:[.28,.5],biblio:[.82,.28],port:[.17,.32],theatre:[.8,.5],jardins:[.18,.76],horloge:[.42,.66],place:[.58,.6],coeur:[.51,.24]},
+ egypte:{quartier:[.12,.8],marche:[.23,.46],biblio:[.295,.18],port:[.25,.68],theatre:[.64,.16],jardins:[.775,.34],horloge:[.83,.5],place:[.615,.7],coeur:[.49,.42]},
+ japon:{quartier:[.1,.74],marche:[.34,.2],biblio:[.65,.12],port:[.72,.4],theatre:[.81,.54],jardins:[.64,.78],horloge:[.195,.48],place:[.4,.74],coeur:[.49,.3]},
+ mexique:{quartier:[.85,.66],marche:[.7,.26],biblio:[.64,.15],port:[.7,.76],theatre:[.15,.44],jardins:[.32,.74],horloge:[.855,.38],place:[.29,.3],coeur:[.5,.46]},
+ perou:{quartier:[.44,.72],marche:[.19,.34],biblio:[.34,.12],port:[.26,.84],theatre:[.65,.14],jardins:[.8,.32],horloge:[.86,.56],place:[.65,.62],coeur:[.49,.32]}};
 const CIM={};function carteImg(){const k=PRG.pays;if(!CARTEPOS[k])return null;let c=CIM[k];if(!c){const im=new Image();c=CIM[k]={im,grey:null};im.onload=()=>{const g=document.createElement('canvas');g.width=im.width;g.height=im.height;const x=g.getContext('2d');x.filter='grayscale(.8) brightness(.62) contrast(1.05)';x.drawImage(im,0,0);c.grey=g;};im.src=(window.SPRMAP&&window.SPRMAP['carte_'+k])||((window.SPRBASE||'spr/')+'carte_'+k+'.webp');}return c.grey?c:null;}
 function qLit(q){return q.ch.every(c=>STORY&&STORY['ch'+c]);}
 function qNext(){return QUART.find(q=>!qLit(q));}
@@ -846,7 +853,7 @@ $('ch3').addEventListener('click',()=>{if(!STORY.ch2)return;G_CHAP=3;startGame(n
 const RM={on:false,sel:null,t0:0,pts:[]};
 function rmOpen(){RM.on=true;RM.sel=null;$('royaume').hidden=false;$('start').hidden=true;$('rmInfo').hidden=true;const P=PAYS[PRG.pays]||{cap:'ta ville',n:''};$('rmTitle').textContent=P.cap||'Ta ville';$('rmSub').textContent=QUART.filter(qLit).length+' quartier'+(QUART.filter(qLit).length>1?'s':'')+' rallumé'+(QUART.filter(qLit).length>1?'s':'')+' sur '+QUART.length;rmUI();mus('oriel');requestAnimationFrame(rmLoop);}
 function rmClose(){RM.on=false;$('royaume').hidden=true;$('start').hidden=false;renderMenu();}
-function rmUI(){$('rmE').textContent=PRG.ecl||0;const r=rmRes(),rate=rmRate();$('rmHarv').disabled=!r;$('rmHarv').style.opacity=r?1:.55;$('rmHarv').textContent=rate?(r?'Récolter '+r+' Éclats':'Le Marché produit '+rate+' Éclats / heure'):'Rallume le Marché pour récolter des Éclats';
+function rmUI(){$('rmE').textContent=PRG.ecl||0;const r=rmRes(),rate=rmRate();$('rmHarv').disabled=!r;$('rmHarv').style.opacity=r?1:.55;$('rmHarv').textContent=rate?(r?'Récolter +'+r+' ✦':'Marché : '+rate+' ✦ / h'):'Marché éteint';
  const nk=nextLeg();const wc=wakeCost();$('rmWake').textContent=nk?'Réveiller '+LORE[nk].nom+' · '+wc+' ✦':'Toutes les légendes sont réveillées';$('rmWake').disabled=!nk||(PRG.ecl||0)<wc;$('rmWake').style.opacity=$('rmWake').disabled?.5:1;}
 function rmToast(t){const e=$('rmToast');e.textContent=t;e.hidden=false;clearTimeout(rmToast.T);rmToast.T=setTimeout(()=>e.hidden=true,2600);}
 $('btnRoy').addEventListener('click',()=>{audioOn();rmOpen();});
