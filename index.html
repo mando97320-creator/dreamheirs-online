@@ -175,6 +175,40 @@ h1,h2{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
 #psOk{border:0;padding:0 26px;font:900 20px Manrope,sans-serif;color:#fff;background:linear-gradient(180deg,#3a8aff,#1a5ae0)}
 #psErr{font:800 13px Manrope,sans-serif;color:#ff8a8a;min-height:18px}
 #hbStT{font-size:clamp(15px,2.6vw,22px)!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+#rwd{position:fixed;inset:0;z-index:97;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--rc) 80%,#fff) 0%,var(--rc) 35%,#120d30 80%);color:#fff;font-family:Manrope,sans-serif;overflow:hidden;cursor:pointer}
+#rwd[hidden],#upPop[hidden],#hbTip[hidden]{display:none!important}
+#rwd .rwRay{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(255,255,255,.10) 0 8deg,transparent 8deg 20deg);animation:hmRay 30s linear infinite;pointer-events:none}
+#rwd .rwT{position:relative;font:900 clamp(22px,4.5vw,36px) Cinzel,serif;text-shadow:0 4px 0 #0006;letter-spacing:.04em}
+#rwd .rwI{position:relative;font-size:clamp(60px,14vh,120px);line-height:1;filter:drop-shadow(0 10px 20px #0008)}#rwd.on .rwI{animation:rwP .6s cubic-bezier(.2,1.6,.4,1)}@keyframes rwP{from{transform:scale(0) rotate(-30deg)}}
+#rwd .rwA{position:relative;font:900 clamp(30px,6vw,52px) Manrope,sans-serif;text-shadow:0 4px 0 #0008}
+#rwd .rwS{position:relative;background:rgba(0,0,0,.35);border-radius:10px;padding:4px 14px;font:800 13px Manrope,sans-serif}
+#rwd .rwTap{position:absolute;bottom:1.5%;font:800 13px Manrope,sans-serif;opacity:.8;animation:tBl 1.6s infinite}
+#upPop{position:fixed;inset:0;z-index:96;background:rgba(6,5,16,.75);display:flex;align-items:center;justify-content:center}
+.upB{position:relative;width:min(620px,92vw);background:linear-gradient(180deg,#2a7ad0,#1a4a90);border:3px solid #fff;border-radius:20px;padding:12px 16px 16px;color:#fff;box-shadow:0 8px 0 #0a1a40;font-family:Manrope,sans-serif;animation:gdIn .3s}
+.upB h3{margin:0 0 8px;text-align:center;font:900 clamp(16px,3vw,22px) Cinzel,serif;text-shadow:0 3px 0 #0008}
+.upX{position:absolute;right:-10px;top:-10px;width:36px;height:36px;border-radius:10px;border:2px solid #fff;background:#e0303a;color:#fff;font:900 16px Manrope,sans-serif}
+.upG{display:flex;gap:12px;align-items:center}.upG img{height:min(34vh,150px);width:auto;max-width:34%;object-fit:contain}
+.upS{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px}.upS>div{background:rgba(0,0,0,.25);border-radius:10px;padding:6px 8px}.upS span{display:block;font:800 11px Manrope,sans-serif;color:#cfe4ff}.upS b{font:900 17px Manrope,sans-serif}.upS em{font-style:normal;color:#7be05a}.upS .upN{grid-column:1/3;font:700 12px Manrope,sans-serif}
+.upGo{display:block;margin:10px auto 0;background:linear-gradient(180deg,#7be05a,#3aa02a);color:#fff;border:2px solid #fff;border-radius:14px;padding:10px 30px;font:900 17px Manrope,sans-serif;text-shadow:0 2px 0 #0006;box-shadow:0 5px 0 #1a5010}
+#hbTip{position:fixed;z-index:60;width:220px;background:#fff;color:#1a1230;border-radius:12px;padding:7px 10px;text-align:center;font:900 13px Manrope,sans-serif;box-shadow:0 4px 0 #b9b3d6;pointer-events:none;animation:gdIn .3s}
+#rdList{position:relative;align-items:center!important}
+.rdTrack{position:absolute;left:0;top:50%;height:16px;margin-top:-8px;background:#4a3f80;border-radius:8px;overflow:hidden;z-index:0}.rdTrack i{display:block;height:100%;background:linear-gradient(90deg,#ffd23c,#ff9a3c)}
+.rdC{position:relative;z-index:1;background:transparent!important;border:0!important;box-shadow:none!important;flex:0 0 120px!important;justify-content:center!important;gap:4px}
+.rdC .rdI{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle at 40% 35%,#7a6ad0,#2a2260);border:4px solid #5a4fa0;box-shadow:0 5px 0 #120d30}
+.rdC.ok .rdI{background:radial-gradient(circle at 40% 35%,#ffe58f,#e09020);border-color:#fff;animation:hmBd 1s infinite}.rdC.got .rdI{filter:grayscale(.6);opacity:.6}
+.rdC .rdT{background:#1a1240;border-radius:8px;padding:2px 8px}
+
+#dsPop{position:fixed;inset:0;z-index:95;background:rgba(6,5,16,.75);display:flex;align-items:center;justify-content:center}#dsPop[hidden]{display:none!important}
+.dsB{width:min(720px,94vw);background:linear-gradient(135deg,#ff5a8a,#ff9a3c);border:3px solid #fff;border-radius:22px;padding:12px 14px 16px;box-shadow:0 8px 0 #6a1a30;color:#fff;font-family:Manrope,sans-serif;animation:gdIn .35s;text-align:center}
+.dsH{display:flex;align-items:center;gap:12px;justify-content:center}.dsH h3{margin:0;font:900 clamp(20px,4vw,32px) Cinzel,serif;text-shadow:0 3px 0 #6a1a30}
+.dsCal{background:#fff;color:#1a1230;border-radius:12px;width:58px;padding:2px 0;box-shadow:0 4px 0 #6a1a30}.dsCal small{display:block;background:#e0303a;color:#fff;border-radius:10px 10px 0 0;font:900 10px Manrope,sans-serif}.dsCal b{font:900 26px Manrope,sans-serif}
+.dsR{display:flex;gap:6px;margin-top:10px;overflow-x:auto}.dsC{position:relative;flex:1 0 82px;background:rgba(40,20,80,.55);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.dsC small{font:800 9px Manrope,sans-serif;opacity:.85}.dsC em{font-style:normal;font-size:28px}.dsC b{font:900 13px Manrope,sans-serif}
+.dsC.now{background:linear-gradient(180deg,#ffe58f,#f2b84b);color:#3a2200;box-shadow:0 0 0 3px #fff}.dsC.got{opacity:.5}.dsC i{position:absolute;top:2px;right:6px;font-style:normal;color:#7be05a;font-weight:900}
+.dsGo{margin-top:12px;background:linear-gradient(180deg,#7be05a,#3aa02a);color:#fff;border:2px solid #fff;border-radius:14px;padding:10px 34px;font:900 17px Manrope,sans-serif;text-shadow:0 2px 0 #0006;box-shadow:0 5px 0 #1a5010}
+.mmRun{width:min(40vh,220px);height:min(40vh,220px);display:grid;place-items:center;animation:mmR .5s ease-in-out infinite alternate}.mmRun img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px #000a)}
+@keyframes mmR{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
+.mmT{font:900 clamp(18px,3.4vw,26px) Manrope,sans-serif;color:#fff;text-shadow:0 3px 0 #0008}.mmT b{color:#ffd23c}
 </style>
 <script>window.D3EXTRA=["av1","av2","av3","av4","av5","av6","av7","av8","pip"];</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -388,6 +422,7 @@ if(R){
  </div>
 <div id="hmToast" hidden></div>
 <div id="guide" hidden><img id="guideI" alt=""><div><b>Oriel</b><span></span></div></div><div id="hand" hidden>👆</div><div id="vs" hidden></div><div id="splash"></div>
+<div id="dsPop" hidden></div><div id="rwd" hidden></div><div id="upPop" hidden></div><div id="hbTip" hidden></div>
 <div id="objB"><div class="ob1">OBJECTIF</div><div class="ob2"></div><div class="ob3"></div></div>
 <div id="legB"></div>
 <div id="title" hidden><div class="tBg" id="tBg"></div><canvas id="tFx"></canvas><div class="tVg"></div><img class="tOr" id="tOr" alt=""><div class="tLogo">DREAMHEIRS</div><div class="tSub">Rallume le Songe</div><div class="tBar" id="tBar"><i></i><b>0 %</b></div><div class="tTap">Touche l'écran pour commencer</div><div class="tVer">Prototype</div></div>
@@ -2136,6 +2171,39 @@ function pseudoAsk(){const o=$('pseudo'),i=$('psIn');i.value=PRG.pseudo||'';o.hi
 function pseudoOk(){const v=$('psIn').value.replace(/[<>]/g,'').trim().slice(0,15);if(v.length<2){$('psErr').textContent='Au moins 2 lettres !';return;}PRG.pseudo=v;savePRG();$('pseudo').hidden=true;try{tone(660,.12,'triangle',.05);tone(880,.15,'triangle',.05,null,.1);}catch(e){}homeSync();}
 {const _t=titleShow;titleShow=function(){_t();const t=$('title');if(t&&!t.hidden&&!PRG.pseudo)t.addEventListener('pointerdown',()=>setTimeout(()=>{if(!PRG.pseudo)pseudoAsk();},700),{once:true});};}
 {const _h=hubRender;hubRender=function(){_h();$('hbMe').textContent='👤 '+(PRG.pseudo||'Pseudo');};}
+/* ===== Style « Brawl » 2 : récompenses plein écran, voie des trophées, main qui guide, amélioration ===== */
+function rewardShow(ic,title,amount,stock,col){const o=$('rwd');o.style.setProperty('--rc',col||'#7a4fd0');o.innerHTML=`<div class="rwRay"></div><div class="rwT">${title}</div><div class="rwI">${ic}</div>${amount?`<div class="rwA">${amount}</div>`:''}${stock?`<div class="rwS">${stock}</div>`:''}<div class="rwTap">Touche pour continuer</div>`;o.hidden=false;o.classList.remove('on');void o.offsetWidth;o.classList.add('on');
+ try{[523,659,784,1046,1318].forEach((f,i)=>tone(f,.3,'triangle',.06,null,i*.07));confetti();}catch(e){}o.onclick=()=>{o.hidden=true;o.onclick=null;if(typeof homeSync==='function')homeSync();};}
+{const _r=openRoad;openRoad=function(){_r();const tt=trTot();const L=$('rdList');const nodes=[...L.querySelectorAll('.rdC')];
+ const ni=ROAD.findIndex(r=>tt<r[0]);const pct=ni<0?100:Math.max(0,Math.min(100,((ni-1+(tt-(ROAD[ni-1]?ROAD[ni-1][0]:0))/(ROAD[ni][0]-(ROAD[ni-1]?ROAD[ni-1][0]:0)))+.5)/ROAD.length*100));
+ if(!L.querySelector('.rdTrack')){const t=document.createElement('div');t.className='rdTrack';t.innerHTML='<i></i>';L.prepend(t);}L.querySelector('.rdTrack i').style.width=pct+'%';L.querySelector('.rdTrack').style.width=(nodes.length*130)+'px';
+ L.querySelectorAll('[data-rd]').forEach(b=>{const o=b.onclick;b.onclick=()=>{const r=ROAD[+b.dataset.rd];o();const ic={coffre:'🎁',grand:'🎁',legendaire:'👑',or:'◈',ecl:'✦'}[r[1]]||'⭐';
+  if(r[1]==='or')rewardShow('◈','FRAGMENTS DE LÉGENDE','× '+r[2],'Stock : '+(PRG.or||0),'#7a4fd0');else if(r[1]==='ecl')rewardShow('✦','ÉCLATS','× '+r[2],'Stock : '+(PRG.ecl||0),'#2a8aa0');else rewardShow(ic,(CHN[r[1]]||'COFFRE').toUpperCase(),'','Ouvre-le dans Coffres !','#c0702a');};});};}
+/* -- fenêtre d'amélioration avec avant / après -- */
+function upPopup(k,go){const l=lvlOf(k),a=legStat(k,l),b=legStat(k,l+1),cost=LVCOST[l]||0;const o=$('upPop');
+ o.innerHTML=`<div class="upB"><button class="upX">✕</button><h3>Améliorer ${LORE[k].nom} au niveau ${l+1} ?</h3><div class="upG"><img src="${STORYSRC('leg_'+k)}" alt=""><div class="upS"><div><span>❤️ Vie</span><b>${a.hp} <em>+${b.hp-a.hp}</em></b></div><div><span>⚔️ Dégâts / s</span><b>${a.dps} <em>+${b.dps-a.dps}</em></b></div><div><span>👟 Vitesse</span><b>${a.sp}</b></div><div><span>🎯 Portée</span><b>${a.rg}</b></div>${UNLOCK[l+1]?`<div class="upN">Débloque : <b>${UNLOCK[l+1]}</b></div>`:''}</div></div><button class="upGo">AMÉLIORER · ◈ ${cost}</button></div>`;
+ o.hidden=false;o.querySelector('.upX').onclick=()=>o.hidden=true;o.querySelector('.upGo').onclick=()=>{o.hidden=true;const before=lvlOf(k);go();if(lvlOf(k)>before)rewardShow('⬆️',LORE[k].nom.toUpperCase(),'NIVEAU '+lvlOf(k),'Vie '+b.hp+' · Dégâts '+b.dps+'/s','#2a9a5a');};}
+{const _o=openLegs;openLegs=function(){_o();$('lgList').querySelectorAll('[data-up]').forEach(b=>{const og=b.onclick;b.onclick=()=>{const k=b.dataset.up;if(!canUp(k))return;upPopup(k,og);};});};}
+/* -- la main qui guide dans le menu -- */
+function hubGuide(){const hub=$('hub');const busy=hub.hidden||[...document.querySelectorAll('.hmOv,#rwd,#upPop,#pseudo,#title,#dsPop')].some(e=>!e.hidden);const g=$('hbTip');
+ if(busy){g.hidden=true;if(G==null||G.mode!=='tuto')$('hand').hidden=true;return;}
+ const tt=trTot(),road=PRG.road||[];const claim=ROAD.some((r,i)=>!road.includes(i)&&tt>=r[0]);const ch=(PRG.chs||[]).length+(giftReady()?1:0);const up=myLegs().some(canUp);
+ const t=claim?['hbRd','Nouvelle récompense des trophées !']:ch?['hbCh','Un coffre t\'attend : ouvre-le !']:up?['hbLg','Améliorons ta légende !']:null;
+ if(!t){g.hidden=true;$('hand').hidden=true;return;}const r=$(t[0]).getBoundingClientRect();g.textContent=t[1];g.hidden=false;g.style.left=Math.max(8,Math.min(innerWidth-230,r.left+r.width/2-110))+'px';g.style.top=(r.top-56)+'px';
+ const h=$('hand');h.hidden=false;h.className='tap';h.style.left=(r.left+r.width/2)+'px';h.style.top=(r.top+r.height*.35)+'px';}
+setInterval(()=>{try{if(!started||!G||G.over)hubGuide();}catch(e){}},400);
+/* ===== Style « Brawl » 3 : série quotidienne, nouvelle légende, recherche de joueurs ===== */
+const DSR=[['◈',30,'or'],['✦',20,'ecl'],['◈',50,'or'],['🎁',1,'coffre'],['◈',80,'or'],['✦',50,'ecl'],['🎁',1,'grand']];
+function dsShow(){const n=(PRG.dsN||0)%7;const o=$('dsPop');
+ o.innerHTML=`<div class="dsB"><div class="dsH"><div class="dsCal"><small>JOUR</small><b>${(PRG.dsN||0)+1}</b></div><h3>Série quotidienne</h3></div><div class="dsR">${DSR.map((r,i)=>`<div class="dsC${i===n?' now':i<n?' got':''}"><small>${i===n?'Aujourd\'hui':'Jour '+((PRG.dsN||0)-n+i+1)}</small><em>${r[0]}</em><b>${r[2]==='coffre'?'Coffre':r[2]==='grand'?'Grand coffre':r[1]}</b>${i<n?'<i>✓</i>':''}</div>`).join('')}</div><button class="dsGo">RÉCUPÉRER</button></div>`;
+ o.hidden=false;o.querySelector('.dsGo').onclick=()=>{const r=DSR[n];PRG.dsDay=todayKey();PRG.dsN=(PRG.dsN||0)+1;if(r[2]==='or')addOr(r[1]);else if(r[2]==='ecl')addEcl(r[1]);else addChest(r[2]);savePRG();o.hidden=true;
+  if(r[2]==='or')rewardShow('◈','FRAGMENTS DE LÉGENDE','× '+r[1],'Stock : '+PRG.or,'#7a4fd0');else if(r[2]==='ecl')rewardShow('✦','ÉCLATS','× '+r[1],'Stock : '+PRG.ecl,'#2a8aa0');else rewardShow('🎁',(CHN[r[2]]||'Coffre').toUpperCase(),'','Ouvre-le dans Coffres !','#c0702a');};}
+function newLegCheck(){const seen=PRG.seenLeg||(PRG.seenLeg=(PRG.unl||[]).slice(0,1));const k=(PRG.unl||[]).find(x=>!seen.includes(x));if(!k)return false;seen.push(k);savePRG();
+ rewardShow(`<img src="${STORYSRC('leg_'+k)}" style="height:min(44vh,240px);filter:drop-shadow(0 10px 20px #000a)">`,'NOUVELLE LÉGENDE !',LORE[k]?LORE[k].nom:LEG[k].name,(LROLE[k]||'')+' · '+(LTRAIT[k]?LTRAIT[k][0]:''),'#2a9a5a');return true;}
+{const _h=hubRender;hubRender=function(){_h();if(/test/.test(location.hash))return;const busy=[...document.querySelectorAll('#title,#pseudo,#rwd,#dsPop')].some(e=>!e.hidden);if(busy)return;if(newLegCheck())return;if(PRG.pseudo&&PRG.dsDay!==todayKey()&&STORY.ch1)setTimeout(()=>{if($('hub').hidden||!$('rwd').hidden)return;if(PRG.dsDay!==todayKey())dsShow();},500);};}
+/* -- recherche de joueurs avant le versus -- */
+{const _v=vsShow;vsShow=function(){if(!G||G.mode==='ch1'||G.mode==='tuto'||G.net||/test/.test(location.hash))return;const v=$('vs');const n=G.units.filter(u=>!u.sv&&!u.decoy).length;const k=G.player?G.player.leg:'reveur';
+ v.innerHTML=`<div class="mmRun"><img src="${k==='reveur'?SPRSRC[PRG.av||'av5']:STORYSRC('leg_'+k)}" alt=""></div><div class="mmT">Joueurs trouvés <b id="mmN">1</b> / ${n}</div>`;v.hidden=false;introOn=true;let i=1;const t=setInterval(()=>{i++;$('mmN').textContent=Math.min(i,n);tone(500+i*40,.05,'triangle',.03);if(i>=n){clearInterval(t);setTimeout(_v,350);}},220);};}
 function biblioPor(){return NPCPOR('biblio');}
 function drawCh4Over(){if(G.chap!==4)return;const t=performance.now()/1000,B=G.biblio;
  for(const sh of G.shelves){ctx.save();ctx.translate(sh.x,sh.y);
@@ -2760,7 +2828,7 @@ let HOMEON=true;
 function HM(){return $('home');}
 function homeRender(){const h=HM();if(!h)return;const L=myLegs();const k=trio.find(x=>L.includes(x))||L[0];
  $('hmTr').textContent=trTot();$('hmOr').textContent=PRG.or||0;$('hmEc').textContent=PRG.ecl||0;
- const P=PRG.pays?PAYS[PRG.pays]:null;$('hmWho').textContent=P?KID().n+' · '+P.cap:'';try{$('hmAv').src=SPRSRC[PRG.av||'av5'];$('hmStI').src=ORPOR;}catch(e){}h.style.setProperty('--hg',(k&&SIGC[k])||'#c8a0ff');$('hmPrev').hidden=$('hmNext').hidden=L.length<2;
+ const P=PRG.pays?PAYS[PRG.pays]:null;$('hmWho').textContent=(PRG.pseudo||(P?KID().n:''))+(P?' · '+P.cap:'');try{$('hmAv').src=SPRSRC[PRG.av||'av5'];$('hmStI').src=ORPOR;}catch(e){}h.style.setProperty('--hg',(k&&SIGC[k])||'#c8a0ff');$('hmPrev').hidden=$('hmNext').hidden=L.length<2;
  if(k){$('hmArt').src=STORYSRC('leg_'+k);$('hmArt').hidden=false;$('hmLN').textContent=LORE[k].nom;try{$('hmStats').innerHTML=statBars(k,lvlOf(k));}catch(e){}$('hmLS').textContent='Niveau '+lvlOf(k)+' · 🏆 '+trOf(k);}else{$('hmArt').hidden=true;$('hmLN').textContent='Aucune légende';$('hmLS').textContent='Réveille-la dans le chapitre 2';}
  const tt=trTot(),road=PRG.road||[];const ni=ROAD.findIndex((r,i)=>!road.includes(i));const claim=ROAD.some((r,i)=>!road.includes(i)&&tt>=r[0]);
  $('hmRoadS').textContent=ni<0?'Terminée':claim?'Récompense !':tt+' / '+ROAD[ni][0];$('hmXpI').style.width=(ni<0?100:Math.min(100,Math.round(tt/ROAD[ni][0]*100)))+'%';$('hmRoad').classList.toggle('glow',claim);
@@ -2768,7 +2836,7 @@ function homeRender(){const h=HM();if(!h)return;const L=myLegs();const k=trio.fi
  const up=L.some(canUp);$('hmLgS').textContent=up?'Niveau prêt !':L.length+' / '+KEYS.length;$('hmLg').classList.toggle('glow',up);
  const nc2=nextChapter();{const es=nc2?epNext(nc2):null;$('hmStT').textContent=nc2?'Chap. '+nc2+' · '+(CHN2[nc2]||''):'Bientôt la suite';$('hmStS').textContent=nc2?(es!=null?'Mission '+(es+1)+' / '+EPN[nc2]+' · '+EPM[nc2][es]:'Nouvelle aventure'):'';$('hmStP').style.width=(nc2&&es!=null?Math.round(es/EPN[nc2]*100):0)+'%';}
  $('hmMode').innerHTML='<span class="mi">'+({lamps:'🏮',eclats:'✦',duel:'⚔️',nuit:'🌙'}[mode]||'🏮')+'</span><span class="mt"><b>'+MODES[mode].n+'</b><span>'+({lamps:'3 contre 3',eclats:'3 contre 3',duel:'1 contre 1',nuit:'Survie'}[mode]||'')+'</span></span><span class="mc">⇄</span>';{const e=curEv();$('hmEv').textContent=e.i+' '+e.n;}
- $('hmSt').classList.toggle('firstrun',!STORY.ch1);$('hmPlay').classList.toggle('firstrun',!!STORY.ch2&&!(PRG.wins>0));if(STORY.ch2&&!PRG.tipPlay){PRG.tipPlay=1;savePRG();setTimeout(()=>toastH('Ta première légende est prête : essaie un combat avec JOUER !'),600);}
+ $('hmSt').classList.toggle('firstrun',!STORY.ch1);$('hmPlay').classList.toggle('firstrun',!!STORY.ch2&&!(PRG.wins>0));if(STORY.ch2&&!PRG.tipPlay&&!HUBON){PRG.tipPlay=1;savePRG();setTimeout(()=>toastH('Ta première légende est prête : essaie un combat avec JOUER !'),600);}
  const has=L.length>0;$('hmPlay').hidden=!has;$('hmOnl').hidden=!has;$('hmMode').hidden=!has;$('hmCity').hidden=!PRG.pays;}
 function homeSync(){const h=HM();if(!h)return;const other=[...document.querySelectorAll('.ov')].some(o=>o.id!=='start'&&!o.hidden)||!$('royaume').hidden||!$('cine').hidden;const show=HOMEON&&!$('start').hidden&&!other;h.hidden=!show;if(show)homeRender();const hb=$('hub');if(hb){hb.hidden=!show||!HUBON;if(show&&HUBON)hubRender();}}
 function homeInit(){const h=HM();if(!h)return;new MutationObserver(()=>{clearTimeout(homeSync.t);homeSync.t=setTimeout(homeSync,30);}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
@@ -2812,7 +2880,7 @@ function openChests(){const list=(PRG.chs||[]).slice();const g=giftReady();
 
 $('toHome').addEventListener('click',()=>{HOMEON=true;homeSync();});
 setTimeout(homeInit,0);
-window.__dh={m3:()=>typeof M3W!=='undefined'?M3W:null,ch:(c,sb)=>{G_CHAP=c;G_SUB=sb;newCh1();return [window.__fixN,window.__fixE||'',G.ph];},fixAll:()=>fixAll(),damage,spawnSV,buildArena,newNet,netInput,netSnap,netLeave,newGame,newTuto,update,fire,superUse,swapTo,G:()=>G,setStarted:v=>started=v,setMode:m=>mode=m,setTrio:t=>trio=t,LEG,setDiff:o=>EASY=o,setDiffName:n=>diffName=n};
+window.__dh={rw:(...a)=>rewardShow(...a),up:(k)=>upPopup(k,()=>{}),m3:()=>typeof M3W!=='undefined'?M3W:null,ch:(c,sb)=>{G_CHAP=c;G_SUB=sb;newCh1();return [window.__fixN,window.__fixE||'',G.ph];},fixAll:()=>fixAll(),damage,spawnSV,buildArena,newNet,netInput,netSnap,netLeave,newGame,newTuto,update,fire,superUse,swapTo,G:()=>G,setStarted:v=>started=v,setMode:m=>mode=m,setTrio:t=>trio=t,LEG,setDiff:o=>EASY=o,setDiffName:n=>diffName=n};
 }
 </script>
 </body>
