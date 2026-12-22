@@ -478,7 +478,7 @@ $('bSou').addEventListener('click',()=>{if(playing())useEcl();});
 $('bSk').addEventListener('click',()=>{if(playing())useSkill(G.player);});
 
 /* --- menus --- */
-function renderMenu(){if(typeof mus==='function')mus('');
+function renderMenu(){if(typeof mus==='function')mus('');setTimeout(()=>{try{if(PRG.pays)['chambre','rue_'+CITYK(),'echos'].forEach(k=>FILMSRC(k));}catch(e){}},500);
  const chips=ks=>ks.map(k=>`<button class="chip${k===mode?' sel':''}" data-m="${k}">${MODES[k].n}</button>`).join('');$('modesP').innerHTML=chips(['nuit']);$('modes').innerHTML=chips(['lamps','eclats']);$('mdesc').textContent=MODES[mode].d;
  document.querySelectorAll('#modes button,#modesP button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;renderMenu();}));
  trio=trio.filter(k=>PRG.unl.includes(k)||unlockAll);if(!trio.length&&PRG.unl.length)trio=[PRG.unl[0]];
@@ -541,14 +541,15 @@ window.FILMS=window.FILMS||{av5_chambre:1,av5_paris_reveil:1,av5_paris_echos:1};
 const STORYSRC=k=>(window.STORYMAP&&window.STORYMAP[k])||((window.STORYBASE||'story/')+k+'.webp');
 function KID(){return KIDS[PRG.av]||KIDS.av5;}
 const FK={chambre:'chambre',echos:'echos',oriel:'oriel',eclat:'eclat',maree:'maree',toit:'toit',aube:'aube',reveil:'reveil_lit',pip:'pip',statue:'statue',eveil:'legende'};
-function FILMSRC(k){const F=window.FILMS||{};const fk=k.startsWith('rue_')?'reveil':(FK[k]||k),a=PRG.av,c=CITYK();for(const q of [a+'_'+c+'_'+fk,a+'_'+fk,c+'_'+fk]){if(F[q])return (window.FILMMAP&&window.FILMMAP[q])||((window.FILMBASE||'film/')+q+'.mp4');}return null;}
+var FBLOB={};function filmGet(u){if(FBLOB[u])return FBLOB[u];FBLOB[u]=u;try{fetch(u).then(r=>r.ok?r.blob():null).then(b=>{if(b)FBLOB[u]=URL.createObjectURL(b);}).catch(()=>{});}catch(e){}return u;}
+function FILMSRC(k){const F=window.FILMS||{};const fk=k.startsWith('rue_')?'reveil':(FK[k]||k),a=PRG.av,c=CITYK();for(const q of [a+'_'+c+'_'+fk,a+'_'+fk,c+'_'+fk]){if(F[q])return filmGet((window.FILMMAP&&window.FILMMAP[q])||((window.FILMBASE||'film/')+q+'.mp4'));}return null;}
 const SC={a:true,cur:null,fx:'',P:[]};
 var MUS=MUS||{a:null,cur:''};const MUSK={chambre:'berceuse',echos:'gris',oriel:'oriel',eclat:'oriel',maree:'maree',toit:'maree',aube:'aube',reveil:'aube',pip:'oriel',statue:'oriel',eveil:'aube'};
 function musFade(a,to,ms,cb){const from=a.volume,t0=performance.now();const it=setInterval(()=>{const e=Math.min(1,(performance.now()-t0)/ms);try{a.volume=Math.max(0,Math.min(1,from+(to-from)*e));}catch(x){}if(e>=1){clearInterval(it);cb&&cb();}},50);}
 function mus(n){if(!MUS)MUS={a:null,cur:''};if(muted)n='';if(MUS.cur===n)return;MUS.cur=n;const old=MUS.a;MUS.a=null;if(old)musFade(old,0,1300,()=>{try{old.pause();}catch(e){}});if(!n)return;try{const a=new Audio((window.SONMAP&&window.SONMAP[n])||((window.SONBASE||'son/')+n+'.mp3'));a.loop=true;a.volume=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});musFade(a,.5,1600);MUS.a=a;}catch(e){}}
 function scPre(keys){for(const k of keys){const f=FILMSRC(k);if(f){const v=document.createElement('video');v.preload='auto';v.muted=true;v.src=f;}else{const i=new Image();i.src=STORYSRC(k);}}}
 function scene(k,o){o=o||{};mus(k.startsWith('rue_')?'gris':(MUSK[k]||MUS.cur));const fv=FILMSRC(k),V=$('scV');
- if(fv){V.style.transition='none';V.style.transform='scale(1)';V.style.filter=o.grey?'saturate(0) brightness(.78)':'none';if(V.dataset.k!==fv){V.dataset.k=fv;V.src=fv;}try{V.currentTime=0;}catch(e){}V.playbackRate=.8;const pr=V.play();if(pr&&pr.catch)pr.catch(()=>{});void V.offsetWidth;V.style.transition=`opacity ${o.cut?.05:1}s ease, filter 3s ease, transform ${o.dur||15}s ease`;V.classList.add('show');V.style.transform='scale(1.04)';$('scA').classList.remove('show');$('scB').classList.remove('show');$('cnSc').classList.add('on');SC.fx=o.fx==null?'motes':o.fx;SC.cur=V;return;}
+ if(fv){V.muted=true;V.setAttribute('playsinline','');V.style.transition='none';V.style.transform='scale(1)';V.style.filter=o.grey?'saturate(0) brightness(.78)':'none';if(V.dataset.k!==fv){V.dataset.k=fv;V.src=fv;V.load();}try{V.currentTime=0;}catch(e){}V.playbackRate=.8;const pr=V.play();if(pr&&pr.catch)pr.catch(()=>{});void V.offsetWidth;V.style.transition=`opacity ${o.cut?.05:1}s ease, filter 3s ease, transform ${o.dur||15}s ease`;V.classList.add('show');V.style.transform='scale(1.04)';$('scA').classList.remove('show');$('scB').classList.remove('show');$('cnSc').classList.add('on');SC.fx=o.fx==null?'motes':o.fx;SC.cur=V;return;}
  V.classList.remove('show');try{V.pause();}catch(e){}
  const el=SC.a?$('scB'):$('scA'),old=SC.a?$('scA'):$('scB');SC.a=!SC.a;const kb=o.kb||[0,0,1,0,0,1.08];
  el.style.objectPosition=o.pos||'center 45%';el.style.transition='none';el.style.filter=o.grey?'saturate(0) brightness(.78)':'none';el.src=STORYSRC(k);el.style.transform=`translate(${kb[0]}%,${kb[1]}%) scale(${kb[2]})`;void el.offsetWidth;
@@ -570,7 +571,7 @@ function scFx(dt){const c=$('scFx');if(!c)return;const w=c.clientWidth,h=c.clien
   else if(SC.fx==='dawn'){x.fillStyle=`rgba(255,200,150,${a*.5})`;x.beginPath();x.arc(q.x,q.y,q.s,0,7);x.fill();}
   else{const g=x.createRadialGradient(q.x,q.y,0,q.x,q.y,q.s*4);g.addColorStop(0,`rgba(255,226,150,${a})`);g.addColorStop(1,'rgba(255,200,100,0)');x.fillStyle=g;x.beginPath();x.arc(q.x,q.y,q.s*4,0,7);x.fill();}}}
 const ORL=[ 'Hé… Tu me vois ? Tu me vois vraiment ?','Je m\'appelle Oriel. Et toi… tu es un Rêveur. Ça faisait longtemps qu\'il n\'en était plus venu par ici.','Tu es dans le Songe : le monde que les humains construisent sans le savoir, en rêvant. Chaque peuple y a son royaume, fait de ses souvenirs et de ses légendes.','Mais les gens oublient. Et ici, tout ce qu\'on oublie s\'éteint. Ces silhouettes, ce sont des Échos : des gens qui rêvent, mais qui ont oublié.','Cette ville est en train de mourir. Mais toi, tu peux encore te souvenir. C\'est ça, être un Rêveur. Viens, suis-moi jusqu\'au vieux réverbère !'];
-function cineIntro(){const p=G.player,c=CITYK();scPre(['chambre','rue_'+c,'echos','oriel','eclat','maree','toit']);G.greyX=0;G.echoA=1;G.orO=null;G.orHide=false;lids(0);
+function cineIntro(){const p=G.player,c=CITYK();['chambre','rue_'+c,'echos','oriel','eclat','maree','toit','aube','reveil'].forEach(k=>FILMSRC(k));scPre(['chambre','rue_'+c,'echos','oriel','eclat','maree','toit']);G.greyX=0;G.echoA=1;G.orO=null;G.orHide=false;lids(0);
  cine([
   {d:1.4,on:()=>{$('cnFade').style.opacity=1;scene('chambre',{kb:[2,1,1.14,-2,0,1.02],dur:24});},fn:e=>{$('cnFade').style.opacity=1-e;}},
   {line:'Ce soir-là ressemblait à tous les autres.'},
