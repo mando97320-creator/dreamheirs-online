@@ -143,6 +143,38 @@ h1,h2{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
 .csMs{display:flex;flex-direction:column;gap:4px;margin-top:6px}.csM{text-align:left;background:#2a2258;border:1px solid #4a3f80;color:#fff;border-radius:9px;padding:6px 8px;font:700 12px Manrope,sans-serif}.csM:active{transform:translateY(2px)}.csM.lk{color:#6f6a90;background:#15122e}
 .csAll{background:linear-gradient(180deg,#ffe58f,#f2b84b);border:0;color:#3a2200;border-radius:12px;padding:8px 14px;font:900 13px Manrope,sans-serif;box-shadow:0 3px 0 #a8701a}.csAll.on{background:#1a3a34;color:#bff3ea;box-shadow:0 3px 0 #0a1a18}
 #csBody,#lgList,#wdBody,#rdList,#chList{touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+#guide{position:fixed;z-index:90;top:calc(56px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));display:flex;align-items:flex-start;gap:0;pointer-events:none;max-width:min(380px,48vw);flex-direction:row-reverse;animation:gdIn .35s}
+#guide[hidden],#hand[hidden],#vs[hidden]{display:none!important}
+#guide img{width:64px;height:64px;border-radius:16px;background:linear-gradient(180deg,#7a4fd0,#3a2580);border:3px solid #fff;box-shadow:0 4px 0 #1c1045;object-fit:cover;flex:none}
+#guide>div{background:#fff;color:#1a1230;border-radius:14px;padding:8px 12px;margin-right:8px;box-shadow:0 4px 0 #b9b3d6;font:800 13px/1.3 Manrope,sans-serif;position:relative}
+#guide>div::after{content:'';position:absolute;right:-8px;top:18px;border:8px solid transparent;border-left-color:#fff;border-right:0}
+#guide b{display:block;font:900 11px Manrope,sans-serif;color:#7a4fd0;letter-spacing:.1em;text-transform:uppercase}
+@keyframes gdIn{from{transform:translateY(-12px);opacity:0}}
+#hand{position:fixed;z-index:91;font-size:46px;pointer-events:none;transform:translate(-30%,-10%);filter:drop-shadow(0 3px 4px #000a)}
+#hand.tap{animation:hdTap 1s ease-in-out infinite}#hand.drag{animation:hdDrag 1.6s ease-in-out infinite}
+@keyframes hdTap{0%,100%{transform:translate(-30%,0) scale(1)}50%{transform:translate(-30%,-10%) scale(.85)}}
+@keyframes hdDrag{0%{transform:translate(-30%,0)}60%{transform:translate(40%,-60%)}100%{transform:translate(-30%,0)}}
+#vs{position:fixed;inset:0;z-index:92;background:radial-gradient(ellipse at 50% 50%,#3a1d65,#0d0a22 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font-family:Manrope,sans-serif}
+.vsM{text-align:center;animation:gdIn .4s}.vsM em{font-style:normal;font-size:30px}.vsM b{display:block;font:900 clamp(22px,4.4vw,34px) Cinzel,serif;color:#ffe2a0;text-shadow:0 3px 0 #2a1d00}.vsM span{font:700 13px Manrope,sans-serif;color:#d6ccf0}
+.vsR{display:flex;gap:8px}.vsC{width:min(15vw,110px);height:min(26vh,108px);border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:4px 6px;box-shadow:0 4px 0 #0008}.vsC.a{background:linear-gradient(180deg,#2a7ab0,#123a5a);animation:vsL .5s}.vsC.b{background:linear-gradient(180deg,#c03a4a,#5a1220);animation:vsRr .5s}
+@keyframes vsL{from{transform:translateX(-60vw)}}@keyframes vsRr{from{transform:translateX(60vw)}}
+.vsC img{position:absolute;inset:0 0 18px;width:100%;height:calc(100% - 18px);object-fit:contain}.vsC b{position:relative;font:900 11px Manrope,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vsC span{position:relative;font:700 9px Manrope,sans-serif;color:#ffe2a0}
+.vsX{font:900 26px Cinzel,serif;color:#ffd23c;text-shadow:0 3px 0 #2a1d00}
+.vsN{position:absolute;right:6%;bottom:8%;font:900 64px Cinzel,serif;color:#fff;text-shadow:0 4px 0 #2a1d00}.vsN.on{animation:vsP .5s}@keyframes vsP{from{transform:scale(2);opacity:0}}
+#splash{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:93;pointer-events:none;font:900 clamp(48px,11vw,110px) Cinzel,serif;color:#fff;-webkit-text-stroke:3px #2a1d00;text-shadow:0 8px 0 #2a1d00,0 0 40px rgba(255,200,80,.8);opacity:0;white-space:nowrap}
+#splash.on{animation:spl 1.3s ease-out forwards}@keyframes spl{0%{opacity:0;transform:translate(-50%,-50%) scale(3)}15%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+#title .tBar{position:relative;margin-top:6vh;width:min(60vw,420px);height:18px;border-radius:9px;background:rgba(20,14,44,.8);border:2px solid rgba(255,226,160,.6);overflow:hidden}#title .tBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2b84b,#ffe58f)}#title .tBar b{position:absolute;inset:0;text-align:center;font:900 12px/14px Manrope,sans-serif;color:#2a1d00}
+
+#pseudo{position:fixed;inset:0;z-index:76;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12vh;gap:8px;background:radial-gradient(ellipse at 50% 30%,#5a3fa0,#1a1240 70%);color:#fff;font-family:Manrope,sans-serif;touch-action:auto}
+#pseudo[hidden]{display:none!important}
+#pseudo h2{margin:0;font:900 clamp(26px,5vw,42px) Cinzel,serif;text-shadow:0 4px 0 #1a1240}
+#pseudo p{margin:0;max-width:min(560px,86vw);text-align:center;font:800 14px Manrope,sans-serif;color:#7fe6ff}
+.psRow{display:flex;margin-top:10px;width:min(520px,86vw);box-shadow:0 5px 0 #0a0818;border-radius:14px;overflow:hidden}
+#psIn{flex:1;min-width:0;border:0;background:#fff!important;padding:12px 16px;font:900 22px Manrope,sans-serif;text-align:center;color:#1a1230;text-transform:uppercase;-webkit-user-select:text;user-select:text;outline:none}
+#psOk{border:0;padding:0 26px;font:900 20px Manrope,sans-serif;color:#fff;background:linear-gradient(180deg,#3a8aff,#1a5ae0)}
+#psErr{font:800 13px Manrope,sans-serif;color:#ff8a8a;min-height:18px}
+#hbStT{font-size:clamp(15px,2.6vw,22px)!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 <script>window.D3EXTRA=["av1","av2","av3","av4","av5","av6","av7","av8","pip"];</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -355,11 +387,13 @@ if(R){
  <span id="hmLgB" hidden></span>
  </div>
 <div id="hmToast" hidden></div>
+<div id="guide" hidden><img id="guideI" alt=""><div><b>Oriel</b><span></span></div></div><div id="hand" hidden>👆</div><div id="vs" hidden></div><div id="splash"></div>
 <div id="objB"><div class="ob1">OBJECTIF</div><div class="ob2"></div><div class="ob3"></div></div>
 <div id="legB"></div>
-<div id="title" hidden><div class="tBg" id="tBg"></div><canvas id="tFx"></canvas><div class="tVg"></div><img class="tOr" id="tOr" alt=""><div class="tLogo">DREAMHEIRS</div><div class="tSub">Rallume le Songe</div><div class="tTap">Touche l'écran pour commencer</div><div class="tVer">Prototype</div></div>
+<div id="title" hidden><div class="tBg" id="tBg"></div><canvas id="tFx"></canvas><div class="tVg"></div><img class="tOr" id="tOr" alt=""><div class="tLogo">DREAMHEIRS</div><div class="tSub">Rallume le Songe</div><div class="tBar" id="tBar"><i></i><b>0 %</b></div><div class="tTap">Touche l'écran pour commencer</div><div class="tVer">Prototype</div></div>
+<div id="pseudo" hidden><h2>Quel est ton pseudo ?</h2><p>N'utilise pas ton vrai nom ! Tu pourras le changer plus tard en touchant ton pseudo dans le menu.</p><div class="psRow"><input id="psIn" maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ton pseudo"><button id="psOk">O.K.</button></div><div id="psErr"></div></div>
 <div id="hub" hidden><div class="hBg" id="hBg"></div><div class="hVg"></div>
- <div class="hTop"><div class="hLogo">DREAMHEIRS</div><div class="hPill" style="color:#ffd23c">🏆 <span id="hbTr">0</span></div><div class="hPill" style="color:#c8a0ff">◈ <span id="hbOr">0</span></div><div class="hPill" style="color:#bff3ea">✦ <span id="hbEc">0</span></div></div>
+ <div class="hTop"><div class="hLogo">DREAMHEIRS</div><button class="hPill" id="hbMe" style="color:#fff;cursor:pointer">👤</button><div class="hPill" style="color:#ffd23c">🏆 <span id="hbTr">0</span></div><div class="hPill" style="color:#c8a0ff">◈ <span id="hbOr">0</span></div><div class="hPill" style="color:#bff3ea">✦ <span id="hbEc">0</span></div></div>
  <div class="hGrid">
   <button class="hBig" id="hbSt"><img id="hbStI" alt=""><small>HISTOIRE</small><b id="hbStT">Chapitre 1</b><span id="hbStS"></span><div class="hRec" id="hbRec"></div><div class="hPr"><i id="hbStP"></i></div><div class="hGo">Continuer ▶</div></button>
   <button class="hBig" id="hbFight"><img id="hbFiI" alt=""><small>COMBAT</small><b>Jouer</b><span id="hbFiS">Choisis ta légende et ton mode</span><div class="hGo">Combattre ⚔</div></button>
@@ -2004,11 +2038,11 @@ function titleShow(){const t=$('title');if(!t||!HUBON)return;t.hidden=false;try{
  const c=$('tFx'),x=c.getContext('2d');const P=[];for(let i=0;i<60;i++)P.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.4,v:.01+Math.random()*.04,a:Math.random()*6});let t0=0;
  (function f(n){if(t.hidden)return;requestAnimationFrame(f);const dt=Math.min(.05,(n-t0)/1000||0);t0=n;const W=c.clientWidth,H=c.clientHeight;if(c.width!==W){c.width=W;c.height=H;}x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*dt;p.a+=dt;if(p.y<-.05){p.y=1.05;p.x=Math.random();}x.globalAlpha=.3+.4*Math.sin(p.a*2);x.fillStyle=p.a%3<1?'#c8a0ff':'#ffe2a0';x.beginPath();x.arc((p.x+Math.sin(p.a*.6)*.01)*W,p.y*H,p.r,0,7);x.fill();}x.globalAlpha=1;})(0);
  const go=()=>{t.removeEventListener('pointerdown',go);try{audioOn();mus('oriel');[392,523,659,784].forEach((f,i)=>tone(f,.4,'triangle',.05,null,i*.1));}catch(e){}t.classList.add('out');setTimeout(()=>{t.hidden=true;t.classList.remove('out');homeSync();},600);};t.addEventListener('pointerdown',go);}
-function hubInit(){
+function hubInit(){$('psOk').onclick=()=>pseudoOk();$('psIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')pseudoOk();});$('psIn').addEventListener('input',()=>$('psErr').textContent='');
  $('hbSt').onclick=()=>$('hmSt').click();
  $('hbFight').onclick=()=>{if(!myLegs().length){toastH('Réveille ta première légende dans le chapitre 2 de l\'Histoire.');return;}HUBON=false;homeSync();};
  $('hbOnl').onclick=()=>{if(!myLegs().length){toastH('Il te faut d\'abord une légende (chapitre 2).');return;}$('hmOnl').click();};
- $('hbLg').onclick=()=>openLegs();$('hbCh').onclick=()=>openChests();$('hbRd').onclick=()=>openRoad();$('hbCity').onclick=()=>rmOpen();$('hbWorld').onclick=()=>worldOpen();$('hbChap').onclick=()=>chOpen();
+ $('hbLg').onclick=()=>openLegs();$('hbCh').onclick=()=>openChests();$('hbRd').onclick=()=>openRoad();$('hbCity').onclick=()=>rmOpen();$('hbWorld').onclick=()=>worldOpen();$('hbMe').onclick=()=>pseudoAsk();$('hbChap').onclick=()=>chOpen();
  $('hmBack').onclick=()=>{HUBON=true;homeSync();};
  document.querySelectorAll('#hub button,#wdOv button,#chSel .bk').forEach(b=>b.addEventListener('pointerdown',()=>{try{audioOn();tone(700,.05,'triangle',.035,900);}catch(e){}}));
  document.querySelectorAll('#wdOv [data-hmclose],#chSel [data-hmclose]').forEach(b=>b.onclick=()=>{b.closest('.hmOv').hidden=true;homeSync();});
@@ -2075,6 +2109,33 @@ function chOpen(){const nc=nextChapter()||CHMAX+1;const all=!!PRG.allCh;const ac
  $('csBody').querySelectorAll('.csM:not([disabled])').forEach(b=>b.onclick=()=>{const c=+b.dataset.c,s=+b.dataset.s;if(c===1&&!PRG.pays){$('chSel').hidden=true;$('pays').hidden=false;return;}$('chSel').hidden=true;G_CHAP=c;G_SUB=s<0?null:s;startGame(newCh1);});
  $('csAll').onclick=()=>{PRG.allCh=PRG.allCh?0:1;savePRG();chOpen();};
  $('chSel').hidden=false;}
+/* ===== Style « Brawl » : guide avec main qui montre, écran de versus, chargement ===== */
+const GTXT=['Bouge avec ton pouce gauche jusqu\'au réverbère !','Reste à côté : il s\'allume à tes couleurs !','Un Sans-Visage ! Touche ATTAQUE : tu vises tout seul l\'ennemi le plus proche.','Maintenant vise toi-même : glisse ton doigt sur ATTAQUE vers l\'ennemi, puis relâche !','Frapper charge ton POUVOIR. Il est prêt : appuie dessus !','Dernière étape : touche une autre légende en haut à gauche pour changer !'];
+function guideShow(txt,target,mode){const g=$('guide');g.querySelector('span').textContent=txt;g.hidden=false;try{$('guideI').src=ORPOR;}catch(e){}
+ const h=$('hand');if(!target){h.hidden=true;return;}const el=typeof target==='string'?$(target):null;let x,y;if(el){const r=el.getBoundingClientRect();if(!r.width){h.hidden=true;return;}x=r.left+r.width/2;y=r.top+r.height/2;}else{x=target.x;y=target.y;}
+ $('coach').style.visibility='hidden';h.hidden=false;h.style.left=x+'px';h.style.top=y+'px';h.className=mode||'tap';}
+function guideHide(){$('coach').style.visibility='';$('guide').hidden=true;$('hand').hidden=true;}
+{const _u=update;update=function(dt){_u(dt);if(!G)return;if(G.mode==='tuto'&&!G.over&&!CINE&&$('tip').hidden){const s=Math.min(G.step,5);if(G._gs!==s){G._gs=s;tone(880,.08,'triangle',.05);}
+  const tg=s===0?{x:stickBase().x,y:stickBase().y}:s===2||s===3?'bAtk':s===4?'bSup':s===5?'trio':null;guideShow(GTXT[s],tg,s===0?'drag':s===3?'drag':'tap');}
+ else if(!$('guide').hidden)guideHide();};}
+/* -- écran de versus avant un combat -- */
+const MODEI={lamps:['🏮','RÉVERBÈRES','Allume les réverbères et garde-les. Première équipe à 100 points !'],eclats:['✦','CHASSE AUX ÉCLATS','Ramasse les Éclats et garde-les jusqu\'à la fin !'],duel:['⚔️','DUEL','1 contre 1 : le premier à 3 K.O. gagne !'],nuit:['🌙','LA NUIT','Protège tes réverbères jusqu\'au lever du jour !']};
+function vsShow(){if(!G||G.mode==='ch1'||G.mode==='tuto'||G.net||/test/.test(location.hash))return;const M=MODEI[G.mode]||MODEI.lamps;const v=$('vs');
+ const card=(u,t)=>{const k=u.leg;const src=k==='reveur'?SPRSRC[PRG.av||'av5']:STORYSRC('leg_'+k);const nm=u.isP?(PRG.pseudo||(KID()?KID().n:'Toi')):(LORE[k]?LORE[k].nom:LEG[k].name);return `<div class="vsC ${t}"><img src="${src}" alt=""><b>${nm}</b><span>${LEG[k].name}</span></div>`;};
+ const A=G.units.filter(u=>u.team===0&&!u.sv&&!u.decoy),B=G.units.filter(u=>u.team===1&&!u.sv&&!u.decoy);
+ v.innerHTML=`<div class="vsM"><em>${M[0]}</em><b>${M[1]}</b><span>${M[2]}</span></div><div class="vsR">${A.map(u=>card(u,'a')).join('')}</div><div class="vsX">VS</div><div class="vsR">${B.map(u=>card(u,'b')).join('')}</div><div class="vsN" id="vsN">3</div>`;
+ v.hidden=false;introOn=true;let n=3;const tick=()=>{if(n>0){$('vsN').textContent=n;$('vsN').className='vsN pop';void $('vsN').offsetWidth;$('vsN').className='vsN pop on';tone(440,.12,'square',.04);n--;setTimeout(tick,800);}else{v.hidden=true;introOn=false;bigSplash('COMBAT !');}};setTimeout(tick,900);}
+function bigSplash(t){const s=$('splash');s.textContent=t;s.className='';void s.offsetWidth;s.className='on';try{[523,659,784,1046].forEach((f,i)=>tone(f,.25,'sawtooth',.05,null,i*.06));}catch(e){}setTimeout(()=>s.className='',1300);}
+{const _n=newGame;newGame=function(){const r=_n.apply(this,arguments);setTimeout(vsShow,30);return r;};}
+/* -- barre de chargement de l'écran titre -- */
+function titleLoad(){const b=$('tBar'),tp=document.querySelector('#title .tTap');if(!b)return;tp.style.visibility='hidden';let p=0;const imgs=[STORYSRC('aube'),(window.SPRMAP&&window.SPRMAP.oriel)||((window.SPRBASE||'spr/')+'oriel.webp')].concat(KEYS.map(k=>STORYSRC('leg_'+k)));let done=0;imgs.forEach(s=>{const i=new Image();i.onload=i.onerror=()=>done++;i.src=s;});
+ const t0=performance.now();(function f(){const want=Math.min(100,done/imgs.length*100,(performance.now()-t0)/18);p+=(want-p)*.15;b.querySelector('i').style.width=p+'%';b.querySelector('b').textContent=Math.round(p)+' %';if(p<99.5)requestAnimationFrame(f);else{b.style.display='none';tp.style.visibility='visible';}})();}
+{const _t=titleShow;titleShow=function(){_t();if(!$('title').hidden)titleLoad();};}
+/* ===== Pseudo du joueur ===== */
+function pseudoAsk(){const o=$('pseudo'),i=$('psIn');i.value=PRG.pseudo||'';o.hidden=false;setTimeout(()=>{try{i.focus();}catch(e){}},200);}
+function pseudoOk(){const v=$('psIn').value.replace(/[<>]/g,'').trim().slice(0,15);if(v.length<2){$('psErr').textContent='Au moins 2 lettres !';return;}PRG.pseudo=v;savePRG();$('pseudo').hidden=true;try{tone(660,.12,'triangle',.05);tone(880,.15,'triangle',.05,null,.1);}catch(e){}homeSync();}
+{const _t=titleShow;titleShow=function(){_t();const t=$('title');if(t&&!t.hidden&&!PRG.pseudo)t.addEventListener('pointerdown',()=>setTimeout(()=>{if(!PRG.pseudo)pseudoAsk();},700),{once:true});};}
+{const _h=hubRender;hubRender=function(){_h();$('hbMe').textContent='👤 '+(PRG.pseudo||'Pseudo');};}
 function biblioPor(){return NPCPOR('biblio');}
 function drawCh4Over(){if(G.chap!==4)return;const t=performance.now()/1000,B=G.biblio;
  for(const sh of G.shelves){ctx.save();ctx.translate(sh.x,sh.y);
@@ -2724,7 +2785,7 @@ function homeInit(){const h=HM();if(!h)return;new MutationObserver(()=>{clearTim
  document.querySelectorAll('#home button,.hmOv button').forEach(b=>b.addEventListener('pointerdown',()=>{try{audioOn();tone(700,.05,'triangle',.035,900);}catch(e){}}));
  hubInit();homeSync();}
 function hmFxLoop(){const c=$('hmFx');if(!c)return;const x=c.getContext('2d');const P=[];for(let i=0;i<40;i++)P.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,v:.01+Math.random()*.03,a:Math.random()*6,c:['#ffe2a0','#c8a0ff','#7fe6d6'][i%3]});let t0=0;(function f(n){requestAnimationFrame(f);if($('home').hidden)return;const dt=Math.min(.05,(n-t0)/1000||0);t0=n;const W=c.clientWidth,H=c.clientHeight;if(c.width!==W)c.width=W;if(c.height!==H)c.height=H;x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*dt;p.a+=dt;if(p.y<-.05){p.y=1.05;p.x=Math.random();}x.globalAlpha=.35+.35*Math.sin(p.a*2);x.fillStyle=p.c;x.beginPath();x.arc((p.x+Math.sin(p.a*.7)*.01)*W,p.y*H,p.r,0,7);x.fill();}x.globalAlpha=1;})(0);}
-function toastH(t){const e=$('hmToast');e.textContent=t;e.hidden=false;clearTimeout(toastH.t);toastH.t=setTimeout(()=>e.hidden=true,2600);}
+function toastH(t){if(($('title')&&!$('title').hidden)||($('pseudo')&&!$('pseudo').hidden)){clearTimeout(toastH.w);toastH.w=setTimeout(()=>toastH(t),800);return;}const e=$('hmToast');e.textContent=t;e.hidden=false;clearTimeout(toastH.t);toastH.t=setTimeout(()=>e.hidden=true,2600);}
 function openLegs(){const L=myLegs();$('lgList').innerHTML=L.map(k=>{const l=lvlOf(k),need=l<7?XPL[l]:XPL[6],have=xpOf(k),pct=l>=7?100:Math.min(100,Math.round(have/need*100)),cost=LVCOST[l]||0,ok=canUp(k),sel=trio.indexOf(k);
   return `<div class="lgC${sel>=0?' sel':''}" data-k="${k}"><img src="${STORYSRC('leg_'+k)}" alt=""><div class="lgI"><b>${LORE[k].nom}</b><span>Niveau ${l}${UNLOCK[l+1]?' · prochain : '+UNLOCK[l+1]:''}</span><div class="lgBar"><i style="width:${pct}%"></i><em>${l>=7?'Niveau max':have+' / '+need}</em></div><span>🏆 ${trOf(k)}${sel>=0?' · dans ton trio ('+(sel+1)+')':''}</span>
   <div class="lgBt"><button class="lgUp" data-up="${k}" ${ok?'':'disabled'}>${l>=7?'Max':ok?'Améliorer · ◈ '+cost:'Améliorer'}</button><button class="lgTr" data-tr="${k}">${sel>=0?'Retirer':'Au trio'}</button></div></div></div>`;}).join('')||'<p>Réveille ta première légende dans le chapitre 2.</p>';
