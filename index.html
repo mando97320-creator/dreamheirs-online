@@ -153,9 +153,9 @@ if(R){
   <div style="flex:1;text-align:center"><div id="rmTitle" style="font:700 clamp(18px,4.4vw,28px) Cinzel,serif;color:#ffe2a0;text-shadow:0 0 18px rgba(242,196,109,.5)"></div><div id="rmSub" style="font:600 12px Manrope,sans-serif;color:#b9c4d8"></div></div>
   <div style="pointer-events:auto;min-height:40px;padding:6px 12px;border-radius:12px;background:rgba(10,16,30,.8);color:#ffe2a0;font:800 15px Manrope,sans-serif;border:1px solid rgba(242,196,109,.4);display:flex;align-items:center;gap:6px">✦ <span id="rmE">0</span></div>
  </div>
- <div style="position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));left:calc(10px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:6px;max-width:30vw">
-  <button id="rmHarv" style="min-height:44px;padding:0 14px;border-radius:12px;background:linear-gradient(90deg,#f2c46d,#ffe2a0);color:#2a1a08;font:800 14px Manrope,sans-serif"></button>
-  <button id="rmWake" style="min-height:40px;padding:0 14px;border-radius:12px;background:rgba(10,16,30,.85);color:#9fe6d8;font:800 13px Manrope,sans-serif;border:1px solid rgba(127,230,214,.5)"></button>
+ <div style="position:absolute;top:calc(58px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:6px;max-width:28vw">
+  <button id="rmHarv" style="min-height:38px;padding:4px 12px;border-radius:12px;font-size:13px!important;background:linear-gradient(90deg,#f2c46d,#ffe2a0);color:#2a1a08;font:800 14px Manrope,sans-serif"></button>
+  <button id="rmWake" style="min-height:34px;padding:4px 12px;border-radius:12px;background:rgba(10,16,30,.85);color:#9fe6d8;font:800 13px Manrope,sans-serif;border:1px solid rgba(127,230,214,.5)"></button>
  </div>
  <div id="rmInfo" hidden style="position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));width:min(300px,34vw);background:rgba(10,14,28,.94);border:1px solid rgba(242,196,109,.45);border-radius:16px;padding:12px 14px;color:#ece6ff;font:14px/1.4 Manrope,sans-serif;box-shadow:0 10px 30px #000a">
   <div id="rmIK" style="font:800 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fe6d8"></div>
@@ -163,7 +163,7 @@ if(R){
   <div id="rmID" style="color:#c9c3e6;font-size:13px"></div>
   <button id="rmPlay" class="go" style="margin-top:10px;min-height:44px;font-size:15px"></button>
  </div>
- <div id="rmToast" hidden style="position:absolute;left:50%;top:22%;transform:translateX(-50%);background:rgba(10,14,28,.95);border:1px solid #ffe2a0;color:#ffe2a0;border-radius:14px;padding:10px 16px;font:800 15px Manrope,sans-serif;text-align:center;max-width:80vw"></div>
+ <div id="rmToast" hidden style="position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:rgba(10,14,28,.95);border:1px solid #ffe2a0;color:#ffe2a0;border-radius:14px;padding:10px 16px;font:800 15px Manrope,sans-serif;text-align:center;max-width:80vw"></div>
 </div>
 <div class="ov" id="start">
  <div class="box">
@@ -355,10 +355,13 @@ const QUART=[
  {k:'horloge',n:'L\'Horloge',ch:[8],t:'Chapitre 8 · L\'Horloge',d:'Le temps s\'y est arrêté.',x:.2,y:-.66,c:'#ffd23c'},
  {k:'place',n:'La Place des Noms',ch:[9],t:'Chapitre 9 · La Place des Noms',d:'Chaque pavé porte le nom de quelqu\'un qu\'on a sauvé.',x:-.22,y:-.66,c:'#f4ecd8'},
  {k:'coeur',n:'Le Cœur',ch:[10],t:'Chapitre 10 · Le Noyé',d:'La forme sombre au sommet du plus grand monument. On n\'y va pas encore.',x:0,y:0,c:'#b06cff'}];
+const CARTEPOS={france:{quartier:[.31,.62],marche:[.25,.42],biblio:[.34,.2],port:[.28,.84],theatre:[.64,.2],jardins:[.75,.37],horloge:[.86,.4],place:[.69,.63],coeur:[.5,.36]}};
+const CIM={};function carteImg(){const k=PRG.pays;if(!CARTEPOS[k])return null;let c=CIM[k];if(!c){const im=new Image();c=CIM[k]={im,grey:null};im.onload=()=>{const g=document.createElement('canvas');g.width=im.width;g.height=im.height;const x=g.getContext('2d');x.filter='grayscale(.8) brightness(.62) contrast(1.05)';x.drawImage(im,0,0);c.grey=g;};im.src=(window.SPRMAP&&window.SPRMAP['carte_'+k])||((window.SPRBASE||'spr/')+'carte_'+k+'.webp');}return c.grey?c:null;}
 function qLit(q){return q.ch.every(c=>STORY&&STORY['ch'+c]);}
 function qNext(){return QUART.find(q=>!qLit(q));}
 function rmRate(){return (STORY.ch3?2:0)+QUART.filter(q=>q.k!=='marche'&&qLit(q)).length*0.5;}
 function rmRes(){if(!PRG.rmT)PRG.rmT=Date.now();const h=(Date.now()-PRG.rmT)/3.6e6;return Math.min(48,Math.floor(h*rmRate()));}
+function wakeCost(){return 100+50*Math.max(0,(PRG.unl||[]).length-1);}
 function addEcl(n){PRG.ecl=(PRG.ecl||0)+n;savePRG();const e=document.getElementById('royE');if(e)e.textContent=PRG.ecl;}try{PRG=JSON.parse(localStorage.getItem('dh_prg')||'{}')||{};}catch(e){PRG={};}
 PRG.unl=PRG.unl||[];PRG.wins=PRG.wins||0;
 function savePRG(){try{localStorage.setItem('dh_prg',JSON.stringify(PRG));}catch(e){}}
@@ -523,7 +526,7 @@ function renderMenu(){try{$('royE').textContent=PRG.ecl||0;$('btnRoy').hidden=!P
  document.querySelectorAll('#modes button,#modesP button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;renderMenu();}));
  trio=trio.filter(k=>PRG.unl.includes(k)||unlockAll);if(!trio.length&&PRG.unl.length)trio=[PRG.unl[0]];
  {const P=PRG.pays?PAYS[PRG.pays]:null;$('whoami').innerHTML=P?`<b>${KID().n}</b>, ${PRG.sx==='m'?'Rêveur':'Rêveuse'} de <b>${P.cap}</b> (${P.n})`:'';$('ch2').disabled=!STORY.ch1;$('ch3').disabled=!STORY.ch2;$('ch3').textContent=STORY.ch2?'Histoire · Chapitre 3 : le Marché des goûts perdus':'Chapitre 3 : le Marché (termine le chapitre 2)';$('ch2').textContent=STORY.ch1?'Histoire · Chapitre 2 : Pip':'Chapitre 2 : Pip (termine le chapitre 1)';const has=PRG.unl.length>0||unlockAll;$('combatZone').hidden=!has;$('lockMsg').hidden=has;if(!has)$('lockMsg').innerHTML='<b>Tu n\'as encore aucune légende.</b> Dans le Songe, tu commences en simple Rêveur. Réveille ta première légende dans le chapitre 2 pour débloquer les combats.';
-  const nl=nextLeg(),rest=WINS_PER-(PRG.wins%WINS_PER);$('trioLab').textContent='Tes légendes · jusqu\'à 3, la première commence'+(nl?` · prochaine légende dans ${rest} victoire${rest>1?'s':''}`:'');}
+  const nl=nextLeg(),rest=WINS_PER-(PRG.wins%WINS_PER);$('trioLab').textContent='Tes légendes · jusqu\'à 3, la première commence'+(nl?` · prochaine légende : ${wakeCost()} Éclats dans Ma ville`:'');}
  $('legs').innerHTML=KEYS.filter(k=>PRG.unl.includes(k)||unlockAll).map(k=>{const i=trio.indexOf(k);return`<button data-k="${k}" class="${i>=0?'sel':''}"><img class="pt" src="${SPRSRC[k]}" alt="">${i>=0?`<i>${i+1}</i>`:''}<b>${LORE[k].nom} <small style="color:var(--me)">niv. ${lvlOf(k)}</small></b><span>${LEG[k].desc}</span></button>`;}).join('');
  $('legs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k,i=trio.indexOf(k);if(i>=0){if(trio.length>1)trio.splice(i,1);}else{if(trio.length>=3)trio.pop();trio.push(k);}renderMenu();}));
  $('diff').innerHTML=Object.keys(DIFFS).map(k=>`<button class="chip${k===diffName?' sel':''}" data-d="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
@@ -534,7 +537,7 @@ setRev();renderPays();if(!PRG.pays)$('pays').hidden=false;
 $('paysChg').addEventListener('click',()=>{const b=$('paysChg');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Sûr ? Touche encore pour tout recommencer';return;}b.dataset.c='';b.textContent='Changer de pays (recommence l\'histoire)';$('pays').hidden=false;});
 renderMenu();
 function renderProg(){const ord=KEYS.slice().sort((a,b)=>(PRG.unl.includes(b)?1:0)-(PRG.unl.includes(a)?1:0)||(PRG.unl.indexOf(a)-PRG.unl.indexOf(b)));$('progList').innerHTML=ord.map(k=>{const L=LEG[k],S=SK[k],x=xpOf(k),l=lvlOf(k),nx=XPL[Math.min(l,XPL.length-1)],px=XPL[l-1]||0,pc=l>=7?100:Math.round((x-px)/(nx-px)*100),O=LORE[k],ok=PRG.unl.includes(k)||unlockAll;
- if(!ok){const pc2=Object.values(PAYS).find(c=>c.leg===k);return`<div class="lcard lk"><img src="${SPRSRC[k]}" alt=""><div><h3>Légende endormie</h3><div class="ld">Quelque part à ${pc2.cap}</div><p>Elle dort encore sous la pierre. Personne ne se souvient de son nom.</p>${k===nextLeg()?`<div class="lv">Prochaine à se réveiller : encore ${WINS_PER-(PRG.wins%WINS_PER)} victoire${WINS_PER-(PRG.wins%WINS_PER)>1?'s':''} en combat</div>`:''}</div></div>`;}
+ if(!ok){const pc2=Object.values(PAYS).find(c=>c.leg===k);return`<div class="lcard lk"><img src="${SPRSRC[k]}" alt=""><div><h3>Légende endormie</h3><div class="ld">Quelque part à ${pc2.cap}</div><p>Elle dort encore sous la pierre. Personne ne se souvient de son nom.</p>${k===nextLeg()?`<div class="lv">Prochaine à se réveiller : ${wakeCost()} Éclats, à dépenser dans Ma ville</div>`:''}</div></div>`;}
  const head=`<div class="lcard"><img src="${SPRSRC[k]}" alt=""><div><h3>${O.nom}</h3><div class="ld">${O.d}</div><p>${O.vie}</p><p>${O.som}</p><q>${O.rev}</q></div></div>`;
  const ab=[['Attaque',L.desc.split(' · ')[0],1],['Compétence : '+S.sk.n,S.sk.d,2],['Talent : '+S.ta.n,S.ta.d,3],['Pouvoir : '+L.sup+(l>=4?' (renforcé)':''),L.desc.split(' · ')[1]||'',1]];
  return head+`<div class="pcard"><h3>${O.nom} · ${L.name}<span>Niveau ${l}${l<7?` · ${x}/${nx} XP`:' · max'}</span></h3><div class="xp"><i style="width:${pc}%"></i></div><div class="ab">${ab.map(a=>`<div class="${l>=a[2]?'':'lk'}"><b>${a[0]}${l>=a[2]?'':' · niv. '+a[2]}</b>${a[1]}</div>`).join('')}</div></div>`;}).join('');
@@ -844,17 +847,30 @@ const RM={on:false,sel:null,t0:0,pts:[]};
 function rmOpen(){RM.on=true;RM.sel=null;$('royaume').hidden=false;$('start').hidden=true;$('rmInfo').hidden=true;const P=PAYS[PRG.pays]||{cap:'ta ville',n:''};$('rmTitle').textContent=P.cap||'Ta ville';$('rmSub').textContent=QUART.filter(qLit).length+' quartier'+(QUART.filter(qLit).length>1?'s':'')+' rallumé'+(QUART.filter(qLit).length>1?'s':'')+' sur '+QUART.length;rmUI();mus('oriel');requestAnimationFrame(rmLoop);}
 function rmClose(){RM.on=false;$('royaume').hidden=true;$('start').hidden=false;renderMenu();}
 function rmUI(){$('rmE').textContent=PRG.ecl||0;const r=rmRes(),rate=rmRate();$('rmHarv').disabled=!r;$('rmHarv').style.opacity=r?1:.55;$('rmHarv').textContent=rate?(r?'Récolter '+r+' Éclats':'Le Marché produit '+rate+' Éclats / heure'):'Rallume le Marché pour récolter des Éclats';
- const nk=nextLeg();$('rmWake').textContent=nk?'Réveiller '+LORE[nk].nom+' · 15 ✦':'Toutes les légendes sont réveillées';$('rmWake').disabled=!nk||(PRG.ecl||0)<15;$('rmWake').style.opacity=$('rmWake').disabled?.5:1;}
+ const nk=nextLeg();const wc=wakeCost();$('rmWake').textContent=nk?'Réveiller '+LORE[nk].nom+' · '+wc+' ✦':'Toutes les légendes sont réveillées';$('rmWake').disabled=!nk||(PRG.ecl||0)<wc;$('rmWake').style.opacity=$('rmWake').disabled?.5:1;}
 function rmToast(t){const e=$('rmToast');e.textContent=t;e.hidden=false;clearTimeout(rmToast.T);rmToast.T=setTimeout(()=>e.hidden=true,2600);}
 $('btnRoy').addEventListener('click',()=>{audioOn();rmOpen();});
 $('rmBack').addEventListener('click',rmClose);
 $('rmHarv').addEventListener('click',()=>{const r=rmRes();if(!r)return;addEcl(r);PRG.rmT=Date.now();savePRG();sfx('pick');rmToast('+'+r+' Éclats récoltés au Marché');for(let i=0;i<24;i++)RM.pts.push({x:.5,y:.5,vx:(Math.random()-.5)*.02,vy:(Math.random()-.5)*.02,t:0});rmUI();});
-$('rmWake').addEventListener('click',()=>{const k=nextLeg();if(!k||(PRG.ecl||0)<15)return;PRG.ecl-=15;PRG.unl.push(k);savePRG();sfx('win');rmToast(LORE[k].nom+' s\'est réveillée ! Elle t\'attend dans le Livre des Légendes.');rmUI();});
+$('rmWake').addEventListener('click',()=>{const k=nextLeg(),wc=wakeCost();if(!k||(PRG.ecl||0)<wc)return;PRG.ecl-=wc;PRG.unl.push(k);savePRG();sfx('win');rmToast(LORE[k].nom+' s\'est réveillée ! Elle t\'attend dans le Livre des Légendes.');rmUI();});
 $('rmPlay').addEventListener('click',()=>{const q=RM.sel;if(!q)return;const n=q.ch.find(c=>!STORY['ch'+c])||q.ch[q.ch.length-1];if(n>3){rmToast('Ce chapitre arrive bientôt');return;}if(n>1&&!STORY['ch'+(n-1)]){rmToast('Termine d\'abord le chapitre '+(n-1));return;}RM.on=false;$('royaume').hidden=true;G_CHAP=n;startGame(newCh1);});
 function rmLayout(){const c=$('rmC'),W=c.clientWidth,H=c.clientHeight,R=Math.min(W*.42,H*.36);return{W,H,cx:W/2,cy:H/2+6,R,RX:Math.min(W*.33,460),RY:H*.27};}
-function rmPos(q,L){return{x:L.cx+q.x*L.RX,y:L.cy+q.y*L.RY};}
-$('rmC').addEventListener('pointerdown',e=>{const L=rmLayout(),r=$('rmC').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;for(const q of QUART){const p=rmPos(q,L),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=q;}}if(bd<L.R*.32){RM.sel=best;const lit=qLit(best),nx=qNext()===best;$('rmIK').textContent=lit?'Rallumé':nx?'Prochain quartier':'Endormi';$('rmIN').textContent=best.n;$('rmID').innerHTML=best.t+'<br>'+best.d;const n=best.ch.find(c=>!STORY['ch'+c]);$('rmPlay').textContent=lit?'Rejouer':nx&&(n||1)<=3?'Jouer · chapitre '+n:'Bientôt';$('rmPlay').disabled=!lit&&!(nx&&(n||1)<=3);$('rmPlay').style.opacity=$('rmPlay').disabled?.5:1;$('rmInfo').hidden=false;sfx('tick');}else{RM.sel=null;$('rmInfo').hidden=true;}});
+function rmPos(q,L){const C=carteImg();if(C){const P=CARTEPOS[PRG.pays][q.k],iw=C.im.width,ih=C.im.height,s=Math.max(L.W/iw,L.H/ih),ox=(L.W-iw*s)/2,oy=(L.H-ih*s)/2;return{x:ox+P[0]*iw*s,y:oy+P[1]*ih*s};}return{x:L.cx+q.x*L.RX,y:L.cy+q.y*L.RY};}
+$('rmC').addEventListener('pointerdown',e=>{const L=rmLayout(),r=$('rmC').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;for(const q of QUART){const p=rmPos(q,L),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=q;}}if(bd<(carteImg()?60:L.R*.32)){RM.sel=best;const lit=qLit(best),nx=qNext()===best;$('rmIK').textContent=lit?'Rallumé':nx?'Prochain quartier':'Endormi';$('rmIN').textContent=best.n;$('rmID').innerHTML=best.t+'<br>'+best.d;const n=best.ch.find(c=>!STORY['ch'+c]);$('rmPlay').textContent=lit?'Rejouer':nx&&(n||1)<=3?'Jouer · chapitre '+n:'Bientôt';$('rmPlay').disabled=!lit&&!(nx&&(n||1)<=3);$('rmPlay').style.opacity=$('rmPlay').disabled?.5:1;$('rmInfo').hidden=false;sfx('tick');}else{RM.sel=null;$('rmInfo').hidden=true;}});
 function rmLoop(ts){if(!RM.on)return;const c=$('rmC'),DPR=Math.min(2,devicePixelRatio||1),L=rmLayout();if(c.width!==Math.round(L.W*DPR)){c.width=Math.round(L.W*DPR);c.height=Math.round(L.H*DPR);}const x=c.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);const t=ts/1000;
+ const C=carteImg();if(C){const iw=C.im.width,ih=C.im.height,s=Math.max(L.W/iw,L.H/ih),dw=iw*s,dh=ih*s,ox=(L.W-dw)/2,oy=(L.H-dh)/2;x.drawImage(C.grey,ox,oy,dw,dh);
+  for(const q of QUART){const lit=qLit(q),p=rmPos(q,L),rr=Math.min(L.W,L.H)*(q.k==='coeur'?.2:.19);if(lit){x.save();const gr=x.createRadialGradient(p.x,p.y,rr*.3,p.x,p.y,rr*1.25);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');
+   const off=rmPos.off||(rmPos.off=document.createElement('canvas'));off.width=L.W;off.height=L.H;const o=off.getContext('2d');o.clearRect(0,0,L.W,L.H);o.drawImage(C.im,ox,oy,dw,dh);o.globalCompositeOperation='destination-in';o.fillStyle=gr;o.fillRect(0,0,L.W,L.H);o.globalCompositeOperation='source-over';x.globalCompositeOperation='lighter';x.globalAlpha=.25;x.drawImage(off,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(off,0,0);x.restore();}}
+  for(let i=0;i<7;i++){const fx=((t*12+i*260)%(L.W+400))-200,fy=L.H*(.12+i*.13);const fg=x.createRadialGradient(fx,fy,10,fx,fy,180);fg.addColorStop(0,'rgba(150,160,190,.16)');fg.addColorStop(1,'rgba(150,160,190,0)');x.fillStyle=fg;x.fillRect(fx-200,fy-200,400,400);}
+  const nx=qNext();for(const q of QUART){const p=rmPos(q,L),lit=qLit(q),isN=nx===q,sel=RM.sel===q;
+   if(q.k==='coeur'&&!lit){const pr=26+Math.sin(t*2)*6;const vg=x.createRadialGradient(p.x,p.y,4,p.x,p.y,pr*2.4);vg.addColorStop(0,'rgba(176,108,255,.35)');vg.addColorStop(1,'rgba(176,108,255,0)');x.fillStyle=vg;x.beginPath();x.arc(p.x,p.y,pr*2.4,0,7);x.fill();}
+   if(isN||sel){x.strokeStyle=sel?'#fff3d6':'rgba(255,226,160,'+(.55+.4*Math.sin(t*3))+')';x.lineWidth=3;x.beginPath();x.ellipse(p.x,p.y+6,34+Math.sin(t*3)*3,15,0,0,7);x.stroke();}
+   const fs=Math.max(11,Math.min(15,Math.round(L.W/62)));x.font='800 '+fs+'px Manrope,sans-serif';const tw=x.measureText(q.n).width+18,ty=p.y+26;
+   x.fillStyle=lit?'rgba(20,14,30,.82)':'rgba(12,14,22,.72)';x.strokeStyle=lit?q.c:isN?'#ffe2a0':'rgba(160,170,190,.45)';x.lineWidth=1.5;x.beginPath();x.roundRect?x.roundRect(p.x-tw/2,ty-fs,tw,fs+10,10):x.rect(p.x-tw/2,ty-fs,tw,fs+10);x.fill();x.stroke();
+   x.fillStyle=lit?'#fff3d6':isN?'#ffe2a0':'#a9b1c4';x.textAlign='center';x.fillText((lit?'✦ ':'')+q.n,p.x,ty+3);
+   if(isN){x.font='800 11px Manrope,sans-serif';x.fillStyle='#ffe2a0';x.fillText('prochain',p.x,ty+fs+12);}}
+  for(let i=RM.pts.length-1;i>=0;i--){const P=RM.pts[i];P.t+=.016;const mp=rmPos(QUART[1],L);const px=mp.x+(P.vx*800)*P.t,py=mp.y+(P.vy*800)*P.t-60*P.t*P.t;x.fillStyle=`rgba(255,226,160,${1-P.t})`;x.beginPath();x.arc(px,py,3,0,7);x.fill();if(P.t>1)RM.pts.splice(i,1);}
+  if(!(rmLoop.u=(rmLoop.u||0)+1)%60)rmUI();requestAnimationFrame(rmLoop);return;}
  const g=x.createRadialGradient(L.cx,L.cy,10,L.cx,L.cy,Math.max(L.W,L.H)*.7);g.addColorStop(0,'#1c1838');g.addColorStop(1,'#05070f');x.fillStyle=g;x.fillRect(0,0,L.W,L.H);
  for(let i=0;i<60;i++){const sx=(i*137.5%L.W),sy=(i*71.3%L.H)*.5;x.fillStyle=`rgba(255,255,255,${.15+.15*Math.sin(t+i)})`;x.fillRect(sx,sy,1.5,1.5);}
  // rues
@@ -1006,7 +1022,7 @@ function finish(win){if(G.over)return;G.over=true;if(typeof mus==='function')mus
   else if(c2)$('endS').textContent=win?O.nom+' ('+O.d+') s\'est liée à toi par un Pacte de Souvenir. Les combats sont débloqués : retrouve son histoire dans le Livre des Légendes.':'La marée a éteint le réverbère. Pip et Oriel t\'attendent : réessaie !';
   else if(win)$('endS').textContent='Chapitre 1 terminé. Tu as allumé ton premier réverbère et tenu toute la nuit sur le toit. Chapitre 2 débloqué : Pip.';
   if(win){const _f=!STORY[c3?'ch3':c2?'ch2':'ch1'];STORY[c3?'ch3':c2?'ch2':'ch1']=true;if(typeof addEcl==='function'){addEcl(_f?10:3);$('endS').textContent+='\n\n+'+(_f?10:3)+' Éclats pour ta ville.';}try{localStorage.setItem('dh_story',JSON.stringify(STORY));}catch(e){}if((c2||c3)&&!PRG.unl.includes(myLeg())){PRG.unl.unshift(myLeg());trio=[myLeg()];savePRG();}}}
- if(G.mode!=='ch1'&&G.mode!=='tuto'&&win===true&&!NET_LOCAL_SKIP){PRG.wins++;if(typeof addEcl==='function')addEcl(3);if(PRG.wins%WINS_PER===0){const k=nextLeg();if(k){PRG.unl.push(k);const O=LORE[k];$('endS').textContent+='\n\nUne nouvelle légende s\'est réveillée : '+O.nom+', '+O.d+' ! Elle t\'attend dans le Livre des Légendes.';}}savePRG();}
+ if(G.mode!=='ch1'&&G.mode!=='tuto'&&win===true&&!NET_LOCAL_SKIP){PRG.wins++;if(typeof addEcl==='function')addEcl(3);if(false){const k=nextLeg();if(k){PRG.unl.push(k);const O=LORE[k];$('endS').textContent+='\n\nUne nouvelle légende s\'est réveillée : '+O.nom+', '+O.d+' ! Elle t\'attend dans le Livre des Légendes.';}}savePRG();}
  const gain=G.mode==='ch1'?(win?200:60):G.mode==='nuit'?(win?150:70):(win===true?120:win===false?70:90);const lines=[];
  for(const k of G.player.trio){if(k==='reveur')continue;const before=lvlOf(k);PROG[k]={xp:xpOf(k)+gain};const after=lvlOf(k);let ln=LEG[k].name+' +'+gain+' XP';if(after>before&&!unlockAll){ln+=' · niveau '+after+' !';if(UNLOCK[after])ln+=' Nouveau : '+UNLOCK[after]+(after===2?' « '+SK[k].sk.n+' »':after===3?' « '+SK[k].ta.n+' »':'');}lines.push(ln);}
  saveProg();$('endS').textContent+='\n\n'+lines.join('\n');$('endS').style.whiteSpace='pre-line';
