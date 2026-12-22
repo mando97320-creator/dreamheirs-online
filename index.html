@@ -804,7 +804,7 @@ function cineEndCh2(){const O=LG();scPre(['aube','reveil']);
   {line:'Sur ton épaule, là où '+O.nom+' avait posé la main, ta peau était encore tiède.'},
   {line:'Et quelque part dans le Songe, une statue vide attendait ton retour.'}
  ],()=>{scOff();finish(true);});}
-function newCh1(){if(G_CHAP===3){newCh3E();return;}if(G_CHAP===4){newCh4();return;}if(G_CHAP===5){newCh5();return;}if(G_CHAP>=6&&NEWCH[G_CHAP]){NEWCH[G_CHAP]();return;}const c2=G_CHAP===2;G=baseG(c2?'ch2':'ch1');G.mode='ch1';G.chap=c2?2:1;const p=mkUnit(0,'reveur',true,1);p.trio=['reveur'];p.x=p.px=c2?420:170;p.y=p.py=560;p.ang=0;p.shield=0;G.player=p;G.units.push(p);
+function newCh1(){if(G_CHAP===3){newCh3E();return;}if(G_CHAP===4){newCh4E();return;}if(G_CHAP===5){newCh5E();return;}if(G_CHAP>=6&&NEWCH[G_CHAP]){NEWCH[G_CHAP]();return;}const c2=G_CHAP===2;G=baseG(c2?'ch2':'ch1');G.mode='ch1';G.chap=c2?2:1;const p=mkUnit(0,'reveur',true,1);p.trio=['reveur'];p.x=p.px=c2?420:170;p.y=p.py=560;p.ang=0;p.shield=0;G.player=p;G.units.push(p);
  G.eclUsed=true;G.botEcl=9e9;G.time=9999;G.ph=c2?9:0;G.phT=0;G.colR=0;G.tide=WW+160;G.night=G.nightMax=75;G.wave=0;G.waveT=4;G.roof=null;G.inkA=0;G.dark=0;G.greyX=0;G.echoA=1;
  G.echoes=[[300,300],[520,820],[760,260],[880,840],[1120,250],[1250,820],[1500,320],[1620,760],[690,560]].map(([x,y],i)=>({x,y,lit:false,ph:i*1.7}));
  if(c2){const l=G.lamps[0];l.owner=0;l.hp=l.max=260;G.colR=LAMP_R*1.6;G.echoes.forEach((e,i)=>{if(dist(e,l)<360)e.lit=true;});
@@ -836,7 +836,7 @@ function newCh4(){G=baseG('ch4');G.mode='ch1';G.chap=4;const L=myLeg();const p=m
  G.biblio={x:950,y:560};G.shelves=CH4S.map(c=>({x:c.x,y:c.y,f:0,n:c.n,col:c.col,done:false,said:false}));G.c4=0;buildTrio();$('bSou').disabled=true;$('tip').hidden=true;setHudLabels();say('');}
 const CH4S=[{x:340,y:300,n:'le conte que ta grand-mère te lisait',col:'#ffb36b'},{x:340,y:820,n:'la légende apprise à l\'école',col:'#7fe6d6'},{x:1560,y:300,n:'le mythe de ton pays',col:'#c79bff'},{x:1560,y:820,n:'l\'histoire de ta légende',col:'#ffe27a'}];
 function updCh4(dt){const p=G.player,l=G.lamps[0];
- if(G.ph===40){G.ph=40.5;cineCh4();return;}
+ if(G.ph===40){G.ph=40.5;(G.sub===2?cineCh4short:cineCh4)();return;}
  if(G.ph===41){G.waveT-=dt;const sv=G.units.filter(u=>u.sv&&!u.dead);
   if(G.waveT<=0&&sv.length<3+G.c4){G.waveT=4.2-G.c4*.5;const sd=Math.random()<.5?0:1;ch1SV(sd?1780:120,200+Math.random()*700);}
   for(const u of sv){let best=null,bd=1e9;for(const sh of G.shelves){if(sh.f<=0)continue;const d=dist(u,sh);if(d<bd){bd=d;best=sh;}}if(best&&dist(u,p)>230){const a=Math.atan2(best.y-u.y,best.x-u.x);if(bd>60){u.x+=Math.cos(a)*dt*70;u.y+=Math.sin(a)*dt*70;}else{best.f=Math.max(0,best.f-dt/7);if(best.done&&best.f<.999){best.done=false;G.c4--;say('Un Sans-Visage mange '+best.n+' ! Protège les livres !');G.sayT=3;}}}}
@@ -846,7 +846,7 @@ function updCh4(dt){const p=G.player,l=G.lamps[0];
   G.colR=60+G.c4*260;
   if(G.c4>=4){G.ph=42;G.phT=0;for(const u of G.units)if(u.sv&&!u.dead){u.dead=true;G.fxs.push({x:u.x,y:u.y,t:0,type:'burst',col:'#f4ecd8'});}}
   if(l.owner!==0){finish(false);return;}}
- if(G.ph===42){G.colR=Math.min(2600,G.colR+dt*900);if(!CINE&&G.phT>2.5){G.ph=43;cineEndCh4();}}
+ if(G.ph===42){G.colR=Math.min(2600,G.colR+dt*900);if(!CINE&&G.phT>2.5){G.ph=43;(G.sub===2?cineEndCh4short:cineEndCh4)();}}
  p.hp=Math.max(p.hp,Math.min(p.max,p.hp+dt*6));}
 const NPCI={};function npcImg(k){let im=NPCI[k];if(!im){im=NPCI[k]=new Image();im.src=(window.SPRMAP&&window.SPRMAP['npc_'+k])||((window.SPRBASE||'spr/')+'npc_'+k+'.webp');}return im.complete&&im.naturalWidth?im:null;}
 const NPCPOR=k=>(window.SPRMAP&&window.SPRMAP['por_'+k])||((window.SPRBASE||'spr/')+'por_'+k+'.webp');
@@ -875,7 +875,7 @@ function updCh5(dt){const p=G.player,l=G.lamps[0];
   G.colR=60+G.c5*210;
   if(G.c5>=5){G.ph=53;G.phT=0;for(const u of G.units)if(u.sv&&!u.dead){u.dead=true;G.fxs.push({x:u.x,y:u.y,t:0,type:'burst',col:'#f4ecd8'});}}
   if(l.owner!==0){finish(false);return;}}
- if(G.ph===53){G.sea=Math.max(0,G.sea-dt*.1);G.colR=Math.min(2600,G.colR+dt*900);if(!CINE&&G.phT>2.5){G.ph=54;cineEndCh5();}}
+ if(G.ph===53){G.sea=Math.max(0,G.sea-dt*.1);G.colR=Math.min(2600,G.colR+dt*900);if(!CINE&&G.phT>2.5){G.ph=54;(G.sub===2?cineEndCh5short:cineEndCh5)();}}
  p.hp=Math.max(p.hp,Math.min(p.max,p.hp+dt*6));}
 function drawCh5Over(){}
 function drawCh5Under(){if(G.chap!==5)return;const t=performance.now()/1000,sy=190+G.sea*130;
@@ -906,8 +906,8 @@ function cineAtl(){const p=G.player;
   {line:'Le soldat atlante te regarda longtemps. Puis il baissa sa lance.'},
   {line:'Tu n\'es qu\'un enfant qui rêve. Rentre chez toi. Éteins tes lumières. Ce sera mieux pour toi.',who:'atl'},
   {line:'Et ils sont repartis dans l\'eau.',on:()=>{for(const u of G.units)if(u.atl&&!u.dead){u.dead=true;for(let i=0;i<16;i++)G.fxs.push({x:u.x,y:u.y-40,t:0,type:'spark',col:'#7fe6ff',vx:(Math.random()-.5)*120,vy:-100-Math.random()*120});G.fxs.push({x:u.x,y:u.y,t:0,type:'ring',col:'#7fe6ff',r:140});}}},
-  {line:'Tu as reconstruit le Port, pierre après pierre, pendant des nuits.',on:()=>mus('oriel')}
- ],()=>{G.units=G.units.filter(u=>!u.atl);G.ph=52;G.phT=0;G.waveT=3;p.hp=p.max;$('cnFade').style.opacity=0;setHudLabels();say('Dresse les digues avant que la mer monte, rallume la capitainerie, rends leurs couleurs aux bateaux.');G.sayT=6;mus('maree');});}
+  G.sub===0?{line:'Quand tu as rouvert les yeux, tu étais seul sur le quai.'}:{line:'Tu as reconstruit le Port, pierre après pierre, pendant des nuits.',on:()=>mus('oriel')}
+ ],()=>{if(G.sub===0){G.units=G.units.filter(u=>!u.atl);finish(true);return;}G.units=G.units.filter(u=>!u.atl);G.ph=52;G.phT=0;G.waveT=3;p.hp=p.max;$('cnFade').style.opacity=0;setHudLabels();say('Dresse les digues avant que la mer monte, rallume la capitainerie, rends leurs couleurs aux bateaux.');G.sayT=6;mus('maree');});}
 function cineEndCh5(){
  cine([
   {d:1,on:()=>mus('aube')},
@@ -1231,6 +1231,145 @@ function drawCh3E(){if(!G||G.chap!==3||G.sub==null)return;const t=performance.no
  if(G.sub===4&&G.served)for(const i of [0,3,4,7]){const E=G.echoes[i];if(!G.served.includes(i)){ctx.save();ctx.fillStyle='rgba(255,226,160,.9)';ctx.beginPath();ctx.arc(E.x,E.y-70+Math.sin(t*3+i)*4,7,0,7);ctx.fill();ctx.restore();}}}
 const UPD3={0:updCh3a,1:updCh3b,3:updCh3d,4:updCh3e};
 function newCh3E(){const s=G_SUB==null?epNext(3):G_SUB;G_SUB=null;[newCh3a,newCh3b,newCh3c,newCh3d,newCh3e][Math.max(0,Math.min(4,s))]();}
+/* ===== Épisodes : Bibliothèque (forme Enquête) et Port (forme Rupture) ===== */
+EPN[4]=5;EPM[4]=['Les lampes de lecture','Le Mangeur de livres','Les pages blanches','La clé perdue','La porte fermée'];EPL[4]=['Lampes','Livre','Livres','Clé','Escorte'];
+EPN[5]=5;EPM[5]=['Ceux qui sortent de l\'eau','Sous le quai','Reconstruire le Port','La marée monte','Le marin au bateau bleu'];EPL[5]=['Combat','Recherche','Réparations','Survie','Le marin'];
+function mBase(chap,sub,px,py){G=baseG('ch'+chap);G.mode='ch1';G.chap=chap;G.sub=sub;const L=myLeg();const p=mkUnit(0,L,true,1);p.trio=myLegs().length?[L].concat(myLegs().filter(k=>k!==L).slice(0,2)):[L];p.x=p.px=px;p.y=p.py=py;p.ang=-Math.PI/2;G.player=p;G.units.push(p);
+ G.eclUsed=true;G.botEcl=9e9;G.time=9999;G.ph=chap*100+sub*10;G.phT=0;G.colR=60;G.tide=WW+160;G.night=G.nightMax=100;G.wave=0;G.waveT=4;G.roof=null;G.inkA=0;G.dark=0;G.greyX=0;G.echoA=1;G.shards=[];G.sh=0;G.pr=0;G.prT='';G.hint=null;
+ G.echoes=[[600,300],[1300,300],[600,820],[1300,820]].map(([x,y],i)=>({x,y,lit:false,ph:i*1.7}));const l=G.lamps[0];l.owner=0;l.hp=l.max=400;
+ if(chap===4){G.biblio={x:950,y:560};G.shelves=[];G.c4=0;}if(chap===5){G.sea=.15;G.spots=[];G.c5=0;}
+ buildTrio();$('bSou').disabled=true;$('tip').hidden=true;setHudLabels();say('');return p;}
+function intro(lines,after){cine([{d:1,on:()=>{$('cnFade').style.opacity=1;},fn:e=>{$('cnFade').style.opacity=1-e;}}].concat(lines),()=>{$('cnFade').style.opacity=0;setHudLabels();after();});}
+function regen(dt){const p=G.player;p.hp=Math.max(p.hp,Math.min(p.max,p.hp+dt*6));}
+/* --- CH4 M1 · Les lampes de lecture (énigme de lumière) --- */
+const C4L=[{x:420,y:300,c:'#ff8a4c',n:'orange'},{x:1480,y:300,c:'#7fe6d6',n:'turquoise'},{x:420,y:820,c:'#c8a0ff',n:'violette'},{x:1480,y:820,c:'#ffe27a',n:'dorée'}];
+function newCh4a(){mBase(4,0,950,800);G.lampsR=C4L.map(l=>Object.assign({on:false},l));G.ord=[3,0,2,1];G.oi=0;}
+function updCh4a(dt){const p=G.player;
+ if(G.ph===400){G.ph=400.5;mus('oriel');intro([
+  {line:'Un très vieil homme t\'attendait entre deux étagères, si grand et si maigre qu\'on aurait dit une échelle. L\'Écho du Bibliothécaire.'},
+  {line:'Personne n\'est entré ici depuis cent ans. Les livres sont tous blancs. Mais les lampes de lecture se souviennent encore de l\'ordre dans lequel on les allumait.',who:'biblio'},
+  {line:'La lumière d\'or d\'abord, comme le soleil du matin. Puis la braise. Puis la nuit violette. Et la mer pour finir.',who:'biblio'}
+ ],()=>{G.ph=401;G.phT=0;say('Allume les 4 lampes dans le bon ordre : or, braise, nuit violette, mer.');G.sayT=6;mus('maree');});return;}
+ if(G.ph===401){for(let i=0;i<4;i++){const L=G.lampsR[i];if(L.on||dist(p,L)>70)continue;if(G.ord[G.oi]===i){L.on=true;G.oi++;sfx('win');G.fxs.push({x:L.x,y:L.y,t:0,type:'ring',col:L.c,r:120});}else{for(const q of G.lampsR)q.on=false;G.oi=0;sfx('off');say('Non… les lampes s\'éteignent. Recommence : or, braise, nuit violette, mer.');G.sayT=4;p.x=p.px=950;p.y=p.py=800;}break;}
+  const nx=G.lampsR[G.ord[G.oi]];G.hint=nx?{t:'Allume les lampes dans le bon ordre',x:null}:null;setPr(G.oi/4,G.oi+' / 4');G.colR=60+G.oi*200;
+  G.waveT-=dt;if(G.waveT<=0&&G.units.filter(u=>u.sv&&!u.dead).length<2){G.waveT=7;svSpawnFar();}
+  if(G.oi>=4&&!CINE){G.ph=402;killSV();cine([
+   {line:'Les quatre lampes brillèrent ensemble. Sur la première page d\'un livre, un mot apparut. Un seul : « Toi ».',on:()=>mus('gris')},
+   {line:'Il reste des mots dans cette Bibliothèque. Mais quelque chose les mange. J\'entends un livre crier, au fond de la réserve.',who:'biblio'}
+  ],()=>finish(true));}}
+ regen(dt);}
+/* --- CH4 M2 · Le Mangeur de livres (se cacher dans l'ombre) --- */
+function newCh4b(){mBase(4,1,150,980);G.pats=[];G.book={x:1650,y:150};G.got=false;}
+function updCh4b(dt){const p=G.player;
+ if(G.ph===410){G.ph=410.5;mus('gris');intro([
+  {line:'Au fond de la réserve, un Sans-Visage plus grand que les autres déchirait un livre page après page. Le dernier livre qui avait encore des mots.',},
+  {line:'Ils sont trop nombreux pour les combattre ici. Passe dans l\'ombre, entre leurs lanternes. S\'ils te voient, ils sonnent l\'alerte.',who:'oriel'}
+ ],()=>{G.ph=411;G.phT=0;for(const [x,y,a,b] of [[600,300,500,900],[950,860,350,1550],[1300,420,250,950],[1500,700,1200,1700]]){const u=ch1SV(x,y);u.stun=1e9;u.reveal=1e9;u.max=u.hp=9999;G.pats.push({u,x0:a,x1:b,dir:1,vert:x===600||x===1300});}say('Faufile-toi jusqu\'au livre, en haut à droite, sans entrer dans la lumière des gardes.');G.sayT=5;mus('maree');});return;}
+ if(G.ph===411){let seen=false;for(const P of G.pats){const u=P.u;u.stun=1e9;if(P.vert){u.y+=P.dir*dt*90;if(u.y>P.x1||u.y<P.x0)P.dir*=-1;u.ang=P.dir>0?Math.PI/2:-Math.PI/2;}else{u.x+=P.dir*dt*90;if(u.x>P.x1||u.x<P.x0)P.dir*=-1;u.ang=P.dir>0?0:Math.PI;}u.px=u.x;u.py=u.y;
+   const dx=p.x-u.x,dy=p.y-u.y,d=Math.hypot(dx,dy);const da=Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-u.ang),Math.cos(Math.atan2(dy,dx)-u.ang)));if(d<70||(d<240&&da<.55))seen=true;}
+  if(seen){sfx('off');say('Repéré ! Retour à l\'entrée… reste hors de leur lumière.');G.sayT=3;p.x=p.px=150;p.y=p.py=980;G.alerts=(G.alerts||0)+1;}
+  if(!G.got&&dist(p,G.book)<60){G.got=true;sfx('pick');say('Tu tiens le livre ! Ressors par où tu es venu.');G.sayT=3;}
+  G.hint=G.got?{t:'Ressors par l\'entrée',x:150,y:980,c:'#ffe2a0'}:{t:'Le livre',x:G.book.x,y:G.book.y,c:'#ffe2a0'};setPr(G.got?.5+.5*(1-Math.min(1,dist(p,{x:150,y:980})/1700)):.5*(1-Math.min(1,dist(p,G.book)/1700)),G.got?'Ressors':'Infiltration');
+  p.hp=p.max;
+  if(G.got&&dist(p,{x:150,y:980})<90&&!CINE){G.ph=412;cine([
+   {line:'Tu as ramené le livre au Bibliothécaire. Il le serra contre lui comme un enfant.',on:()=>mus('oriel')},
+   {line:'Ce livre raconte comment on raconte. Avec lui, tu pourras remplir les étagères. Mais il faudra le faire vite : ils sentent les histoires.',who:'biblio'}
+  ],()=>{for(const P of G.pats)P.u.dead=true;finish(true);});}}}
+/* --- CH4 M3 : mission existante --- */
+function newCh4c(){newCh4();G.sub=2;}
+/* --- CH4 M4 · La clé perdue (course contre la montre) --- */
+const C4K=[[400,300],[1500,300],[400,820],[1500,820],[950,950]];
+function newCh4d(){mBase(4,3,950,700);G.chests=C4K.map(([x,y])=>({x,y,open:false}));G.keyAt=1+Math.floor(Math.random()*4);G.found=false;G.c4=4;G.colR=2600;}
+function updCh4d(dt){const p=G.player;
+ if(G.ph===430){G.ph=430.5;mus('gris');intro([
+  {line:'Les étagères débordaient de mots et d\'images. Au fond de la Bibliothèque, derrière une porte fermée à clé, quelque chose brillait faiblement.'},
+  {line:'La clé… Je l\'ai cachée dans un de mes coffres, il y a cent ans. Mais lequel ?',who:'biblio'},
+  {line:'Dépêche-toi : la marée revient, et cette fois elle vient pour les livres.',who:'oriel'}
+ ],()=>{G.ph=431;G.phT=0;say('Trouve la clé dans les coffres avant 50 secondes !');G.sayT=4;mus('maree');});return;}
+ if(G.ph===431){const left=Math.max(0,50-G.phT);setPr(1-left/50,Math.ceil(left)+' s');
+  for(let i=0;i<G.chests.length;i++){const c=G.chests[i];if(c.open||dist(p,c)>60)continue;c.open=true;sfx('pick');if(i===G.keyAt){G.found=true;say('La clé ! Vite, à la porte !');G.sayT=3;}else{say('Rien… que des pages blanches.');G.sayT=2;}}
+  const nx=G.chests.find(c=>!c.open);G.hint=G.found?{t:'La porte, au fond',x:950,y:120,c:'#ffe2a0'}:nx?{t:'Fouille les coffres',x:null}:null;
+  G.waveT-=dt;if(G.waveT<=0&&G.units.filter(u=>u.sv&&!u.dead).length<3+Math.floor(G.phT/12)){G.waveT=2.4;svSpawnFar();}
+  if(left<=0){finish(false);return;}
+  if(G.found&&p.y<230&&Math.abs(p.x-950)<200&&!CINE){G.ph=432;killSV();cine([{line:'La clé tourna dans la serrure avec un bruit de vieil os. La porte s\'entrouvrit sur un couloir noir.'},{line:'Je viens avec toi. Mes jambes sont vieilles, protège-moi.',who:'biblio'}],()=>finish(true));}}
+ regen(dt);}
+/* --- CH4 M5 · La porte fermée (escorte) --- */
+function newCh4e(){mBase(4,4,200,560);G.esc={x:140,y:560,hp:100};G.biblio={x:-999,y:-999};G.c4=4;}
+function updCh4e(dt){const p=G.player,E=G.esc;
+ if(G.ph===440){G.ph=440.5;mus('gris');intro([{line:'Le couloir était si noir que même Oriel n\'éclairait qu\'à un pas. Au bout, quelque chose attendait, posé sur un pupitre.'}],()=>{G.ph=441;G.phT=0;say('Escorte le Bibliothécaire jusqu\'au pupitre. Les Sans-Visages vont viser sa lumière.');G.sayT=5;mus('maree');});return;}
+ if(G.ph===441){const tx=1680,ty=560;const d=dist(p,E);if(d<220&&E.x<tx){const a=Math.atan2(ty-E.y,tx-E.x);E.x+=Math.cos(a)*dt*55;E.y+=Math.sin(a)*dt*55;}
+  const sv=G.units.filter(u=>u.sv&&!u.dead);G.waveT-=dt;if(G.waveT<=0&&sv.length<3){G.waveT=3.5;ch1SV(E.x+300+Math.random()*300,E.y+(Math.random()<.5?-300:300));}
+  for(const u of sv){if(dist(u,p)>160){const a=Math.atan2(E.y-u.y,E.x-u.x),dd=dist(u,E);if(dd>45){u.x+=Math.cos(a)*dt*80;u.y+=Math.sin(a)*dt*80;}else{E.hp=Math.max(0,E.hp-dt*8);}}}
+  setPr((E.x-140)/(tx-140),'Bibliothécaire '+Math.ceil(E.hp)+' %');G.hint=d>220?{t:'Reste près du Bibliothécaire',x:E.x,y:E.y,c:'#ffe2a0'}:{t:'Protège-le',x:null};
+  if(E.hp<=0){finish(false);return;}
+  if(E.x>=tx-10&&!CINE){G.ph=442;killSV();cineEndCh4();}}
+ regen(dt);}
+/* --- CH5 M1 · Ceux qui sortent de l'eau (rupture : on perd) --- */
+function newCh5a(){newCh5();G.sub=0;}
+/* --- CH5 M2 · Sous le quai (recherche) --- */
+const C5Q=[[260,330],[620,250],[1180,250],[1540,330],[900,560]];
+function newCh5b(){mBase(5,1,900,820);G.quays=C5Q.map(([x,y])=>({x,y,seen:false}));G.pipAt=2+Math.floor(Math.random()*2);G.legAt=0;G.foundPip=false;G.foundLeg=false;}
+function updCh5b(dt){const p=G.player;
+ if(G.ph===510){G.ph=510.5;mus('gris');intro([
+  {line:'Quand tu as rouvert les yeux, les Atlantes étaient partis. Le Port était silencieux. Pas de Pip. Et ta légende ne répondait plus.'},
+  {line:'Pip ? Pip ! Réponds-moi !',who:'rev'},
+  {line:'Il s\'est caché sous un quai. Et ta légende a été projetée contre un entrepôt. Retrouve-les avant la marée.',who:'oriel'}
+ ],()=>{G.ph=511;G.phT=0;say('Fouille les quais et les entrepôts pour retrouver Pip et ta légende.');G.sayT=5;mus('maree');});return;}
+ if(G.ph===511){for(let i=0;i<G.quays.length;i++){const q=G.quays[i];if(q.seen||dist(p,q)>75)continue;q.seen=true;sfx('pick');
+   if(i===G.pipAt){G.foundPip=true;say('Pip est là, recroquevillé sous les planches : « J\'ai eu peur… j\'ai eu tellement peur. »');G.sayT=5;}else if(i===4){G.foundLeg=true;say(LG().nom+' se relève lentement, couvert d\'eau de mer. Votre Pacte tient toujours.');G.sayT=5;}else{say('Personne ici.');G.sayT=1.8;}}
+  const n=(G.foundPip?1:0)+(G.foundLeg?1:0);setPr(n/2,n+' / 2');G.hint={t:'Fouille les quais',x:null};
+  G.waveT-=dt;if(G.waveT<=0&&G.units.filter(u=>u.sv&&!u.dead).length<3){G.waveT=5;svSpawnFar();}
+  if(n>=2&&!CINE){G.ph=512;killSV();cine([{line:'Pip te serra si fort que tu as failli tomber.',on:()=>mus('oriel')},{line:'Il t\'a laissé partir. Un soldat qui baisse sa lance… je n\'avais jamais vu ça.',who:'pip'},{line:'Alors on reconstruit. Pierre après pierre. Et la prochaine fois, on sera prêts.',who:'oriel'}],()=>finish(true));}}
+ regen(dt);}
+/* --- CH5 M3 · Reconstruire le Port (mission existante, partie 2) --- */
+function newCh5c(){newCh5();G.sub=2;G.ph=50.6;intro([{line:'Tu as reconstruit le Port, pierre après pierre, pendant des nuits.'}],()=>{G.ph=52;G.phT=0;G.waveT=3;say('Dresse les digues avant que la mer monte, rallume la capitainerie, rends leurs couleurs aux bateaux.');G.sayT=6;mus('maree');});}
+/* --- CH5 M4 · La marée monte (survie) --- */
+function newCh5d(){mBase(5,3,900,700);G.sea=.2;G.spots=CH5S.map(c=>Object.assign({f:1,done:true,said:true},c));G.c5=5;G.colR=1200;}
+function updCh5d(dt){const p=G.player;
+ if(G.ph===530){G.ph=530.5;mus('gris');intro([{line:'Cette nuit-là, la mer monta plus haut que les digues. Elle voulait reprendre le Port.'},{line:'Tiens jusqu\'à ce que la marée redescende. Reste au sec !',who:'oriel'}],()=>{G.ph=531;G.phT=0;mus('maree');say('Survis 50 secondes. Ne reste pas dans l\'eau !');G.sayT=4;});return;}
+ if(G.ph===531){const t=G.phT;G.sea=Math.min(1.9,.2+t/50*1.7*(t<35?1:.9));const sy=190+G.sea*130;
+  if(p.y<sy+20){p.hp-=dt*p.max*.12;if(Math.random()<dt*3)txt(p,'L\'eau !','#7fe6ff');}
+  G.waveT-=dt;if(G.waveT<=0&&G.units.filter(u=>u.sv&&!u.dead).length<3+Math.floor(t/12)){G.waveT=2.4;ch1SV(Math.random()<.5?100:1700,Math.max(sy+60,600)+Math.random()*300);}
+  setPr(t/50,Math.ceil(Math.max(0,50-t))+' s');G.hint={t:'Reste au sec, loin de la mer',x:null};
+  if(p.hp<=1){finish(false);return;}
+  if(t>=50&&!CINE){G.ph=532;killSV();cine([{line:'Au lever du jour, la mer recula enfin. Les digues avaient tenu. Sur le sable, quelque chose brillait : une petite coque bleue.',on:()=>mus('aube')}],()=>finish(true));}}
+ else regen(dt);}
+/* --- CH5 M5 · Le marin au bateau bleu (calme) --- */
+const C5S=[[400,600,'Je réparais les filets, ici. Tous les matins. Je crois.'],[1400,600,'Mon bateau s\'appelait… non. Je ne sais plus.'],[700,850,'Un marin avec un petit bateau bleu cousu sur sa veste ? Il s\'asseyait toujours au bout de la jetée.']];
+function newCh5e(){mBase(5,4,900,700);G.sea=0;G.spots=CH5S.map(c=>Object.assign({f:1,done:true,said:true},c));G.c5=5;G.colR=2600;G.sail=C5S.map(s=>({x:s[0],y:s[1],t:s[2],ok:false}));G.jetty={x:1540,y:330};}
+function updCh5e(dt){const p=G.player;
+ if(G.ph===540){G.ph=540.5;mus('aube');intro([{line:'Le Port avait retrouvé ses couleurs. Les Échos des marins revenaient un à un sur les quais.'},{line:'Un petit bateau bleu… comme celui du tablier de Mamie Sel. Demande aux marins.',who:'oriel'}],()=>{G.ph=541;G.phT=0;say('Parle aux Échos des marins.');G.sayT=4;});return;}
+ if(G.ph===541){for(const s of G.sail){if(!s.ok&&dist(p,s)<70){s.ok=true;sfx('pick');say(s.t);G.sayT=4.5;}}
+  const n=G.sail.filter(s=>s.ok).length,all=n>=3;setPr((n+(all?0:0))/4,n+' / 3 marins');const nx=G.sail.find(s=>!s.ok);G.hint=all?{t:'Le bout de la jetée',x:G.jetty.x,y:G.jetty.y,c:'#ffe2a0'}:{t:'Parle aux marins',x:nx.x,y:nx.y,c:'#ffe2a0'};
+  if(all&&dist(p,G.jetty)<80&&!CINE){G.ph=542;cine([
+   {line:'Au bout de la jetée, un Écho de marin regardait la mer, un petit bateau bleu cousu sur sa veste.'},
+   {line:'« Je cherche la maison. Il y avait une soupe… trop salée. Je ne sais plus où c\'était. »'},
+   {line:'Tu lui as parlé du Marché, et d\'une vieille dame qui salait trop la soupe. Ses yeux se sont mouillés. Il s\'est levé, et il est parti vers la ville, sans un mot.'},
+   {line:'Tu as reconstruit le Port, pierre après pierre. Mais la phrase du soldat atlante ne t\'a plus quitté.',on:()=>mus('gris')},
+   {line:'Éteins tes lumières.'},
+   {line:'Pourquoi un ennemi te dirait-il ça ?'}
+  ],()=>finish(true));}}
+ regen(dt);}
+function drawEp45(){if(!G||G.sub==null)return;const t=performance.now()/1000;
+ if(G.chap===4&&G.sub===0&&G.lampsR)for(const L of G.lampsR){ctx.save();ctx.fillStyle='#3a2a1a';ctx.fillRect(L.x-4,L.y-60,8,60);const r=L.on?70:22;const g=ctx.createRadialGradient(L.x,L.y-66,2,L.x,L.y-66,r);g.addColorStop(0,L.on?L.c:'rgba(120,120,120,.6)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(L.x,L.y-66,r,0,7);ctx.fill();ctx.fillStyle=L.c;ctx.globalAlpha=L.on?1:.35;ctx.beginPath();ctx.arc(L.x,L.y-66,9,0,7);ctx.fill();ctx.restore();}
+ if(G.chap===4&&G.sub===1&&G.pats){for(const P of G.pats){const u=P.u;if(u.dead)continue;ctx.save();ctx.translate(u.x,u.y);ctx.rotate(u.ang);const g=ctx.createRadialGradient(0,0,10,0,0,240);g.addColorStop(0,'rgba(255,230,150,.35)');g.addColorStop(1,'rgba(255,230,150,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,240,-.55,.55);ctx.closePath();ctx.fill();ctx.restore();}
+  if(!G.got){ctx.save();ctx.fillStyle='#8a2a2a';ctx.fillRect(G.book.x-14,G.book.y-30,28,22);ctx.fillStyle='#f4ecd8';ctx.fillRect(G.book.x-11,G.book.y-27,22,16);ctx.restore();}}
+ if(G.chap===4&&G.sub===3&&G.chests)for(const c of G.chests){ctx.save();ctx.fillStyle=c.open?'#5a4a3a':'#8a6a3a';ctx.fillRect(c.x-22,c.y-20,44,28);ctx.fillStyle='#e0b040';ctx.fillRect(c.x-4,c.y-12,8,8);if(!c.open){ctx.globalAlpha=.5+.3*Math.sin(t*3);ctx.strokeStyle='#ffe2a0';ctx.strokeRect(c.x-24,c.y-22,48,32);}ctx.restore();}
+ if(G.chap===4&&G.sub===3){ctx.save();ctx.fillStyle=G.found?'#e0b040':'#4a3020';ctx.fillRect(910,60,80,110);ctx.restore();}
+ if(G.chap===4&&G.sub===4&&G.esc){const E=G.esc;drawNpc('biblio',E.x,E.y,150,true,t);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(E.x-30,E.y+12,60,6);ctx.fillStyle='#ffe2a0';ctx.fillRect(E.x-30,E.y+12,60*E.hp/100,6);ctx.save();ctx.fillStyle='#5a3a20';ctx.fillRect(1660,520,40,50);ctx.restore();}
+ if(G.chap===5&&G.sub===1&&G.quays)for(const q of G.quays){ctx.save();ctx.fillStyle=q.seen?'rgba(90,70,50,.6)':'rgba(140,110,70,.9)';ctx.fillRect(q.x-40,q.y-14,80,22);if(!q.seen){ctx.globalAlpha=.5+.3*Math.sin(t*3);ctx.strokeStyle='#ffe2a0';ctx.strokeRect(q.x-42,q.y-16,84,26);}ctx.restore();}
+ if(G.chap===5&&G.sub===4&&G.sail){for(const s of G.sail)(()=>{ctx.save();ctx.globalAlpha=s.ok?1:.7;ctx.fillStyle=s.ok?'#e8dcc8':'#b8c0c4';ctx.beginPath();ctx.ellipse(s.x,s.y-30,12,30,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(s.x,s.y-70,10,0,7);ctx.fill();ctx.restore();})();
+  ctx.save();ctx.fillStyle='#6a5a4a';ctx.fillRect(G.jetty.x-20,G.jetty.y-100,40,120);ctx.fillStyle='#3a7ad0';ctx.beginPath();ctx.ellipse(G.jetty.x,G.jetty.y-40,10,26,0,0,7);ctx.fill();ctx.restore();}}
+const UPDE={4:{0:updCh4a,1:updCh4b,3:updCh4d,4:updCh4e},5:{1:updCh5b,3:updCh5d,4:updCh5e}};
+function newCh4E(){const s=G_SUB==null?epNext(4):G_SUB;G_SUB=null;[newCh4a,newCh4b,newCh4c,newCh4d,newCh4e][Math.max(0,Math.min(4,s))]();}
+function newCh5E(){const s=G_SUB==null?epNext(5):G_SUB;G_SUB=null;[newCh5a,newCh5b,newCh5c,newCh5d,newCh5e][Math.max(0,Math.min(4,s))]();}
+function cineCh4short(){const L=LG();cine([
+  {d:1,on:()=>{$('cnFade').style.opacity=1;mus('oriel');},fn:e=>{$('cnFade').style.opacity=1-e;}},
+  {line:'Les Sans-Visages mangent les histoires. Ils commencent par les mots, puis les images, puis les noms.',who:'biblio'},
+  {line:'Pour rallumer la Bibliothèque, il faut raconter. Reste près d\'une étagère et raconte ce dont tu te souviens. '+L.nom+' t\'aidera.',who:'oriel'}
+ ],()=>{G.ph=41;G.phT=0;G.waveT=2;$('cnFade').style.opacity=0;setHudLabels();say('Va près d\'une étagère blanche et reste-y pour raconter une histoire.');G.sayT=5;mus('maree');});}
+function cineEndCh4short(){cine([{d:1,on:()=>mus('aube')},{line:'Les étagères débordaient de mots et d\'images. Le Bibliothécaire passait de rayon en rayon en caressant les dos des livres.'},{line:'Merci. Mais il manque encore un livre. Celui qu\'on a enfermé, il y a très longtemps.',who:'biblio',on:()=>mus('gris')}],()=>finish(true));}
+function cineEndCh5short(){cine([{d:1,on:()=>mus('aube')},{line:'Les digues tenaient, la capitainerie brillait, les bateaux avaient retrouvé leurs couleurs.'},{line:'Ne te réjouis pas trop vite. La mer n\'a pas dit son dernier mot.',who:'oriel',on:()=>mus('gris')}],()=>finish(true));}
 function biblioPor(){return NPCPOR('biblio');}
 function drawCh4Over(){if(G.chap!==4)return;const t=performance.now()/1000,B=G.biblio;
  for(const sh of G.shelves){ctx.save();ctx.translate(sh.x,sh.y);
@@ -1301,7 +1440,7 @@ function cineEndCh3(){
  ],()=>{finish(true);});}
 function ch1Spawn(n){const r=G.roof;for(let i=0;i<n;i++){let x,y;if(r){const s=Math.floor(Math.random()*4);if(s<2){x=r.x+30+Math.random()*(r.w-60);y=s?r.y+r.h-24:r.y+24;}else{y=r.y+30+Math.random()*(r.h-60);x=s===2?r.x+24:r.x+r.w-24;}ch1SV(x,y);}else{const u=mkUnit(1,'legion',false,1);u.sv=true;u.shield=0;u.x=u.px=G.tide+40+Math.random()*160;u.y=u.py=230+Math.random()*640;u.max=u.hp=46;G.units.push(u);}}sfx('off');}
 function updCh1(dt){const p=G.player,l=G.lamps[0];G.phT+=dt;if(G.sayT>0){G.sayT-=dt;if(G.sayT<=0)say('');}
- if(G.chap===2){updCh2(dt);return;}if(G.chap===3){(G.sub!=null&&UPD3[G.sub]?UPD3[G.sub]:updCh3)(dt);return;}if(G.chap===4){updCh4(dt);return;}if(G.chap===5){updCh5(dt);return;}if(G.chap>=6&&UPDCH[G.chap]){UPDCH[G.chap](dt);return;}
+ if(G.chap===2){updCh2(dt);return;}if(G.chap===3){(G.sub!=null&&UPD3[G.sub]?UPD3[G.sub]:updCh3)(dt);return;}if(G.chap===4||G.chap===5){const f=G.sub!=null&&UPDE[G.chap][G.sub];(f||(G.chap===4?updCh4:updCh5))(dt);return;}if(G.chap>=6&&UPDCH[G.chap]){UPDCH[G.chap](dt);return;}
  if(G.ph<=1){if(G.ph===0&&G.phT>0.3)say(G.phT<5?'Par là ! Le vieux réverbère, au bout de la rue.':'');
   if(G.ph===0&&dist(p,l)<CAP_R+10){G.ph=1;G.phT=0;}
   if(G.ph===1)say('Pense à quelque chose de vrai, quelque chose d\'ici que tu n\'as jamais oublié… Reste près du réverbère.');
@@ -1541,7 +1680,7 @@ function finish(win){if(G.over)return;G.over=true;if(typeof mus==='function')mus
  const a=Math.floor(G.score[0]),b=Math.floor(G.score[1]);
  $('endS').textContent=G.mode==='ch1'?(win?'Chapitre 1 terminé. Tu as rallumé ton premier réverbère et tenu jusqu\'à l\'aube. Prochain chapitre : Pip (bientôt).':'La marée d\'encre a éteint ton réverbère. Oriel croit en toi : réessaie !'):G.mode==='nuit'?(win?'Le jour s\'est levé et le boss est tombé. Ta ville est sauvée.':'Tous tes réverbères se sont éteints. Le Cauchemar a gagné cette nuit.'):G.mode==='eclats'?`Éclats : ${a} contre ${b}.`:`Points : ${a} contre ${b}. `+(win?'Ta lumière a tenu.':win===false?'Le Cauchemar a gagné cette fois.':'Personne n\'a gagné.');
  if(G.mode==='ch1'){say('');document.body.classList.remove('isRev');if(EPN[G.chap]&&G.sub!=null&&G.sub<EPN[G.chap]-1){epMissionEnd(win);}else if(G.chap>=6){const C=G.chap,E=CHEND[C];$('endT').textContent=win?'Chapitre '+C+' réussi':'La nuit a gagné';$('again').textContent=win?(C<CHMAX?'Continuer : chapitre '+(C+1):'Rejouer le chapitre'):'Réessayer';$('endS').textContent=win?E[0]:E[1];if(win){if(C<CHMAX)G_CHAP=C+1;const _ck='ch'+C,_f=!STORY[_ck];STORY[_ck]=true;if(_f){addChest(C===10?'grand':'coffre');$('endS').textContent+='\n\n🎁 '+(C===10?'Un Grand coffre':'Un Coffre du Songe')+' t\'attend à l\'accueil.';}addEcl(_f?10:3);$('endS').textContent+='\n\n+'+(_f?10:3)+' Éclats pour ta ville.';try{localStorage.setItem('dh_story',JSON.stringify(STORY));}catch(e){}}}
-  else{const c5=G.chap===5,c4=G.chap===4,c3=G.chap===3,c2=G.chap===2,O=LORE[myLeg()];$('endT').textContent=win?(c5?'Chapitre 5 réussi':c4?'Chapitre 4 réussi':c3?'Chapitre 3 réussi':c2?'Chapitre 2 réussi':'Chapitre 1 réussi'):'La nuit a gagné';$('again').textContent=win?(c5?'Rejouer le chapitre':c4?'Continuer : chapitre 5':c3?'Continuer : chapitre 4':c2?'Continuer : chapitre 3':'Continuer : chapitre 2'):'Réessayer';if(win&&!c2&&!c3)G_CHAP=2;if(win&&c2)G_CHAP=3;if(win&&c3)G_CHAP=4;if(win&&c4)G_CHAP=5;
+  else{const c5=G.chap===5,c4=G.chap===4,c3=G.chap===3,c2=G.chap===2,O=LORE[myLeg()];$('endT').textContent=win?(c5?'Chapitre 5 réussi':c4?'Chapitre 4 réussi':c3?'Chapitre 3 réussi':c2?'Chapitre 2 réussi':'Chapitre 1 réussi'):'La nuit a gagné';$('again').textContent=win?(c5?'Continuer : chapitre 6':c4?'Continuer : chapitre 5':c3?'Continuer : chapitre 4':c2?'Continuer : chapitre 3':'Continuer : chapitre 2'):'Réessayer';if(win&&!c2&&!c3)G_CHAP=2;if(win&&c2)G_CHAP=3;if(win&&c3)G_CHAP=4;if(win&&c4)G_CHAP=5;if(win&&c5)G_CHAP=6;
   if(c5)$('endS').textContent=win?'Le Port est reconstruit. Mais la phrase du soldat atlante ne te quitte plus : « Éteins tes lumières. »':'La mer a englouti le Port. Réessaie !';
   else if(c4)$('endS').textContent=win?'La Bibliothèque est rallumée : ses livres racontent à nouveau. Mais pourquoi Oriel a-t-elle détruit la page de l\'Atlantide ?':'Les Sans-Visages ont mangé les histoires. Le Bibliothécaire t\'attend : réessaie !';
   else if(c3)$('endS').textContent=win?'Le Marché brille à nouveau : c\'est le premier bâtiment de ton royaume. Mamie Sel a retrouvé ses recettes.':'Le Marché s\'est éteint. Mamie Sel t\'attend : réessaie !';
@@ -1706,7 +1845,7 @@ function renderCore(){
  drawGround();
  for(const l of G.lamps)drawLamp(l);
  drawWalls();
- if(G.mode==='ch1'){drawCh1Under();drawCh5Under();drawCh6Under();drawCh3E();}
+ if(G.mode==='ch1'){drawCh1Under();drawCh5Under();drawCh6Under();drawCh3E();drawEp45();}
  for(const it of G.items){if(!seen(0,{team:1,x:it.x,y:it.y,reveal:0}))continue;const b=Math.sin(performance.now()/250+it.x)*3;ctx.fillStyle='rgba(244,236,216,.25)';ctx.beginPath();ctx.arc(it.x,it.y,14,0,7);ctx.fill();ctx.fillStyle='#f4ecd8';ctx.beginPath();ctx.moveTo(it.x,it.y-10+b);ctx.lineTo(it.x+7,it.y+b);ctx.lineTo(it.x,it.y+10+b);ctx.lineTo(it.x-7,it.y+b);ctx.closePath();ctx.fill();}
  for(const q of G.proj)drawProj(q);
  D3on=!!(window.D3&&window.D3.on);if(D3on){const pk=AR.name+':'+walls.length;if(pk!==propKey){const m=PROPM[ARKEY[AR.name]];const L=m?walls.filter(w=>w[5]==='s'&&!(w[4]>0)&&Math.min(w[2],w[3])>=50&&Math.max(w[2],w[3])<=160).map(w=>({k:m,x:w[0]+w[2]/2,y:w[1]+w[3]/2,w:w[2],h:w[3]})):[];if(window.D3.setProps(L))propKey=pk;}window.D3.begin(cam.x,cam.y,zoom,W,H,DPR,sh,sv);}
@@ -1741,7 +1880,7 @@ function renderCore(){
 let coachTxt='';
 function hud(){if(!G||!G.player)return;const p=G.player,m=G.mode;let a,b,na,nb;
  if(m==='nuit'){const lit=G.lamps.filter(l=>l.owner===0).length;a=lit*20;na=lit+'/5';if(G.boss){b=Math.max(0,G.boss.hp/G.boss.max*100);nb=Math.ceil(b)+'%';}else{b=(1-G.night/MATCH)*100;nb=Math.floor(b)+'%';}}
- else if(m==='ch1'){const l=G.lamps[0];a=l.owner===0?Math.max(0,l.hp/(l.max||100)*100):0;na=Math.ceil(a)+'%';b=(1-Math.max(0,G.night)/(G.nightMax||75))*100;nb=(G.chap>=6||(G.sub!=null&&G.sub!==2))?(G.prT||''):G.chap===5?(G.c5||0)+' / 5':G.chap===4?(G.c4||0)+' / 4':G.chap===3?(G.del||0)+' / 3':Math.floor(b)+'%';}
+ else if(m==='ch1'){const l=G.lamps[0];a=l.owner===0?Math.max(0,l.hp/(l.max||100)*100):0;na=Math.ceil(a)+'%';b=(1-Math.max(0,G.night)/(G.nightMax||75))*100;nb=(G.chap>=6||(G.sub!=null&&G.sub!==2&&!(G.chap===5&&G.sub===0)))?(G.prT||''):G.chap===5?(G.c5||0)+' / 5':G.chap===4?(G.c4||0)+' / 4':G.chap===3?(G.del||0)+' / 3':Math.floor(b)+'%';}
  else if(m==='eclats'){a=G.score[0]*10;b=G.score[1]*10;na=G.score[0];nb=G.score[1];}
  else{a=G.score[0];b=G.score[1];na=Math.floor(a);nb=Math.floor(b);}
  $('s0').style.width=Math.min(100,a)+'%';$('s1').style.width=Math.min(100,b)+'%';$('n0').textContent=na;$('n1').textContent=nb;
