@@ -1316,7 +1316,7 @@ function m3base(sub,px,py){G=baseG('ch3');G.mode='ch1';G.chap=3;G.sub=sub;const 
 /* M1 · L'odeur de soupe (enquête) */
 const M3W=[[420,560],[700,300],[1000,470],[1300,260],[1560,560],[1450,860]];
 function newCh3a(){m3base(0,160,560);G.mamie={x:-999,y:-999};G.wi=0;G.scent=100;}
-function m3Guard(i){const n=M3W[i];for(let k=0;k<2;k++){const g=ch1SV(n[0]+(k?55:-55),n[1]+25);g.guard=i;}}
+function m3Guard(i){const n=M3W[i];for(let k=0;k<2;k++){const f=(typeof freeSpot==='function'&&freeSpot(n[0]+(k?55:-55),n[1]+25,24))||[n[0]+(k?55:-55),n[1]+25];const g=ch1SV(f[0],f[1]);g.guard=i;g.reveal=1e9;}}
 function updCh3a(dt){const p=G.player;
  if(G.ph===200){G.ph=200.5;cine([
   {d:.8,on:()=>{$('cnFade').style.opacity=1;mus('oriel');},fn:e=>{$('cnFade').style.opacity=1-e;}},
@@ -1325,10 +1325,10 @@ function updCh3a(dt){const p=G.player;
   {line:'Tu sens ? Une odeur de soupe. Ici, où plus rien n\'a de goût… Suis-la vite, avant qu\'elle s\'efface !',who:'oriel'}
  ],()=>{G.ph=201;G.phT=0;setHudLabels();m3Guard(1);say('Suis l\'odeur avant qu\'elle disparaisse. Les Sans-Visages la mangent !');G.sayT=4;mus('maree');});return;}
  if(G.ph===201){const w=M3W[G.wi];G.scent-=dt*6.5;
-  const blocked=G.units.some(u=>u.sv&&!u.dead&&u.guard===G.wi);
-  G.hint={t:blocked?'Chasse les Sans-Visages qui mangent l\'odeur !':G.wi<5?'Suis l\'odeur de soupe':'La marmite !',x:w[0],y:w[1],c:blocked?'#b06cff':'#ffe2a0'};
+  const gd=G.units.filter(u=>u.sv&&!u.dead&&u.guard===G.wi&&Math.hypot(u.x-w[0],u.y-w[1])<240);const blocked=gd.length>0;
+  G.hint=blocked?{t:'Chasse le Sans-Visage qui mange l\'odeur !',x:gd[0].x,y:gd[0].y,c:'#ff5f7a'}:{t:G.wi<5?'Suis l\'odeur de soupe':'La marmite !',x:w[0],y:w[1],c:'#ffe2a0'};
   if(Math.random()<dt*(blocked?4:14))G.fxs.push({x:w[0]+(Math.random()-.5)*30,y:w[1]-10,t:0,type:'spark',col:blocked?'#b06cff':'#fff0c8',vx:(Math.random()-.5)*20,vy:-50});
-  if(!blocked&&d2(p.x,p.y,w[0],w[1])<70*70){G.wi++;G.scent=Math.min(100,G.scent+45);sfx('pick');
+  if(!blocked&&d2(p.x,p.y,w[0],w[1])<95*95){G.wi++;G.scent=Math.min(100,G.scent+45);sfx('pick');
    if(G.wi<6){say(['L\'odeur est plus forte par ici…','Des oignons !','Et du thym, maintenant…','Des carottes, et du poivre !','Là, au fond du Marché !'][G.wi-1]);G.sayT=2.5;if(G.wi===3||G.wi===5)m3Guard(G.wi);}}
   if(G.scent<=0){if(G.wi>0)G.wi--;G.scent=60;say('Tu as perdu l\'odeur ! Elle repart en arrière.');G.sayT=3;sfx('hurt');G.shake=.2;}
   setPr(Math.max(0,G.scent)/100,G.wi+' / 6');
@@ -2022,7 +2022,7 @@ function fixAll(){if(!G)return 0;let n=0;
  for(const k of ['book','statue','jetty','apron','mamie','pipT'])n+=fixPos(G[k]);
  for(const l of G.lamps||[])n+=fixPos(l,40);
  const c=G.mis;if(c){for(const q of c.pts||[])n+=fixPos(q);for(const q of c.spots||[])n+=fixPos(q);if(c.protect)n+=fixPos(c.protect,52);if(c.goal)n+=fixPos(c.goal);for(const q of c.path||[])n+=fixPos(q,40);}
- if(G.chap===3&&typeof M3W!=='undefined')for(const w of M3W)n+=fixPos(w);
+ if(G.chap===3&&typeof M3W!=='undefined')for(const w of M3W)n+=fixPos(w,70);
  return n;}
 {const _n=newCh1;newCh1=function(){const r=_n.apply(this,arguments);try{window.__fixN=fixAll();}catch(e){window.__fixE=String(e);}return r;};}
 {const _u=update;update=function(dt){_u(dt);if(G&&G.mode==='ch1'){G._fxT=(G._fxT||0)-dt;if(G._fxT<=0){G._fxT=.5;try{for(const o of G.shards||[])if(!o._ok){fixPos(o,30);o._ok=1;}if(G.mis)for(const q of G.mis.pts||[])if(!q._ok){fixPos(q);q._ok=1;}}catch(e){}}}};}
@@ -2751,7 +2751,7 @@ function openChests(){const list=(PRG.chs||[]).slice();const g=giftReady();
 
 $('toHome').addEventListener('click',()=>{HOMEON=true;homeSync();});
 setTimeout(homeInit,0);
-window.__dh={ch:(c,sb)=>{G_CHAP=c;G_SUB=sb;newCh1();return [window.__fixN,window.__fixE||'',G.ph];},fixAll:()=>fixAll(),damage,spawnSV,buildArena,newNet,netInput,netSnap,netLeave,newGame,newTuto,update,fire,superUse,swapTo,G:()=>G,setStarted:v=>started=v,setMode:m=>mode=m,setTrio:t=>trio=t,LEG,setDiff:o=>EASY=o,setDiffName:n=>diffName=n};
+window.__dh={m3:()=>typeof M3W!=='undefined'?M3W:null,ch:(c,sb)=>{G_CHAP=c;G_SUB=sb;newCh1();return [window.__fixN,window.__fixE||'',G.ph];},fixAll:()=>fixAll(),damage,spawnSV,buildArena,newNet,netInput,netSnap,netLeave,newGame,newTuto,update,fire,superUse,swapTo,G:()=>G,setStarted:v=>started=v,setMode:m=>mode=m,setTrio:t=>trio=t,LEG,setDiff:o=>EASY=o,setDiffName:n=>diffName=n};
 }
 </script>
 </body>
