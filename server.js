@@ -119,6 +119,10 @@ const server = http.createServer((req, res) => {
     if (!fs.existsSync(f)) { res.writeHead(404); return res.end('Introuvable'); }
     res.writeHead(200, { 'Content-Type': req.url.endsWith('.png') ? 'image/png' : 'application/manifest+json', 'Cache-Control': 'public, max-age=86400' });
     fs.createReadStream(f).pipe(res);
+  } else if (req.url === '/confidentialite') {
+    const f = path.join(path.dirname(HTML_PATH), 'confidentialite.html');
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    fs.createReadStream(f).pipe(res);
   } else if (req.url === '/sante') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ ok: true, matchs: rooms.size, enAttente: queue.length }));
