@@ -114,6 +114,11 @@ const server = http.createServer((req, res) => {
       res.writeHead(200, { 'Content-Type': type, 'Content-Length': size, 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400' });
       fs.createReadStream(f).pipe(res);
     }
+  } else if (req.url === '/icon.png' || req.url === '/icon192.png' || req.url === '/manifest.webmanifest') {
+    const f = path.join(path.dirname(HTML_PATH), req.url);
+    if (!fs.existsSync(f)) { res.writeHead(404); return res.end('Introuvable'); }
+    res.writeHead(200, { 'Content-Type': req.url.endsWith('.png') ? 'image/png' : 'application/manifest+json', 'Cache-Control': 'public, max-age=86400' });
+    fs.createReadStream(f).pipe(res);
   } else if (req.url === '/sante') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ ok: true, matchs: rooms.size, enAttente: queue.length }));
