@@ -215,7 +215,7 @@ if(R){
 #chRes button{background:linear-gradient(180deg,#ffe58f,#f2b84b);color:#3a2200;border:0;border-radius:12px;padding:10px 26px;font:800 15px Manrope,sans-serif;margin-top:10px}
 </style>
 <div id="home" hidden>
- <div class="hmBar"><div id="hmWho"></div><div class="hmPill">🏆 <span id="hmTr">0</span></div><div class="hmPill">🪙 <span id="hmOr">0</span></div><div class="hmPill">✦ <span id="hmEc">0</span></div></div>
+ <div class="hmBar"><div id="hmWho"></div><div class="hmPill">🏆 <span id="hmTr">0</span></div><div class="hmPill" style="color:#c8a0ff">◈ <span id="hmOr">0</span></div><div class="hmPill">✦ <span id="hmEc">0</span></div></div>
  <div class="col colL">
   <button class="tile" id="hmRoad"><span class="ti">🏆</span><b>Route des trophées</b><span id="hmRoadS"></span></button>
   <button class="tile" id="hmCh"><span class="ti">🎁</span><b>Coffres</b><span id="hmChS"></span></button>
@@ -232,7 +232,7 @@ if(R){
  <span id="hmLgB" hidden></span>
  <div id="hmToast" hidden></div>
 </div>
-<div class="hmOv" id="lgOv" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Légendes</h2><div class="hmPill" style="background:rgba(8,10,24,.75);border:1px solid rgba(255,226,160,.35);border-radius:14px;padding:6px 12px;font-weight:800">🪙 <span id="lgOr">0</span></div></div><div id="lgList"></div></div>
+<div class="hmOv" id="lgOv" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Légendes</h2><div class="hmPill" style="background:rgba(8,10,24,.75);border:1px solid rgba(255,226,160,.35);border-radius:14px;padding:6px 12px;font-weight:800">◈ <span id="lgOr">0</span></div></div><div id="lgList"></div></div>
 <div class="hmOv" id="rdOv" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Route des trophées</h2><div style="font-weight:800;color:#ffe2a0">🏆 <span id="rdTot">0</span></div></div><div id="rdList"></div></div>
 <div class="hmOv" id="chOv" hidden><div class="hd"><button class="bk" data-hmclose>‹ Retour</button><h2>Coffres</h2></div><div id="chList"></div><div id="chRes" hidden></div></div>
 
@@ -1698,7 +1698,7 @@ $('netCancel').addEventListener('click',()=>{try{netWS&&netWS.close();}catch(e){
 const CHMAX=10;
 /* ===== Progression : trophées, coffres, niveaux, accueil ===== */
 const LVCOST=[0,20,35,75,140,290,480];
-const ROAD=[[10,'coffre'],[25,'or',40],[45,'ecl',30],[70,'coffre'],[100,'or',80],[140,'coffre'],[190,'ecl',60],[250,'grand'],[320,'or',150],[400,'leg'],[500,'grand'],[620,'or',200],[750,'ecl',120],[900,'grand'],[1100,'leg'],[1300,'or',400],[1500,'legendaire']];
+const ROAD=[[10,'coffre'],[25,'or',40],[45,'ecl',30],[70,'coffre'],[100,'or',80],[140,'coffre'],[190,'ecl',60],[250,'grand'],[320,'or',150],[400,'or',250],[500,'grand'],[620,'or',200],[750,'ecl',120],[900,'grand'],[1100,'or',600],[1300,'or',400],[1500,'legendaire']];
 const CHN={coffre:'Coffre du Songe',grand:'Grand coffre',legendaire:'Coffre légendaire'};
 function trOf(k){return(PROG[k]&&PROG[k].tr)||0;}
 function trTot(){let t=0;for(const k of KEYS)t+=trOf(k);return t;}
@@ -1714,12 +1714,11 @@ function progAfterMatch(win){const lines=[];if(!(G.mode==='lamps'||G.mode==='ecl
  if(win===true){PRG.keys=(PRG.keys||0)+1;if(PRG.keys>=3){PRG.keys=0;addChest('coffre');lines.push('🗝️ Clés 3 / 3 : un Coffre du Songe t\'attend !');}else lines.push('🗝️ Clés '+PRG.keys+' / 3 pour le prochain coffre');}
  const nx=ROAD.find((r,i)=>!(PRG.road||[]).includes(i));if(nx&&trTot()>=nx[0])lines.push('⭐ Une récompense t\'attend sur la Route des trophées !');
  saveProg();savePRG();return lines;}
-function rollChest(t){const m=t==='legendaire'?6:t==='grand'?3:1,out=[];const L=myLegs();
- const or=Math.round((25+Math.random()*35)*m);addOr(or);out.push(['🪙',or+' pièces d\'or']);
- const n=Math.min(L.length,t==='coffre'?1+(Math.random()<.4?1:0):t==='grand'?2+(Math.random()<.5?1:0):3);const pool=L.slice().sort(()=>Math.random()-.5).slice(0,n);
- for(const k of pool){const p=Math.round((40+Math.random()*50)*m/Math.max(1,n*.6));pset(k,{xp:xpOf(k)+p});out.push(['✨',p+' points pour '+LORE[k].nom]);}
- if(t!=='coffre'||Math.random()<.25){const e=Math.round((10+Math.random()*10)*m*(t==='legendaire'?2:1));addEcl(e);out.push(['✦',e+' Éclats pour ta ville']);}
- saveProg();savePRG();return out;}
+const CHC={coffre:[40,60,10],grand:[120,180,30],legendaire:[300,400,80]};
+function chestDesc(t){const c=CHC[t];return c[0]+' ◈ · '+c[1]+' points · '+c[2]+' ✦';}
+function rollChest(t){const c=CHC[t],out=[];const L=myLegs();addOr(c[0]);out.push(['◈',c[0]+' Fragments de légende']);
+ const tgt=trio.filter(k=>L.includes(k));const pool=tgt.length?tgt:L.slice(0,1);const each=Math.round(c[1]/Math.max(1,pool.length));for(const k of pool){pset(k,{xp:xpOf(k)+each});out.push(['✨',each+' points pour '+LORE[k].nom]);}
+ addEcl(c[2]);out.push(['✦',c[2]+' Éclats pour ta ville']);saveProg();savePRG();return out;}
 function nextChapter(){for(let c=1;c<=CHMAX;c++)if(!STORY['ch'+c])return c;return 0;}
 const CHN2={1:'La nuit où tu t\'es endormi',2:'Pip',3:'Le Marché des goûts perdus',4:'La Bibliothèque aux pages blanches',5:'Le Port',6:'Le Théâtre',7:'Les Jardins',8:'L\'Horloge',9:'La Place des Noms',10:'Le Cœur'};
 let HOMEON=true;
@@ -1750,23 +1749,23 @@ function homeInit(){const h=HM();if(!h)return;new MutationObserver(()=>{clearTim
 function toastH(t){const e=$('hmToast');e.textContent=t;e.hidden=false;clearTimeout(toastH.t);toastH.t=setTimeout(()=>e.hidden=true,2600);}
 function openLegs(){const L=myLegs();$('lgList').innerHTML=L.map(k=>{const l=lvlOf(k),need=l<7?XPL[l]:XPL[6],have=xpOf(k),pct=l>=7?100:Math.min(100,Math.round(have/need*100)),cost=LVCOST[l]||0,ok=canUp(k),sel=trio.indexOf(k);
   return `<div class="lgC${sel>=0?' sel':''}" data-k="${k}"><img src="${STORYSRC('leg_'+k)}" alt=""><div class="lgI"><b>${LORE[k].nom}</b><span>Niveau ${l}${UNLOCK[l+1]?' · prochain : '+UNLOCK[l+1]:''}</span><div class="lgBar"><i style="width:${pct}%"></i><em>${l>=7?'Niveau max':have+' / '+need}</em></div><span>🏆 ${trOf(k)}${sel>=0?' · dans ton trio ('+(sel+1)+')':''}</span>
-  <div class="lgBt"><button class="lgUp" data-up="${k}" ${ok?'':'disabled'}>${l>=7?'Max':ok?'Améliorer · 🪙 '+cost:'Améliorer'}</button><button class="lgTr" data-tr="${k}">${sel>=0?'Retirer':'Au trio'}</button></div></div></div>`;}).join('')||'<p>Réveille ta première légende dans le chapitre 2.</p>';
+  <div class="lgBt"><button class="lgUp" data-up="${k}" ${ok?'':'disabled'}>${l>=7?'Max':ok?'Améliorer · ◈ '+cost:'Améliorer'}</button><button class="lgTr" data-tr="${k}">${sel>=0?'Retirer':'Au trio'}</button></div></div></div>`;}).join('')||'<p>Réveille ta première légende dans le chapitre 2.</p>';
  $('lgOr').textContent=PRG.or||0;
- $('lgList').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const k=b.dataset.up,l=lvlOf(k),c=LVCOST[l];if(!canUp(k))return;if((PRG.or||0)<c){toastH('Il te faut '+c+' pièces d\'or');return;}PRG.or-=c;pset(k,{lv:l+1});saveProg();savePRG();sfx('win');toastH(LORE[k].nom+' passe niveau '+(l+1)+(UNLOCK[l+1]?' : '+UNLOCK[l+1]+' débloqué !':' !'));openLegs();});
+ $('lgList').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const k=b.dataset.up,l=lvlOf(k),c=LVCOST[l];if(!canUp(k))return;if((PRG.or||0)<c){toastH('Il te faut '+c+' Fragments de légende');return;}PRG.or-=c;pset(k,{lv:l+1});saveProg();savePRG();sfx('win');toastH(LORE[k].nom+' passe niveau '+(l+1)+(UNLOCK[l+1]?' : '+UNLOCK[l+1]+' débloqué !':' !'));openLegs();});
  $('lgList').querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const k=b.dataset.tr,i=trio.indexOf(k);if(i>=0){if(trio.length>1)trio.splice(i,1);}else{if(trio.length>=3)trio.pop();trio.push(k);}openLegs();});
  $('lgOv').hidden=false;}
-function openRoad(){const tt=trTot(),road=PRG.road||[];const ic={coffre:'🎁',grand:'🎁',legendaire:'👑',or:'🪙',ecl:'✦',leg:'🌟'};
+function openRoad(){const tt=trTot(),road=PRG.road||[];const ic={coffre:'🎁',grand:'🎁',legendaire:'👑',or:'◈',ecl:'✦',leg:'🌟'};
  $('rdTot').textContent=tt;
- $('rdList').innerHTML=ROAD.map((r,i)=>{const got=road.includes(i),ok=!got&&tt>=r[0];const lab=r[1]==='or'?r[2]+' or':r[1]==='ecl'?r[2]+' Éclats':r[1]==='leg'?'Une légende':CHN[r[1]];
+ $('rdList').innerHTML=ROAD.map((r,i)=>{const got=road.includes(i),ok=!got&&tt>=r[0];const lab=r[1]==='or'?r[2]+' Fragments':r[1]==='ecl'?r[2]+' Éclats':r[1]==='leg'?'Une légende':CHN[r[1]];
   return `<div class="rdC${got?' got':ok?' ok':''}"><div class="rdT">🏆 ${r[0]}</div><div class="rdI">${ic[r[1]]}</div><div class="rdL">${lab}</div>${got?'<div class="rdS">Récupéré</div>':ok?`<button data-rd="${i}">Récupérer</button>`:'<div class="rdS">'+(r[0]-tt)+' 🏆</div>'}</div>`;}).join('');
  $('rdList').querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rd,r=ROAD[i];PRG.road=(PRG.road||[]).concat(i);let msg='';
-  if(r[1]==='or'){addOr(r[2]);msg='+'+r[2]+' pièces d\'or';}else if(r[1]==='ecl'){addEcl(r[2]);msg='+'+r[2]+' Éclats';}
+  if(r[1]==='or'){addOr(r[2]);msg='+'+r[2]+' Fragments de légende';}else if(r[1]==='ecl'){addEcl(r[2]);msg='+'+r[2]+' Éclats';}
   else if(r[1]==='leg'){const k=nextLeg();if(k){PRG.unl.push(k);msg=LORE[k].nom+' se réveille et rejoint tes légendes !';}else{addOr(300);msg='+300 pièces d\'or';}}
   else{addChest(r[1]);msg=CHN[r[1]]+' ajouté à tes coffres';}
   savePRG();sfx('win');toastH(msg);openRoad();});
  $('rdOv').hidden=false;setTimeout(()=>{const f=$('rdList').querySelector('.ok,.rdC:not(.got)');if(f)f.scrollIntoView({inline:'center',block:'nearest'});},50);}
 function openChests(){const list=(PRG.chs||[]).slice();const g=giftReady();
- $('chList').innerHTML=(g?`<div class="chC gift" data-g="1"><div class="chI">🎁</div><b>Cadeau du jour</b><span>Gratuit, une fois par jour</span><button>Ouvrir</button></div>`:'')+list.map((t,i)=>`<div class="chC ${t}" data-i="${i}"><div class="chI">${t==='legendaire'?'👑':'🎁'}</div><b>${CHN[t]}</b><button>Ouvrir</button></div>`).join('')||`<p class="chE">Plus de coffre pour l'instant. Gagne des combats : 3 victoires = 1 coffre (clés ${PRG.keys||0} / 3).</p>`;
+ $('chList').innerHTML=(g?`<div class="chC gift" data-g="1"><div class="chI">🎁</div><b>Cadeau du jour</b><span>Gratuit, une fois par jour</span><span>${chestDesc('coffre')}</span><button>Ouvrir</button></div>`:'')+list.map((t,i)=>`<div class="chC ${t}" data-i="${i}"><div class="chI">${t==='legendaire'?'👑':'🎁'}</div><b>${CHN[t]}</b><span>${chestDesc(t)}</span><button>Ouvrir</button></div>`).join('')||`<p class="chE">Plus de coffre pour l'instant. Gagne des combats : 3 victoires = 1 coffre (contenu connu à l\'avance, jamais de hasard) (clés ${PRG.keys||0} / 3).</p>`;
  $('chRes').hidden=true;
  $('chList').querySelectorAll('.chC').forEach(c=>c.querySelector('button').onclick=()=>{let t;if(c.dataset.g){PRG.gift=todayKey();t='coffre';}else{t=PRG.chs.splice(+c.dataset.i,1)[0];}savePRG();
   c.classList.add('shake');setTimeout(()=>{const out=rollChest(t);$('chRes').innerHTML=`<div class="chRT">${CHN[t]}</div>`+out.map((o,j)=>`<div class="chRI" style="animation-delay:${j*.25}s"><span>${o[0]}</span>${o[1]}</div>`).join('')+'<button id="chOk">Super !</button>';$('chRes').hidden=false;sfx('win');$('chOk').onclick=()=>openChests();},700);});
