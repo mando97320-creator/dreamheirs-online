@@ -814,7 +814,7 @@ let ROT=false;function PX(e){return ROT?e.clientY:e.clientX;}function PY(e){retu
 function getBCR(el){const r=el.getBoundingClientRect();if(!ROT)return r;return{left:r.top,top:innerWidth-r.right,width:r.height,height:r.width,right:r.bottom,bottom:innerWidth-r.left};}
 function rotCheck(){const coarse=matchMedia('(pointer:coarse)').matches;const r=coarse&&innerHeight>innerWidth;if(r!==ROT){ROT=r;document.documentElement.classList.toggle('rot90',r);}const gw=ROT?innerHeight:innerWidth,gh=ROT?innerWidth:innerHeight,D=document.documentElement,st=D.style;st.setProperty('--vw',gw/100+'px');st.setProperty('--vh',gh/100+'px');st.setProperty('--vmin',Math.min(gw,gh)/100+'px');st.setProperty('--vmax',Math.max(gw,gh)/100+'px');D.classList.toggle('land',gw>=gh);D.classList.toggle('port',gw<gh);D.classList.toggle('h520',gh<=520);D.classList.toggle('h340',gh<=340);D.classList.toggle('w600',gw<=600);}
 rotCheck();addEventListener('resize',()=>{rotCheck();});
-function resize(){rotCheck();DPR=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);fog.width=cv.width;fog.height=cv.height;zoom=W<H?Math.max(.55,Math.min(1,W/560)):Math.max(.6,Math.min(1.2,Math.min(W/760,H/450)));}
+function resize(){rotCheck();DPR=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);fog.width=cv.width;fog.height=cv.height;zoom=W<H?Math.max(.5,Math.min(.95,W/600)):Math.max(.55,Math.min(1.05,Math.min(W/880,H/530)));}
 const resizer=new ResizeObserver(resize);resizer.observe(cv);
 
 /* --- sound --- */
@@ -909,6 +909,8 @@ const atk=$('bAtk');
 atk.addEventListener('pointerdown',e=>{if(!playing())return;audioOn();e.preventDefault();atk.setPointerCapture(e.pointerId);aim.id=e.pointerId;aim.ox=aim.x=PX(e);aim.oy=aim.y=PY(e);});
 atk.addEventListener('pointermove',e=>{if(e.pointerId===aim.id){aim.x=PX(e);aim.y=PY(e);}});
 atk.addEventListener('pointerup',endPtr);atk.addEventListener('pointercancel',endPtr);
+document.addEventListener('pointerup',endPtr,true);document.addEventListener('pointercancel',endPtr,true);
+document.addEventListener('touchend',e=>{if(e.touches.length===0){if(aim.id!==null)endPtr({pointerId:aim.id});stick.id=null;}},true);document.addEventListener('touchcancel',e=>{if(e.touches.length===0){aim.id=null;stick.id=null;}},true);
 function toWorld(sx,sy){return{x:(sx-W/2)/zoom+cam.x,y:(sy-H/2)/zoom+cam.y};}
 function autoFire(p){if(NET&&p.isP){netSend({t:'auto'});return;}const L=LEG[p.leg];let best=null,bd=L.range+40;for(const e of G.units)if(e.team!==p.team&&!e.dead&&seen(p.team,e)){const d=dist(p,e);if(d<bd){bd=d;best=e;}}
  if(!best)for(const l of G.lamps)if(l.owner===1-p.team){const d=dist(p,l);if(d<bd){bd=d;best=l;}}
